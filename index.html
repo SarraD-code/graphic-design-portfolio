@@ -643,7 +643,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
     </li>
     <li class="proj" data-p="6">
       <div class="proj-meta"><span class="proj-n hud">06 / 08</span><span class="k hud">Brand identity</span><h3>Zaha Design</h3><p>An identity of interconnected curves for an interior design studio in Riyadh, from a hand sketch to signage, stationery and site wear.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/cover-zaha.jpg" alt="The original hand sketch of the Zaha Design logo" decoding="async" loading="lazy" style="object-position:50% 50%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <figure class="proj-img"><picture><source srcset="media/cover-zaha.webp" type="image/webp"><img src="media/cover-zaha.jpg" alt="The original hand sketch of the Zaha Design logo" decoding="async" loading="lazy" style="object-position:50% 50%"></picture><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
       <button class="open" type="button" data-p="6" aria-label="Open Zaha Design"></button>
     </li>
     <li class="proj" data-p="7">
@@ -672,8 +672,8 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       <li data-reveal style="--i:2"><a href="https://heyzine.com/flip-book/bd3a23422f.html"><span class="doc-cover"><img src="media/doc-momrah.jpg" alt="Municipal Investment presentation book" loading="lazy" decoding="async"></span><span class="dt">Presentations</span><span class="dc">MoMRAH · Municipal investment</span><span class="go">Open the presentation ↗︎</span></a></li>
       <li data-reveal style="--i:3"><a href="https://heyzine.com/flip-book/5fce067b67.html"><span class="doc-cover"><img src="media/doc-brochure.jpg" alt="alfanar Smart Lock brochure" loading="lazy" decoding="async"></span><span class="dt">Brochures</span><span class="dc">Print</span><span class="go">Open the brochures ↗︎</span></a></li>
       <li data-reveal style="--i:4"><a href="https://heyzine.com/flip-book/a6558862ac.html"><span class="doc-cover"><picture><source srcset="media/spc.webp" type="image/webp"><img src="media/spc.jpg" alt="Sustainable Partnerships Conference key visual" loading="lazy" decoding="async"></picture></span><span class="dt">Reports</span><span class="dc">Ministry of Education · Conference executive summary</span><span class="go">Open the report ↗︎</span></a></li>
-      <li data-reveal style="--i:5"><a href="https://heyzine.com/flip-book/b5fb1e1448.html"><span class="doc-cover"><img src="media/zh-guide.jpg" alt="Zaha Design brand guideline book" loading="lazy" decoding="async"></span><span class="dt">Brand guidelines</span><span class="dc">Zaha Design</span><span class="go">Open the guidelines ↗︎</span></a></li>
-      <li data-reveal style="--i:6"><a href="https://heyzine.com/flip-book/651e894475.html"><span class="doc-cover"><img src="media/zh-profile.jpg" alt="Zaha Design company profile book" loading="lazy" decoding="async"></span><span class="dt">Company profile</span><span class="dc">Zaha Design</span><span class="go">Open the profile ↗︎</span></a></li>
+      <li data-reveal style="--i:5"><a href="https://heyzine.com/flip-book/b5fb1e1448.html"><span class="doc-cover"><picture><source srcset="media/zh-guide.webp" type="image/webp"><img src="media/zh-guide.jpg" alt="Zaha Design brand guideline book" loading="lazy" decoding="async"></picture></span><span class="dt">Brand guidelines</span><span class="dc">Zaha Design</span><span class="go">Open the guidelines ↗︎</span></a></li>
+      <li data-reveal style="--i:6"><a href="https://heyzine.com/flip-book/651e894475.html"><span class="doc-cover"><picture><source srcset="media/zh-profile.webp" type="image/webp"><img src="media/zh-profile.jpg" alt="Zaha Design company profile book" loading="lazy" decoding="async"></picture></span><span class="dt">Company profile</span><span class="dc">Zaha Design</span><span class="go">Open the profile ↗︎</span></a></li>
     </ul>
   </div>
 </section>
@@ -1135,7 +1135,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       xBtn=document.getElementById('cv-x'),prevB=document.getElementById('cv-prev'),nextB=document.getElementById('cv-next');
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     let cur=0,ci=0,opener=null,isOpen=false;
-    const WEBP=/^(?:mee|afc|cig|wds|spc|soc-spc)/;
+    const WEBP=/^(?:mee|afc|cig|wds|spc|soc-spc|zh-)/;
     const src=n=>`media/${n}.${WEBP.test(n)?'webp':'jpg'}`;
     // if a WebP cannot load, use the original JPG
     document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&/\/media\/[^/]+\.webp$/.test(t.src))t.src=t.src.replace(/webp$/,'jpg')},true);
