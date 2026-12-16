@@ -648,7 +648,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
     </li>
     <li class="proj" data-p="7">
       <div class="proj-meta"><span class="proj-n hud">07 / 08</span><span class="k hud">Brand identity · alfanar</span><h3>alfanar Community</h3><p>A community brand built like a lighthouse: four shapes, one shared light.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/cover-afc.jpg" alt="The alfanar Community logo on its construction grid" decoding="async" loading="lazy" style="object-position:50% 50%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <figure class="proj-img"><picture><source srcset="media/cover-afc.webp" type="image/webp"><img src="media/cover-afc.jpg" alt="The alfanar Community logo on its construction grid" decoding="async" loading="lazy" style="object-position:50% 50%"></picture><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
       <button class="open" type="button" data-p="7" aria-label="Open alfanar Community"></button>
     </li>
     <li class="proj" data-p="8">
@@ -1135,7 +1135,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       xBtn=document.getElementById('cv-x'),prevB=document.getElementById('cv-prev'),nextB=document.getElementById('cv-next');
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     let cur=0,ci=0,opener=null,isOpen=false;
-    const WEBP=/^(?:mee)/;
+    const WEBP=/^(?:mee|afc)/;
     const src=n=>`media/${n}.${WEBP.test(n)?'webp':'jpg'}`;
     // if a WebP cannot load, use the original JPG
     document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&/\/media\/[^/]+\.webp$/.test(t.src))t.src=t.src.replace(/webp$/,'jpg')},true);
