@@ -704,7 +704,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
 <section class="band" id="case" aria-labelledby="case-title">
   <div class="wrap">
     <div class="case-top">
-      <figure data-reveal style="position:relative"><img src="media/manifesto.jpg" alt="Beyond The Game manifesto post for Aramco Stadium" width="1120" height="1400" loading="lazy"><button class="open" type="button" data-p="0" data-i="0" aria-label="Open Beyond The Game"></button></figure>
+      <figure data-reveal style="position:relative"><picture><source srcset="media/manifesto.webp" type="image/webp"><img src="media/manifesto.jpg" alt="Beyond The Game manifesto post for Aramco Stadium" width="1120" height="1400" loading="lazy"></picture><button class="open" type="button" data-p="0" data-i="0" aria-label="Open Beyond The Game"></button></figure>
       <div data-reveal style="--i:1">
         <span class="tag">Concept campaign · Aramco Stadium</span>
         <h2 id="case-title">Beyond The Game</h2>
@@ -714,10 +714,10 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       </div>
     </div>
     <ul class="posts">
-      <li data-reveal><img src="media/kickoff.jpg" alt="Kick-off post: a hand holds an experience passport in front of the stadium gates" width="1120" height="1400" loading="lazy"><b>Kick-off · Community</b><span>Every experience starts here.</span><button class="open" type="button" data-p="0" data-i="1" aria-label="Open post 1 of Beyond The Game"></button></li>
-      <li data-reveal style="--i:1"><img src="media/offside.jpg" alt="Offside post: a father and son walk past the offside line while the assistant referee raises a flag" width="1120" height="1400" loading="lazy"><b>Offside · Sports</b><span>There's no offside when you're making memories.</span><button class="open" type="button" data-p="0" data-i="2" aria-label="Open post 2 of Beyond The Game"></button></li>
-      <li data-reveal style="--i:2"><img src="media/corner.jpg" alt="Corner post: a purple corner flag turns into a concert ticket" width="1120" height="1400" loading="lazy"><b>Corner · Entertainment</b><span>Every corner has another story.</span><button class="open" type="button" data-p="0" data-i="3" aria-label="Open post 3 of Beyond The Game"></button></li>
-      <li data-reveal style="--i:3"><img src="media/extratime.jpg" alt="Extra time post: a family relaxes in a hammock between the goalposts while the referee holds up a plus 90 board" width="1120" height="1400" loading="lazy"><b>Extra time · Wellness</b><span>Some moments deserve extra time.</span><button class="open" type="button" data-p="0" data-i="4" aria-label="Open post 4 of Beyond The Game"></button></li>
+      <li data-reveal><picture><source srcset="media/kickoff.webp" type="image/webp"><img src="media/kickoff.jpg" alt="Kick-off post: a hand holds an experience passport in front of the stadium gates" width="1120" height="1400" loading="lazy"></picture><b>Kick-off · Community</b><span>Every experience starts here.</span><button class="open" type="button" data-p="0" data-i="1" aria-label="Open post 1 of Beyond The Game"></button></li>
+      <li data-reveal style="--i:1"><picture><source srcset="media/offside.webp" type="image/webp"><img src="media/offside.jpg" alt="Offside post: a father and son walk past the offside line while the assistant referee raises a flag" width="1120" height="1400" loading="lazy"></picture><b>Offside · Sports</b><span>There's no offside when you're making memories.</span><button class="open" type="button" data-p="0" data-i="2" aria-label="Open post 2 of Beyond The Game"></button></li>
+      <li data-reveal style="--i:2"><picture><source srcset="media/corner.webp" type="image/webp"><img src="media/corner.jpg" alt="Corner post: a purple corner flag turns into a concert ticket" width="1120" height="1400" loading="lazy"></picture><b>Corner · Entertainment</b><span>Every corner has another story.</span><button class="open" type="button" data-p="0" data-i="3" aria-label="Open post 3 of Beyond The Game"></button></li>
+      <li data-reveal style="--i:3"><picture><source srcset="media/extratime.webp" type="image/webp"><img src="media/extratime.jpg" alt="Extra time post: a family relaxes in a hammock between the goalposts while the referee holds up a plus 90 board" width="1120" height="1400" loading="lazy"></picture><b>Extra time · Wellness</b><span>Some moments deserve extra time.</span><button class="open" type="button" data-p="0" data-i="4" aria-label="Open post 4 of Beyond The Game"></button></li>
     </ul>
 
     <div class="process">
@@ -1135,8 +1135,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       xBtn=document.getElementById('cv-x'),prevB=document.getElementById('cv-prev'),nextB=document.getElementById('cv-next');
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     let cur=0,ci=0,opener=null,isOpen=false;
-    const WEBP=/^(?:mee|afc|cig|wds|spc|soc-spc|zh-|ev|ig-)/;
-    const src=n=>`media/${n}.${WEBP.test(n)?'webp':'jpg'}`;
+    const src=n=>`media/${n}.webp`;
     // if a WebP cannot load, use the original JPG
     document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&/\/media\/[^/]+\.webp$/.test(t.src))t.src=t.src.replace(/webp$/,'jpg')},true);
     const ipB=document.getElementById('cv-ip'),inB=document.getElementById('cv-inx'),ciE=document.getElementById('cv-ci'),ctE=document.getElementById('cv-ct'),barE=document.getElementById('cv-bar');
