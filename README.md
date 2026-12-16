@@ -2,7 +2,7 @@
 
 Portfolio site for Mohammad Tayih, a Senior Graphic & Multimedia Designer in Toronto.
 
-**Live site:** https://sarrad-code.github.io/graphic-design-portfolio/
+**Live site:** https://www.mohammadtayih.com/
 
 ![Hero of the site: the headline "I turn ideas into visual identities people remember" beside a portrait made of light dots, above the name Mohammad Tayih](docs/hero.jpg)
 
