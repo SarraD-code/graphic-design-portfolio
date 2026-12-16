@@ -500,7 +500,13 @@ main:focus{outline:none;box-shadow:none}
 .a11y h2{font:600 12px/1.2 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--d-muted);margin:4px 0 0}
 .a11y p{margin:0;max-width:72ch;color:var(--d-muted);font-size:15px;line-height:1.6}
 .a11y a{color:var(--d-text)}
-.motion-toggle{justify-self:start;font-family:var(--text);font-size:14px;padding:11px 18px;white-space:nowrap;background:none;color:var(--d-text);cursor:pointer}
+.motion-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:999px;background:none;color:inherit;cursor:pointer;transition:background-color .2s,color .2s}
+.motion-toggle[hidden]{display:none}
+.motion-toggle .i-play,.motion-toggle[aria-pressed=true] .i-pause{display:none}
+.motion-toggle[aria-pressed=true] .i-play{display:inline}
+@media(hover:hover){.motion-toggle:hover{background:var(--d-text);color:var(--ink)}}
+@media(min-width:761px){.mt-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.mt-s{display:none}}
+@media(max-width:760px){.motion-toggle{justify-content:flex-start;gap:10px;width:auto;height:auto;margin-top:6px;padding:13px 14px;border-top:1px solid var(--d-line);border-radius:0;font:600 18px/1.4 var(--text);letter-spacing:inherit}.mt-s{margin-left:auto;color:var(--d-muted)}.motion-toggle:hover{background:none;color:inherit}}
 @media(max-width:820px){.a11y{grid-template-columns:1fr}}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.still [data-reveal]{opacity:1!important;transform:none!important}
@@ -621,7 +627,9 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
   <a class="brand" href="#top">M. Tayih</a>
   <div class="links">
     <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
-    <div class="nav-list" id="nav-list"><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#career">Experience</a><a href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">Resume</a></div><a class="last" href="#contact">Start a project</a>
+    <div class="nav-list" id="nav-list"><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#career">Experience</a><a href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">Resume</a>
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" title="Reduce motion"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M4 2.5h2.8v11H4zM9.2 2.5H12v11H9.2z"/><path class="i-play" d="M4.5 2.2v11.6L13.5 8z"/></svg><span class="mt-t">Reduce motion</span><span class="mt-s" aria-hidden="true">Off</span></button>
+    </div><a class="last" href="#contact">Start a project</a>
   </div>
 </nav>
 
@@ -940,7 +948,6 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
     <section class="a11y" id="accessibility" aria-labelledby="a11y-title">
       <h2 id="a11y-title" class="hud">Accessibility</h2>
       <p>This site is designed to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. That goes beyond WCAG 2.0, Level AA, the standard set by Ontario's Accessibility for Ontarians with Disabilities Act (AODA). It works with a keyboard and screen readers, respects your device's reduced-motion setting, and gives English descriptions for designs written in Arabic. Most of the videos do not have captions yet. If anything here is hard to use, or you need a project in another format, email <a href="mailto:mohammad.tayih9@gmail.com?subject=Accessibility">mohammad.tayih9@gmail.com</a> and I will get back to you.</p>
-      <button type="button" class="pill ghost motion-toggle" id="motion-toggle" aria-pressed="false">Reduce motion</button>
     </section>
     <div class="foot hud"><span>Mohammad Tayih · Toronto, ON</span><a href="#accessibility">Accessibility</a><a href="https://www.linkedin.com/in/mohammad-tayih">LinkedIn ↗︎</a></div>
   </div>
@@ -1400,7 +1407,9 @@ document.querySelectorAll('.vid[data-yt] .vid-screen').forEach(function(b){b.add
 </script>
 <script>
 (function(){var b=document.getElementById('motion-toggle');if(!b)return;var on=document.documentElement.classList.contains('still');
-b.setAttribute('aria-pressed',String(on));b.textContent=on?'Turn motion back on':'Reduce motion';
+b.setAttribute('aria-pressed',String(on));b.querySelector('.mt-s').textContent=on?'On':'Off';b.title=on?'Turn motion back on':'Reduce motion';
+// the device already asks for less motion, so there is nothing to switch
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)b.hidden=true;
 b.addEventListener('click',function(){try{localStorage.setItem('mt-still',on?'0':'1')}catch(e){}
   try{sessionStorage.setItem('mt-y',String(scrollY))}catch(e){}location.reload();});
 try{var y=sessionStorage.getItem('mt-y');if(y!==null){sessionStorage.removeItem('mt-y');addEventListener('load',function(){scrollTo(0,+y)})}}catch(e){}
