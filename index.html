@@ -199,6 +199,23 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .ticks i.on{background:var(--accent)}
 @media(max-width:700px){.stepcap{grid-template-columns:1fr}.route{height:22svh}}
 
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px)}
+.about h2 .sign{color:var(--accent);font-size:1.15em;line-height:.8;display:inline-block}
+.about p{margin:18px 0 0;max-width:62ch;color:var(--body)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.stat{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.stat:nth-child(odd){padding-right:20px;border-right:1px solid var(--line)}
+.stat:nth-child(even){padding-left:20px}
+.stat .v{font:700 clamp(54px,6vw,86px)/.9 var(--display);color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{display:block;margin-top:6px;font-size:15px;color:var(--body)}
+.clients{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 40px}
+.clients div{padding:18px 0;border-top:1px solid var(--line)}
+.clients b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+.clients p{margin:0;font:500 19px/1.35 var(--display);color:var(--ink)}
+.skills{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+
 /* documents */
 .docs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
 .docs a{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 14px 22px;background:var(--white);border:1px solid var(--line);border-radius:6px;text-decoration:none;transition:background .2s,color .2s,transform .3s var(--out)}
@@ -317,6 +334,14 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
   .ly-cap{bottom:22px;flex-direction:column;gap:6px}
   .ly-cap-b{font-size:14px}
 }
+
+/* philosophy */
+.phil{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,80px);align-items:end}
+.phil h2{font-size:clamp(44px,6.6vw,104px)}
+.phil h2 span{color:var(--accent)}
+.phil p{margin:0;color:var(--body);max-width:52ch}
+.phil .lime{font:600 clamp(24px,2.4vw,34px)/1.1 var(--display);text-transform:uppercase;color:var(--ink);margin-bottom:18px}
+@media(max-width:900px){.phil{grid-template-columns:1fr}}
 
 /* project viewer */
 .reel__card,.posts li{position:relative}
@@ -771,6 +796,41 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
   </div>
 </section>
 
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="about">
+      <div data-reveal>
+        <span class="tag">About</span>
+        <h2 id="about-title" style="margin-top:16px">Bold ideas, delivered with discipline. <span class="sign">Mohammad</span></h2>
+        <p>I'm a Senior Graphic &amp; Multimedia Designer who turns a brief into one clear idea and carries it across every format. In eleven years I have designed for government ministries, a national bank, an energy manufacturer and global automotive brands, and led design teams.</p>
+        <p>I design in Arabic and English, I shoot photography and video, and I brought AI-assisted design into a corporate team to close real production gaps. I'm now based in Toronto.</p>
+        <div class="skills"><span class="chip">Brand strategy</span><span class="chip">Art direction</span><span class="chip">Visual identity</span><span class="chip">Typography</span><span class="chip">Digital design</span><span class="chip">Print design</span><span class="chip">Packaging</span><span class="chip">Campaigns</span><span class="chip">UI design</span><span class="chip">Photo and video</span></div>
+      </div>
+      <div class="stats" data-reveal style="--i:1">
+        <div class="stat"><div class="v" data-to="11">11</div><span>years across government, banking, energy, automotive and events</span></div>
+        <div class="stat"><div class="v" data-to="7000" data-plus="1">7,000+</div><span>social media posts, sized for every platform</span></div>
+        <div class="stat"><div class="v" data-to="70" data-plus="1">70+</div><span>local and international exhibitions</span></div>
+        <div class="stat"><div class="v" data-to="119">119</div><span>cars in a Guinness World Record event</span></div>
+      </div>
+    </div>
+    <div class="clients">
+      <div data-reveal><b>Government</b><p>Ministry of Defense · Ministry of Education · Ministry of Municipal and Rural Affairs and Housing · Ministry of Health · Ministry of Housing and Sakani · Real Estate Development Fund · Saudi Authority for Intellectual Property · Saudi Broadcasting Authority · Water Regulator</p></div>
+      <div data-reveal style="--i:1"><b>Brands</b><p>alfanar electric · Banque Saudi Fransi · flynas · Alfa Romeo · Jeep · Dodge · Mopar · noon · Tilal Hitten · Zaha Design · Dirah Circus</p></div>
+      <div data-reveal style="--i:2"><b>Education, health and food</b><p>Saudi Electronic University · KFMC · Sutis · Dunyasi · Papparoti · LACB · Tamra · Guylian · Concerto · Woks · Usta Asim · Ibn Gaith · Greens · EAT Zero</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" style="padding-top:0">
+  <div class="wrap phil">
+    <h2 id="phil-title" data-reveal>Good design gets attention. <span>Great design stays with you.</span></h2>
+    <div data-reveal style="--i:1">
+      <p class="lime">A squeeze of lime doesn't change a dish. It wakes it up.</p>
+      <p>That's how I treat a brand. I don't start by replacing what's there. I find the one move that brings it to life, then protect it across every file, every platform and every deadline.</p>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -1111,6 +1171,14 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
     document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
   }else document.querySelectorAll('[data-reveal]').forEach(show);
   setTimeout(()=>document.querySelectorAll('[data-reveal]').forEach(show),2500);
+
+  // stat counters (final values are in the HTML at rest)
+  if(!reduced&&'IntersectionObserver' in window){
+    const co=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
+      const el=e.target,to=+el.dataset.to,plus=el.dataset.plus,t0=performance.now();
+      const step=n=>{const k=Math.min(1,(n-t0)/1300);el.textContent=Math.round(to*easeOutCubic(k)).toLocaleString('en-CA')+(plus?'+':'');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})},{threshold:.6});
+    document.querySelectorAll('.stat .v').forEach(v=>co.observe(v));
+  }
 
 }
 </script>
