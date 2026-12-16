@@ -6,13 +6,14 @@ This portfolio is designed to meet the Web Content Accessibility Guidelines (WCA
 
 - **Keyboard navigation:** links, buttons and projects can be reached and used with a keyboard, and a skip link jumps to the main content. In the project viewer, the arrow keys move between images, Escape closes it, and focus returns to where you were. Focused items have a visible outline.
 - **Reduced motion:** the site follows your device's reduced-motion setting. A "Reduce motion" button in the footer turns motion off on any device and remembers your choice.
+- **Pause control:** the Instagram preview in the Social media project changes slides every four seconds and has a pause button. It does not start by itself when reduced motion is on.
 - **Colour contrast:** body text, headings and links in the main palette have a contrast ratio of at least 5:1 against their background. White text on the main buttons and section labels is at least 4.6:1. Level AA asks for 4.5:1.
 - **Alt text:** images on the main page and in the project viewer have text descriptions, and designs in Arabic are described in English. Screen readers announce each description as you move between images. Decorative images are hidden from screen readers.
 
 ## Known gaps
 
 - **Captions:** most of the videos in the motion section do not have captions. They are hosted on YouTube, so captions need to be added there.
-- **Auto-playing carousel:** the Instagram preview in the Social media project moves on every second until you tap or swipe it. It does not play when reduced motion is on.
+- **Moving size previews:** in the Social media project, the campaign size sets keep highlighting one format after another. The "Reduce motion" setting stops this, but there is no pause button beside them.
 
 ## Feedback
 
