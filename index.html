@@ -258,6 +258,7 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .proj-img img{display:block;width:100%;height:118%;object-fit:cover;transform:translate3d(0,var(--py,-7%),0);transition:scale .9s var(--out)}
 .proj:hover .proj-img img{scale:1.05}
 @media(max-width:820px){.work-head{grid-template-columns:1fr}.proj,.proj:nth-child(even){grid-template-columns:1fr;gap:22px}.proj .proj-img{order:-1}.proj:nth-child(even) .proj-meta{order:0}.proj h3{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.js .proj-img{clip-path:none;transition:none}.proj-img img{transform:none;height:100%}}
 
 
 /* motion */
@@ -405,7 +406,13 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
   .cv-panel{border-left:0;border-top:1px solid var(--d-line);padding:18px 16px 24px}
   .cv-top{position:absolute;top:8px;left:16px;right:16px}
 }
+@media(prefers-reduced-motion:reduce){.cv,.cv-line,.cv-panel>.cv-in,#cv-img{transition:none!important}}
 
+@media(prefers-reduced-motion:reduce){
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .reel__frame img{transform:none!important}
+  .cta,.posts img,.docs a{transition:none}
+}
 .hero-cv{display:inline-block;margin-top:16px;font-weight:600;font-size:15px;color:var(--d-text);text-decoration:none;border-bottom:1px solid var(--lav);padding-bottom:2px;transition:color .2s,border-color .2s}
 .hero-cv:hover{color:var(--gold);border-color:var(--gold)}
 
@@ -440,6 +447,24 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 @media(max-width:820px){.cv-cap{font-size:13px;padding:9px 12px}.cv.has-cap #cv-img{max-height:40svh}}
 
 
+.skip{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 18px;border-radius:8px;background:var(--white);color:var(--ink);font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+main:focus{outline:none;box-shadow:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--accent)}
+.cv-arrow:focus-visible,.vid-screen:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px var(--accent)}
+.a11y{margin-top:clamp(40px,6vw,72px);padding-top:28px;border-top:1px solid var(--d-line);display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:16px 32px;align-items:start}
+.a11y h2{font:600 12px/1.2 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--d-muted);margin:4px 0 0}
+.a11y p{margin:0;max-width:72ch;color:var(--d-muted);font-size:15px;line-height:1.6}
+.a11y a{color:var(--d-text)}
+.motion-toggle{font-size:14px;padding:11px 18px;white-space:nowrap;background:none;color:var(--d-text);cursor:pointer}
+.foot a+a{margin-left:18px}
+@media(max-width:820px){.a11y{grid-template-columns:1fr}}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.still [data-reveal]{opacity:1!important;transform:none!important}
+html.still .proj-img{clip-path:none!important}
+html.still .proj-img img{transform:none!important;height:100%}
+html.still .statement .w{color:var(--ink)}
+html.still .statement .w.hi{color:var(--accent)}
 
 .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,.42fr)!important;align-items:end}
 .hero-main{grid-column:1}
@@ -471,12 +496,15 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 
 .hfill{--r:0px;--mx:-999px;--my:-999px;color:transparent!important;-webkit-background-clip:text;background-clip:text;background-image:radial-gradient(circle var(--r) at var(--mx) var(--my),var(--hf) 98%,var(--ht) 100%);transition:--r .55s cubic-bezier(.22,1,.36,1)}
 .hfill.on{--r:clamp(70px,8vw,150px)}
+html.still .hfill{transition:none}
 
 .proj-img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#977DFF 0%,#0033FF 70%,#0600AB 100%);mix-blend-mode:color;opacity:.92;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
 .proj-img img{filter:brightness(.82) contrast(1.05);transition:filter .7s cubic-bezier(.22,1,.36,1),scale .9s var(--out)}
 .proj-more{z-index:2}
 .proj:hover .proj-img::after,.proj:focus-within .proj-img::after{opacity:0}
 .proj:hover .proj-img img,.proj:focus-within .proj-img img{filter:none}
+@media(prefers-reduced-motion:reduce){.proj-img::after,.proj-img img{transition:none}}
+html.still .proj-img::after{opacity:0}html.still .proj-img img{filter:none}
 
 .cv-gdesc{flex-basis:100%;margin:10px 0 18px;display:flex;flex-direction:column;gap:12px}
 .cv-gdesc dd{color:var(--d-text)}
@@ -527,6 +555,8 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .cv-sizes.hl .sz img{filter:brightness(.6) saturate(.8)}
 .cv-sizes .sz.on{z-index:2}.cv-sizes .sz.on img{filter:none;transform:scale(1.06);box-shadow:0 2.4cqw 4.8cqw rgba(0,0,30,.75),0 0 0 .2cqw #FFC83D}
 .sz figcaption{transition:transform .5s cubic-bezier(.16,1,.3,1)}.cv-sizes .sz.on figcaption{transform:translateY(.9cqw)}
+html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz img{animation:none!important}
+@media (prefers-reduced-motion:reduce){.cv-sizes::before,.cv-sizes .sz,.cv-sizes .sz img{animation:none!important}}
 @media (max-width:860px){.cv-sizes{width:min(100%,calc(40svh*16/9))}}
 
 @media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)!important}.hero h1{font-size:clamp(38px,10.5vw,64px)}}
@@ -534,7 +564,8 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 </style>
 </head>
 <body>
-<nav class="nav">
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');if(m){event.preventDefault();m.focus({preventScroll:true});m.scrollIntoView();}">Skip to content</a>
+<nav class="nav" aria-label="Main">
   <a class="brand" href="#top">M. Tayih</a>
   <div class="links">
     <a href="#work">Work</a><a href="#case">Process</a><a href="#about">About</a><a href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">Resume</a><a class="last" href="#contact">Start a project</a>
@@ -544,7 +575,7 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 <header class="hero dark" id="top">
   <figure class="portrait" id="portrait" style="margin:0">
     <img src="media/portrait-wide.jpg" alt="Portrait of Mohammad Tayih" width="2000" height="964">
-    <canvas id="dots"></canvas>
+    <canvas id="dots" aria-hidden="true"></canvas>
   </figure>
   <div class="wrap">
     <div class="hero-grid">
@@ -552,11 +583,11 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
         <h1>I turn ideas into visual identities people <span class="sign">remember.</span></h1>
         <p class="lead">Brand identity and art direction, plus AI product visuals and video that replace costly shoots.</p>
         <div class="hero-actions">
-          <a class="pill cta" href="#work">View my work <span>↓</span></a>
+          <a class="pill cta" href="#work">View my work <span aria-hidden="true">↓</span></a>
           <a class="pill ghost" href="#contact">Start a project</a>
-          <a class="hero-cv" href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">View my resume <span>↗︎</span></a>
+          <a class="hero-cv" href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">View my resume <span aria-hidden="true">↗︎</span></a>
         </div>
-        <ul class="hero-stats">
+        <ul class="hero-stats" aria-label="At a glance">
           <li><b>11</b><span>years</span></li>
           <li><b>7,000+</b><span>social posts</span></li>
           <li><b>70+</b><span>exhibitions</span></li>
@@ -564,13 +595,13 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
       </div>
     </div>
     <span id="clock" hidden></span>
-    <div class="fit fill" id="namefill"><span id="wordmark">Mohammad <span class="o">Tayih</span></span></div>
+    <div class="fit fill" id="namefill" aria-hidden="true"><span id="wordmark">Mohammad <span class="o">Tayih</span></span></div>
     <p class="hero-role" id="hero-role"><span>Senior Graphic &amp; Multimedia Designer · Toronto</span></p>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 
-<section class="dark work" id="work">
+<section class="dark work" id="work" aria-labelledby="work-title">
   <div class="wrap">
     <div class="work-head stack">
       <div data-reveal><span class="tag">Selected work</span><h2 id="work-title" style="margin-top:18px">Ideas brought to life</h2></div>
@@ -578,50 +609,50 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
     </div>
     <ol class="plist">
     <li class="proj" data-p="1">
-      <div class="proj-meta"><span class="proj-n hud">01 / 08</span><span class="k hud">alfanar · Dubai</span><h3>Middle East Energy</h3><p>Five bilingual key visuals, built by hand, carried from the gate to a 500 m² stand for alfanar's Diamond Sponsorship.</p><span class="proj-go">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/mee.jpg" alt="alfanar key visual for Middle East Energy: SF6-free switchgear on a glowing platform under a sweeping arch" decoding="async" loading="lazy" style="object-position:35% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
-      <button class="open" type="button" data-p="1"></button>
+      <div class="proj-meta"><span class="proj-n hud">01 / 08</span><span class="k hud">alfanar · Dubai</span><h3>Middle East Energy</h3><p>Five bilingual key visuals, built by hand, carried from the gate to a 500 m² stand for alfanar's Diamond Sponsorship.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/mee.jpg" alt="alfanar key visual for Middle East Energy: SF6-free switchgear on a glowing platform under a sweeping arch" decoding="async" loading="lazy" style="object-position:35% 50%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="1" aria-label="Open Middle East Energy"></button>
     </li>
     <li class="proj" data-p="2">
-      <div class="proj-meta"><span class="proj-n hud">02 / 08</span><span class="k hud">alfanar · Paris</span><h3>CIGRE Paris Session</h3><p>An SF₆-free switchgear growing out of its own patch of green, for alfanar's stand at the world's leading power systems event.</p><span class="proj-go">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/cig.jpg" alt="alfanar key visual: Dry Air SF6-free switchgear standing on a floating island of grass with leaves in the air" decoding="async" loading="lazy" style="object-position:72% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
-      <button class="open" type="button" data-p="2"></button>
+      <div class="proj-meta"><span class="proj-n hud">02 / 08</span><span class="k hud">alfanar · Paris</span><h3>CIGRE Paris Session</h3><p>An SF₆-free switchgear growing out of its own patch of green, for alfanar's stand at the world's leading power systems event.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/cig.jpg" alt="alfanar key visual: Dry Air SF6-free switchgear standing on a floating island of grass with leaves in the air" decoding="async" loading="lazy" style="object-position:72% 50%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="2" aria-label="Open CIGRE Paris Session"></button>
     </li>
     <li class="proj" data-p="3">
-      <div class="proj-meta"><span class="proj-n hud">03 / 08</span><span class="k hud">Social media · Identity</span><h3>World Defense Show</h3><p>One identity across print, gifts and social for the Ministry of Defense, plus same-day infographics for 23 contracts.</p><span class="proj-go">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/wds.jpg" alt="Arabic announcement for the World Defense Show with the Ministry of Defense and show logos" decoding="async" loading="lazy" style="object-position:30% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
-      <button class="open" type="button" data-p="3"></button>
+      <div class="proj-meta"><span class="proj-n hud">03 / 08</span><span class="k hud">Social media · Identity</span><h3>World Defense Show</h3><p>One identity across print, gifts and social for the Ministry of Defense, plus same-day infographics for 23 contracts.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/wds.jpg" alt="Arabic announcement for the World Defense Show with the Ministry of Defense and show logos" decoding="async" loading="lazy" style="object-position:30% 50%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="3" aria-label="Open World Defense Show"></button>
     </li>
     <li class="proj" data-p="4">
-      <div class="proj-meta"><span class="proj-n hud">04 / 08</span><span class="k hud">Ministry of Education</span><h3>Sustainable Partnerships</h3><p>A national conference designed from the stage to the screens, and the photo shoot behind its key visual.</p><span class="proj-go">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/spc.jpg" alt="Conference entrance with a purple carpet between green LED walls" decoding="async" loading="lazy" style="object-position:50% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
-      <button class="open" type="button" data-p="4"></button>
+      <div class="proj-meta"><span class="proj-n hud">04 / 08</span><span class="k hud">Ministry of Education</span><h3>Sustainable Partnerships</h3><p>A national conference designed from the stage to the screens, and the photo shoot behind its key visual.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/spc.jpg" alt="Conference entrance with a purple carpet between green LED walls" decoding="async" loading="lazy" style="object-position:50% 50%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="4" aria-label="Open Sustainable Partnerships"></button>
     </li>
     <li class="proj" data-p="5">
-      <div class="proj-meta"><span class="proj-n hud">05 / 08</span><span class="k hud">alfanar · Ministries</span><h3>Social media</h3><p>800+ posts for alfanar, plus bilingual post series for the World Defense Show and the Sustainable Partnerships Conference.</p><span class="proj-go">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/ev.jpg" alt="alfanar social post: an electric car charging on a home driveway at night" decoding="async" loading="lazy" style="object-position:50% 55%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
-      <button class="open" type="button" data-p="5"></button>
+      <div class="proj-meta"><span class="proj-n hud">05 / 08</span><span class="k hud">alfanar · Ministries</span><h3>Social media</h3><p>800+ posts for alfanar, plus bilingual post series for the World Defense Show and the Sustainable Partnerships Conference.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/ev.jpg" alt="alfanar social post: an electric car charging on a home driveway at night" decoding="async" loading="lazy" style="object-position:50% 55%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="5" aria-label="Open Social media"></button>
     </li>
     <li class="proj" data-p="6">
-      <div class="proj-meta"><span class="proj-n hud">06 / 08</span><span class="k hud">Brand identity</span><h3>Zaha Design</h3><p>An identity of interconnected curves for an interior design studio in Riyadh, from a hand sketch to signage, stationery and site wear.</p><span class="proj-go">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/cover-zaha.jpg" alt="The original hand sketch of the Zaha Design logo" decoding="async" loading="lazy" style="object-position:50% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
-      <button class="open" type="button" data-p="6"></button>
+      <div class="proj-meta"><span class="proj-n hud">06 / 08</span><span class="k hud">Brand identity</span><h3>Zaha Design</h3><p>An identity of interconnected curves for an interior design studio in Riyadh, from a hand sketch to signage, stationery and site wear.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/cover-zaha.jpg" alt="The original hand sketch of the Zaha Design logo" decoding="async" loading="lazy" style="object-position:50% 50%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="6" aria-label="Open Zaha Design"></button>
     </li>
     <li class="proj" data-p="7">
-      <div class="proj-meta"><span class="proj-n hud">07 / 08</span><span class="k hud">Brand identity · alfanar</span><h3>alfanar Community</h3><p>A community brand built like a lighthouse: four shapes, one shared light.</p><span class="proj-go">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/cover-afc.jpg" alt="The alfanar Community logo on its construction grid" decoding="async" loading="lazy" style="object-position:50% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
-      <button class="open" type="button" data-p="7"></button>
+      <div class="proj-meta"><span class="proj-n hud">07 / 08</span><span class="k hud">Brand identity · alfanar</span><h3>alfanar Community</h3><p>A community brand built like a lighthouse: four shapes, one shared light.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/cover-afc.jpg" alt="The alfanar Community logo on its construction grid" decoding="async" loading="lazy" style="object-position:50% 50%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="7" aria-label="Open alfanar Community"></button>
     </li>
     <li class="proj" data-p="8">
-      <div class="proj-meta"><span class="proj-n hud">08 / 08</span><span class="k hud">Education · Government · Events</span><h3>Infographics</h3><p>Four information systems for a university, two government bodies and the Ministry of Defense: dense facts made readable at a glance, in Arabic and English.</p><span class="proj-go">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/ig-seu4.jpg" alt="Saudi Electronic University infographic for the Thakaa AI bootcamp with two glowing robots" decoding="async" loading="lazy" style="object-position:50% 22%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
-      <button class="open" type="button" data-p="8"></button>
+      <div class="proj-meta"><span class="proj-n hud">08 / 08</span><span class="k hud">Education · Government · Events</span><h3>Infographics</h3><p>Four information systems for a university, two government bodies and the Ministry of Defense: dense facts made readable at a glance, in Arabic and English.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/ig-seu4.jpg" alt="Saudi Electronic University infographic for the Thakaa AI bootcamp with two glowing robots" decoding="async" loading="lazy" style="object-position:50% 22%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="8" aria-label="Open Infographics"></button>
     </li>
     </ol>
   </div>
 </section>
 
-<section class="band" id="editorial">
+<section class="band" id="editorial" aria-labelledby="docs-title">
   <div class="wrap">
     <div class="process-head" data-reveal style="border:0;padding:0">
       <div><span class="tag">Editorial design</span><h2 id="docs-title" style="margin-top:16px">Read the full documents</h2></div>
@@ -639,33 +670,33 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
   </div>
 </section>
 
-<section class="dark motion" id="motion">
+<section class="dark motion" id="motion" aria-labelledby="motion-title">
   <div class="wrap">
     <div class="work-head">
       <div data-reveal><span class="tag">Motion &amp; video</span><h2 id="motion-title" style="margin-top:18px">Campaigns that move</h2></div>
       <p class="lead" data-reveal style="--i:1">Motion graphics, animated ads and short-form video for government, healthcare, retail, real estate and automotive clients, made in After Effects and Premiere Pro.</p>
     </div>
     <ul class="vids">
-      <li data-reveal style="--i:0"><div class="vid" data-yt="OJdJ62GZM5A"><button class="vid-screen" type="button"><img class="vid-thumb" src="https://i.ytimg.com/vi/OJdJ62GZM5A/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud">01</span><span class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Ministry of Housing</span><span class="vid-k hud">Government</span><a class="vid-go" href="https://youtu.be/OJdJ62GZM5A" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:1"><div class="vid" data-yt="TXCxwhHt6jo"><button class="vid-screen" type="button"><img class="vid-thumb" src="https://i.ytimg.com/vi/TXCxwhHt6jo/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud">02</span><span class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">noon</span><span class="vid-k hud">E-commerce</span><a class="vid-go" href="https://youtu.be/TXCxwhHt6jo" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:2"><div class="vid" data-yt="VI1uJlzlrPE"><button class="vid-screen" type="button"><img class="vid-thumb" src="https://i.ytimg.com/vi/VI1uJlzlrPE/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud">03</span><span class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">KFMC</span><span class="vid-k hud">Healthcare</span><a class="vid-go" href="https://youtu.be/VI1uJlzlrPE" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:3"><div class="vid" data-yt="37cGTPtnSD4"><button class="vid-screen" type="button"><img class="vid-thumb" src="https://i.ytimg.com/vi/37cGTPtnSD4/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud">04</span><span class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">EAT Zero</span><span class="vid-k hud">Food and drink</span><a class="vid-go" href="https://youtu.be/37cGTPtnSD4" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:0"><div class="vid" data-yt="UQ8dNDTnS0I"><button class="vid-screen" type="button"><img class="vid-thumb" src="https://i.ytimg.com/vi/UQ8dNDTnS0I/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud">05</span><span class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Tilal Hitten</span><span class="vid-k hud">Real estate</span><a class="vid-go" href="https://www.youtube.com/watch?v=UQ8dNDTnS0I" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:1"><div class="vid" data-yt="uQ2yQSOg1uU"><button class="vid-screen" type="button"><img class="vid-thumb" src="https://i.ytimg.com/vi/uQ2yQSOg1uU/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud">06</span><span class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Iftar · Mopar</span><span class="vid-k hud">Automotive</span><a class="vid-go" href="https://www.youtube.com/watch?v=uQ2yQSOg1uU" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:2"><div class="vid vid-short" data-yt="WcugbKTHDgs"><button class="vid-screen" type="button"><img class="vid-thumb" src="https://i.ytimg.com/vi/WcugbKTHDgs/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud">07</span><span class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Short-form video</span><span class="vid-k hud">Vertical · 9:16</span><a class="vid-go" href="https://youtube.com/shorts/WcugbKTHDgs" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:3"><div class="vid vid-short" data-yt="6IZNplOXcls"><button class="vid-screen" type="button"><img class="vid-thumb" src="https://i.ytimg.com/vi/6IZNplOXcls/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud">08</span><span class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Short-form video</span><span class="vid-k hud">Vertical · 9:16</span><a class="vid-go" href="https://youtube.com/shorts/6IZNplOXcls" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:0"><div class="vid" data-yt="OJdJ62GZM5A"><button class="vid-screen" type="button" aria-label="01 Play Ministry of Housing"><img class="vid-thumb" src="https://i.ytimg.com/vi/OJdJ62GZM5A/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud" aria-hidden="true">01</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Ministry of Housing</span><span class="vid-k hud">Government</span><a class="vid-go" href="https://youtu.be/OJdJ62GZM5A" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:1"><div class="vid" data-yt="TXCxwhHt6jo"><button class="vid-screen" type="button" aria-label="02 Play noon"><img class="vid-thumb" src="https://i.ytimg.com/vi/TXCxwhHt6jo/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud" aria-hidden="true">02</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">noon</span><span class="vid-k hud">E-commerce</span><a class="vid-go" href="https://youtu.be/TXCxwhHt6jo" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:2"><div class="vid" data-yt="VI1uJlzlrPE"><button class="vid-screen" type="button" aria-label="03 Play KFMC"><img class="vid-thumb" src="https://i.ytimg.com/vi/VI1uJlzlrPE/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud" aria-hidden="true">03</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">KFMC</span><span class="vid-k hud">Healthcare</span><a class="vid-go" href="https://youtu.be/VI1uJlzlrPE" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:3"><div class="vid" data-yt="37cGTPtnSD4"><button class="vid-screen" type="button" aria-label="04 Play EAT Zero"><img class="vid-thumb" src="https://i.ytimg.com/vi/37cGTPtnSD4/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud" aria-hidden="true">04</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">EAT Zero</span><span class="vid-k hud">Food and drink</span><a class="vid-go" href="https://youtu.be/37cGTPtnSD4" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:0"><div class="vid" data-yt="UQ8dNDTnS0I"><button class="vid-screen" type="button" aria-label="05 Play Tilal Hitten"><img class="vid-thumb" src="https://i.ytimg.com/vi/UQ8dNDTnS0I/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud" aria-hidden="true">05</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Tilal Hitten</span><span class="vid-k hud">Real estate</span><a class="vid-go" href="https://www.youtube.com/watch?v=UQ8dNDTnS0I" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:1"><div class="vid" data-yt="uQ2yQSOg1uU"><button class="vid-screen" type="button" aria-label="06 Play Iftar · Mopar"><img class="vid-thumb" src="https://i.ytimg.com/vi/uQ2yQSOg1uU/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud" aria-hidden="true">06</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Iftar · Mopar</span><span class="vid-k hud">Automotive</span><a class="vid-go" href="https://www.youtube.com/watch?v=uQ2yQSOg1uU" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:2"><div class="vid vid-short" data-yt="WcugbKTHDgs"><button class="vid-screen" type="button" aria-label="07 Play Short-form video"><img class="vid-thumb" src="https://i.ytimg.com/vi/WcugbKTHDgs/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud" aria-hidden="true">07</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Short-form video</span><span class="vid-k hud">Vertical · 9:16</span><a class="vid-go" href="https://youtube.com/shorts/WcugbKTHDgs" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:3"><div class="vid vid-short" data-yt="6IZNplOXcls"><button class="vid-screen" type="button" aria-label="08 Play Short-form video"><img class="vid-thumb" src="https://i.ytimg.com/vi/6IZNplOXcls/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="vid-n hud" aria-hidden="true">08</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Short-form video</span><span class="vid-k hud">Vertical · 9:16</span><a class="vid-go" href="https://youtube.com/shorts/6IZNplOXcls" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
     </ul>
   </div>
 </section>
 
 
 
-<section class="statement" style="padding-top:0"><div class="wrap"><p data-words>Don't just show people something. <em class="hi">Give them something to join.</em></p></div></section>
+<section class="statement" style="padding-top:0" aria-label="Approach"><div class="wrap"><p data-words>Don't just show people something. <em class="hi">Give them something to join.</em></p></div></section>
 
-<section class="band" id="case">
+<section class="band" id="case" aria-labelledby="case-title">
   <div class="wrap">
     <div class="case-top">
-      <figure data-reveal style="position:relative"><img src="media/manifesto.jpg" alt="Beyond The Game manifesto post for Aramco Stadium" width="1120" height="1400" loading="lazy"><button class="open" type="button" data-p="0" data-i="0"></button></figure>
+      <figure data-reveal style="position:relative"><img src="media/manifesto.jpg" alt="Beyond The Game manifesto post for Aramco Stadium" width="1120" height="1400" loading="lazy"><button class="open" type="button" data-p="0" data-i="0" aria-label="Open Beyond The Game"></button></figure>
       <div data-reveal style="--i:1">
         <span class="tag">Concept campaign · Aramco Stadium</span>
         <h2 id="case-title">Beyond The Game</h2>
@@ -675,10 +706,10 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
       </div>
     </div>
     <ul class="posts">
-      <li data-reveal><img src="media/kickoff.jpg" alt="Kick-off post: a hand holds an experience passport in front of the stadium gates" width="1120" height="1400" loading="lazy"><b>Kick-off · Community</b><span>Every experience starts here.</span><button class="open" type="button" data-p="0" data-i="1"></button></li>
-      <li data-reveal style="--i:1"><img src="media/offside.jpg" alt="Offside post: a father and son walk past the offside line while the assistant referee raises a flag" width="1120" height="1400" loading="lazy"><b>Offside · Sports</b><span>There's no offside when you're making memories.</span><button class="open" type="button" data-p="0" data-i="2"></button></li>
-      <li data-reveal style="--i:2"><img src="media/corner.jpg" alt="Corner post: a purple corner flag turns into a concert ticket" width="1120" height="1400" loading="lazy"><b>Corner · Entertainment</b><span>Every corner has another story.</span><button class="open" type="button" data-p="0" data-i="3"></button></li>
-      <li data-reveal style="--i:3"><img src="media/extratime.jpg" alt="Extra time post: a family relaxes in a hammock between the goalposts while the referee holds up a plus 90 board" width="1120" height="1400" loading="lazy"><b>Extra time · Wellness</b><span>Some moments deserve extra time.</span><button class="open" type="button" data-p="0" data-i="4"></button></li>
+      <li data-reveal><img src="media/kickoff.jpg" alt="Kick-off post: a hand holds an experience passport in front of the stadium gates" width="1120" height="1400" loading="lazy"><b>Kick-off · Community</b><span>Every experience starts here.</span><button class="open" type="button" data-p="0" data-i="1" aria-label="Open post 1 of Beyond The Game"></button></li>
+      <li data-reveal style="--i:1"><img src="media/offside.jpg" alt="Offside post: a father and son walk past the offside line while the assistant referee raises a flag" width="1120" height="1400" loading="lazy"><b>Offside · Sports</b><span>There's no offside when you're making memories.</span><button class="open" type="button" data-p="0" data-i="2" aria-label="Open post 2 of Beyond The Game"></button></li>
+      <li data-reveal style="--i:2"><img src="media/corner.jpg" alt="Corner post: a purple corner flag turns into a concert ticket" width="1120" height="1400" loading="lazy"><b>Corner · Entertainment</b><span>Every corner has another story.</span><button class="open" type="button" data-p="0" data-i="3" aria-label="Open post 3 of Beyond The Game"></button></li>
+      <li data-reveal style="--i:3"><img src="media/extratime.jpg" alt="Extra time post: a family relaxes in a hammock between the goalposts while the referee holds up a plus 90 board" width="1120" height="1400" loading="lazy"><b>Extra time · Wellness</b><span>Some moments deserve extra time.</span><button class="open" type="button" data-p="0" data-i="4" aria-label="Open post 4 of Beyond The Game"></button></li>
     </ul>
 
     <div class="process">
@@ -698,21 +729,21 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
   </div>
 </section>
 
-<section class="statement" style="padding-top:0"><div class="wrap"><p data-words>I study people <em class="hi">before I design for them.</em></p></div></section>
+<section class="statement" style="padding-top:0" aria-label="Approach"><div class="wrap"><p data-words>I study people <em class="hi">before I design for them.</em></p></div></section>
 
-<section class="stage dark" id="career" style="height:560svh">
+<section class="stage dark" id="career" style="height:560svh" aria-labelledby="career-title">
   <div class="pin ly-pin">
     <div class="ly-top">
       <div><span class="tag">Experience</span><h2 id="career-title" style="margin-top:16px">Eleven years on the show floor</h2></div>
-      <div class="year">2015</div>
+      <div class="year" aria-hidden="true">2015</div>
     </div>
     <ol class="ly-rail">
       <li class="ly" data-i="0" style="--x:0.120">
         <div class="ly-swing">
-          <span class="ly-strap"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
-          <span class="ly-clip"></span>
+          <span class="ly-strap" aria-hidden="true"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
+          <span class="ly-clip" aria-hidden="true"></span>
           <article class="ly-card">
-            <span class="ly-hole"></span>
+            <span class="ly-hole" aria-hidden="true"></span>
             <div class="ly-head"><span>Access · All areas</span><b>01</b></div>
             <div class="ly-vis ly-logo ly-lt ly-tmd3"><img src="media/logo-tmd3.png" alt="TMD3 logo" loading="lazy"></div>
             <div class="ly-body">
@@ -721,17 +752,17 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
               <p class="ly-org">TMD3 Advertising &amp; Media</p>
               <p class="ly-city">Riyadh</p>
             </div>
-            <div class="ly-foot"><span class="ly-bar"></span><span>MT-2015</span></div>
+            <div class="ly-foot" aria-hidden="true"><span class="ly-bar"></span><span>MT-2015</span></div>
           </article>
         </div>
         <p class="sr">Graphic Designer, TMD3 Advertising &amp; Media, 2015 to 2018. Ads, social media graphics and event artwork for automotive brands, plus video editing and motion graphics in Premiere Pro and After Effects.</p>
       </li>
       <li class="ly" data-i="1" style="--x:0.310">
         <div class="ly-swing">
-          <span class="ly-strap"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
-          <span class="ly-clip"></span>
+          <span class="ly-strap" aria-hidden="true"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
+          <span class="ly-clip" aria-hidden="true"></span>
           <article class="ly-card">
-            <span class="ly-hole"></span>
+            <span class="ly-hole" aria-hidden="true"></span>
             <div class="ly-head"><span>Access · All areas</span><b>02</b></div>
             <div class="ly-vis ly-logo ly-lt ly-parsons"><img src="media/logo-parsons.png" alt="Parsons logo" loading="lazy"></div>
             <div class="ly-body">
@@ -740,17 +771,17 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
               <p class="ly-org">Parsons Corporation</p>
               <p class="ly-city">Riyadh</p>
             </div>
-            <div class="ly-foot"><span class="ly-bar"></span><span>MT-2018</span></div>
+            <div class="ly-foot" aria-hidden="true"><span class="ly-bar"></span><span>MT-2018</span></div>
           </article>
         </div>
         <p class="sr">Senior Graphic Designer, Parsons Corporation, 2018 to 2021. Designed branding, print, digital graphics and presentation decks for government clients, managing several projects at once and building relationships that brought repeat business.</p>
       </li>
       <li class="ly" data-i="2" style="--x:0.500">
         <div class="ly-swing">
-          <span class="ly-strap"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
-          <span class="ly-clip"></span>
+          <span class="ly-strap" aria-hidden="true"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
+          <span class="ly-clip" aria-hidden="true"></span>
           <article class="ly-card">
-            <span class="ly-hole"></span>
+            <span class="ly-hole" aria-hidden="true"></span>
             <div class="ly-head"><span>Access · All areas</span><b>03</b></div>
             <div class="ly-vis ly-logo ly-lt ly-maestro"><img src="media/logo-maestro.svg" alt="Maestro Group logo" loading="lazy"></div>
             <div class="ly-body">
@@ -759,17 +790,17 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
               <p class="ly-org">Maestro Group</p>
               <p class="ly-city">Riyadh</p>
             </div>
-            <div class="ly-foot"><span class="ly-bar"></span><span>MT-2021</span></div>
+            <div class="ly-foot" aria-hidden="true"><span class="ly-bar"></span><span>MT-2021</span></div>
           </article>
         </div>
         <p class="sr">Art Director, Maestro Group, 2021 to 2023. Led creative for government clients: social media, campaign visuals, reports and infographics within strict brand guidelines, and mentored junior designers through design reviews.</p>
       </li>
       <li class="ly" data-i="3" style="--x:0.690">
         <div class="ly-swing">
-          <span class="ly-strap"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
-          <span class="ly-clip"></span>
+          <span class="ly-strap" aria-hidden="true"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
+          <span class="ly-clip" aria-hidden="true"></span>
           <article class="ly-card">
-            <span class="ly-hole"></span>
+            <span class="ly-hole" aria-hidden="true"></span>
             <div class="ly-head"><span>Access · All areas</span><b>04</b></div>
             <div class="ly-vis ly-logo ly-lt ly-webedia"><img src="media/logo-webedia.png" alt="Webedia logo" loading="lazy"></div>
             <div class="ly-body">
@@ -778,17 +809,17 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
               <p class="ly-org">Webedia Arabia</p>
               <p class="ly-city">Riyadh</p>
             </div>
-            <div class="ly-foot"><span class="ly-bar"></span><span>MT-2023</span></div>
+            <div class="ly-foot" aria-hidden="true"><span class="ly-bar"></span><span>MT-2023</span></div>
           </article>
         </div>
         <p class="sr">Art Director · Freelance, Webedia Arabia, 2023 to 2024. Art directed outdoor and social media ad campaigns, and designed company profiles, presentation decks and contracts for corporate and government clients.</p>
       </li>
       <li class="ly" data-i="4" style="--x:0.880">
         <div class="ly-swing">
-          <span class="ly-strap"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
-          <span class="ly-clip"></span>
+          <span class="ly-strap" aria-hidden="true"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
+          <span class="ly-clip" aria-hidden="true"></span>
           <article class="ly-card">
-            <span class="ly-hole"></span>
+            <span class="ly-hole" aria-hidden="true"></span>
             <div class="ly-head"><span>Access · All areas</span><b>05</b></div>
             <div class="ly-vis ly-logo ly-lt ly-alfanar"><img src="media/logo-alfanar.png" alt="alfanar logo" loading="lazy"></div>
             <div class="ly-body">
@@ -797,18 +828,18 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
               <p class="ly-org">alfanar</p>
               <p class="ly-city">Riyadh → Toronto</p>
             </div>
-            <div class="ly-foot"><span class="ly-bar"></span><span>MT-2024</span></div>
+            <div class="ly-foot" aria-hidden="true"><span class="ly-bar"></span><span>MT-2024</span></div>
           </article>
         </div>
         <p class="sr">Senior Graphic Designer, alfanar, 2024 to August 2026. Redesigned the company's social media look and delivered 25 posts a month, designed event materials for 70+ exhibitions, and managed a design team, leading its move to AI-assisted visuals.</p>
       </li>
     </ol>
-    <p class="ly-cap"><span class="ly-cap-t"></span><span class="ly-cap-b"></span></p>
-    <p class="ly-hint hud">Grab a badge and swing it</p>
+    <p class="ly-cap" aria-hidden="true"><span class="ly-cap-t"></span><span class="ly-cap-b"></span></p>
+    <p class="ly-hint hud" aria-hidden="true">Grab a badge and swing it</p>
   </div>
 </section>
 
-<section class="band" id="about">
+<section class="band" id="about" aria-labelledby="about-title">
   <div class="wrap">
     <div class="about">
       <div data-reveal>
@@ -834,7 +865,7 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 </section>
 
 
-<section class="band" style="padding-top:0">
+<section class="band" style="padding-top:0" aria-labelledby="phil-title">
   <div class="wrap phil">
     <h2 id="phil-title" data-reveal>Good design gets attention. <span>Great design stays with you.</span></h2>
     <div data-reveal style="--i:1">
@@ -851,25 +882,30 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
     <h2 style="margin-top:18px">Have an idea worth making unforgettable?</h2>
     <p class="lead" style="margin-top:18px">Let's create something remarkable.</p>
     <div class="row">
-      <a class="pill cta" href="mailto:mohammad.tayih9@gmail.com?subject=New%20project">Start a project <span>→</span></a>
-      <a class="pill ghost" href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">View resume <span>↗︎</span></a>
+      <a class="pill cta" href="mailto:mohammad.tayih9@gmail.com?subject=New%20project">Start a project <span aria-hidden="true">→</span></a>
+      <a class="pill ghost" href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">View resume <span aria-hidden="true">↗︎</span></a>
       <span class="mail"><code id="email">mohammad.tayih9@gmail.com</code><button type="button" class="copy" id="copy">Copy email</button></span>
     </div>
-    <div class="fit" style="margin-top:clamp(48px,7vw,96px)"><span id="wordmark2">Let's make it <span class="o">stay</span></span></div>
-    <div class="foot hud"><span>Mohammad Tayih · Toronto, ON</span><a href="https://www.linkedin.com/in/mohammad-tayih">LinkedIn ↗︎</a></div>
+    <div class="fit" aria-hidden="true" style="margin-top:clamp(48px,7vw,96px)"><span id="wordmark2">Let's make it <span class="o">stay</span></span></div>
+    <section class="a11y" id="accessibility" aria-labelledby="a11y-title">
+      <h2 id="a11y-title" class="hud">Accessibility</h2>
+      <p>This site is designed to meet the Web Content Accessibility Guidelines (WCAG) 2.0, Level AA, the standard set by Ontario's Accessibility for Ontarians with Disabilities Act (AODA). It works with a keyboard and screen readers, respects your device's reduced-motion setting, and gives English descriptions for designs written in Arabic. If anything here is hard to use, or you need a project in another format, email <a href="mailto:mohammad.tayih9@gmail.com?subject=Accessibility">mohammad.tayih9@gmail.com</a> and I will get back to you.</p>
+      <button type="button" class="pill ghost motion-toggle" id="motion-toggle" aria-pressed="false">Reduce motion</button>
+    </section>
+    <div class="foot hud"><span>Mohammad Tayih · Toronto, ON</span><a href="#accessibility">Accessibility</a><a href="https://www.linkedin.com/in/mohammad-tayih">LinkedIn ↗︎</a></div>
   </div>
 </footer>
 
 
-<div class="cursor" id="cursor"><span class="cursor-bg"></span><span class="cursor-t">Open <i>↗︎</i></span></div>
-<div class="cv" id="cv" hidden>
-  <div class="cv-stage"><img id="cv-img" src="" alt=""><div class="cv-sizes" id="cv-sizes"><figure class="sz w"><img alt=""><figcaption><b>16:9</b><span>X · Web</span></figcaption></figure><figure class="sz i"><img alt=""><figcaption><b>4:5</b><span>Instagram</span></figcaption></figure><figure class="sz s"><img alt=""><figcaption><b>9:16</b><span>Stories · Reels</span></figcaption></figure></div><div class="cv-phone" id="cv-phone"><div class="ph-scr"><div class="ph-isl"></div><div class="ph-bar"><span>9:41</span><span>●●● ▮</span></div><div class="ph-hd"><img src="media/ig-alfanar-av.png" alt=""><div><b>alfanar</b><small>Riyadh, Saudi Arabia</small></div><span class="dots3">···</span></div><div class="ph-media" id="ph-media"><div class="ph-track" id="ph-track"></div><span class="ph-ct" id="ph-ct">1/6</span></div><div class="ph-act"><div class="l"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 1 1-3.6-6.7L20 4l-.8 3.6A8 8 0 0 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z M10 13l11-10"/></svg></div><div class="ph-dots" id="ph-dots"></div><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></div><p class="ph-cap"><b>alfanar</b> اليوم العالمي للطاقة <span>#لمستقبل_أكثر_استدامة</span></p></div></div><p class="cv-cap" id="cv-cap"></p><button type="button" class="cv-arrow is-prev" id="cv-ip"><span class="cv-peek"><img alt=""></span><span class="cv-ico"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></button><button type="button" class="cv-arrow is-next" id="cv-inx"><span class="cv-ico"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><span class="cv-peek"><img alt=""></span></button><div class="cv-count hud"><span id="cv-ci">01</span><i class="cv-bar"><b id="cv-bar"></b></i><span id="cv-ct">01</span></div></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-bg"></span><span class="cursor-t">Open <i>↗︎</i></span></div>
+<div class="cv" id="cv" role="dialog" aria-modal="true" aria-labelledby="cv-title" hidden>
+  <div class="cv-stage"><img id="cv-img" src="" alt=""><div class="cv-sizes" id="cv-sizes"><figure class="sz w"><img alt=""><figcaption><b>16:9</b><span>X · Web</span></figcaption></figure><figure class="sz i"><img alt=""><figcaption><b>4:5</b><span>Instagram</span></figcaption></figure><figure class="sz s"><img alt=""><figcaption><b>9:16</b><span>Stories · Reels</span></figcaption></figure></div><div class="cv-phone" id="cv-phone" role="group" aria-roledescription="carousel" aria-label="Instagram carousel preview, World Energy Day"><div class="ph-scr"><div class="ph-isl" aria-hidden="true"></div><div class="ph-bar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div><div class="ph-hd"><img src="media/ig-alfanar-av.png" alt=""><div><b>alfanar</b><small>Riyadh, Saudi Arabia</small></div><span class="dots3" aria-hidden="true">···</span></div><div class="ph-media" id="ph-media"><div class="ph-track" id="ph-track"></div><span class="ph-ct" id="ph-ct" aria-live="polite">1/6</span></div><div class="ph-act"><div class="l" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 1 1-3.6-6.7L20 4l-.8 3.6A8 8 0 0 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z M10 13l11-10"/></svg></div><div class="ph-dots" id="ph-dots"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></div><p class="ph-cap"><b>alfanar</b> اليوم العالمي للطاقة <span>#لمستقبل_أكثر_استدامة</span></p></div></div><p class="cv-cap" id="cv-cap" aria-live="polite"></p><button type="button" class="cv-arrow is-prev" id="cv-ip" aria-label="Previous image"><span class="cv-peek"><img alt=""></span><span class="cv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button><button type="button" class="cv-arrow is-next" id="cv-inx" aria-label="Next image"><span class="cv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="cv-peek"><img alt=""></span></button><div class="cv-count hud" aria-hidden="true"><span id="cv-ci">01</span><i class="cv-bar"><b id="cv-bar"></b></i><span id="cv-ct">01</span></div></div>
   <aside class="cv-panel">
-    <div class="cv-top cv-in"><span class="hud" id="cv-n">01 / 08</span><button class="cv-x" id="cv-x" type="button">×</button></div>
+    <div class="cv-top cv-in"><span class="hud" id="cv-n">01 / 08</span><button class="cv-x" id="cv-x" type="button" aria-label="Close project">×</button></div>
     <span class="tag cv-in" id="cv-tag" style="--i:1;align-self:flex-start"></span>
     <h3 id="cv-title" class="cv-in" style="--i:2"></h3>
     <div class="cv-line"></div>
-    <div class="cv-thumbs cv-in" id="cv-thumbs" style="--i:3"></div>
+    <div class="cv-thumbs cv-in" id="cv-thumbs" style="--i:3" role="group" aria-label="Images"></div>
     <dl id="cv-body" class="cv-in" style="--i:4"></dl>
     <div class="cv-links cv-in" id="cv-links" style="--i:5"></div>
     <div class="cv-nav cv-in" style="--i:6"><button type="button" id="cv-prev">← Previous<small id="cv-prev-t"></small></button><button type="button" id="cv-next" style="text-align:right">Next →<small id="cv-next-t"></small></button></div>
@@ -881,7 +917,9 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
   const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
   const range=(v,a,b)=>clamp((v-a)/(b-a));
   const easeOutCubic=t=>1-(1-t)**3;
-  const reduced=false;
+  let still=false;try{still=localStorage.getItem('mt-still')==='1'}catch(e){}
+  if(still)document.documentElement.classList.add('still');
+  const reduced=still||matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // one loop for the whole page
   let lenis=null;
@@ -1220,6 +1258,14 @@ document.querySelectorAll('.vid[data-yt] .vid-screen').forEach(function(b){b.add
   f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1';
   f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
   var d=document.createElement('div');d.className='vid-screen is-playing';d.appendChild(f);b.replaceWith(d);});});
+</script>
+<script>
+(function(){var b=document.getElementById('motion-toggle');if(!b)return;var on=document.documentElement.classList.contains('still');
+b.setAttribute('aria-pressed',String(on));b.textContent=on?'Turn motion back on':'Reduce motion';
+b.addEventListener('click',function(){try{localStorage.setItem('mt-still',on?'0':'1')}catch(e){}
+  try{sessionStorage.setItem('mt-y',String(scrollY))}catch(e){}location.reload();});
+try{var y=sessionStorage.getItem('mt-y');if(y!==null){sessionStorage.removeItem('mt-y');addEventListener('load',function(){scrollTo(0,+y)})}}catch(e){}
+})();
 </script>
 <script>
 (function(){var w=document.getElementById('wordmark'),r=document.getElementById('hero-role');if(!w||!r)return;var sp=r.firstElementChild;
