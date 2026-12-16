@@ -51,6 +51,9 @@ LAYOUT: hero, pinned reel, Beyond The Game case with process, drawn career line,
 }
 html{scroll-padding-top:var(--nav)}
 :is(#top,#main,#work,#career,#about,#contact){scroll-margin-top:calc(var(--nav)*-1)}
+#process{scroll-margin-top:32px}
+/* lands once the first badge has dropped in */
+#career{scroll-margin-top:calc(var(--nav)*-1 - 72svh)}
 @media(max-width:1000px){:is(#work,#about,#contact){scroll-margin-top:-32px}}
 html,body{background:var(--paper);color:var(--ink);overflow-x:clip}
 *{box-sizing:border-box;min-width:0}
@@ -601,7 +604,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
 <nav class="nav" aria-label="Main">
   <a class="brand" href="#top">M. Tayih</a>
   <div class="links">
-    <a href="#work">Work</a><a href="#case">Process</a><a href="#about">About</a><a href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">Resume</a><a class="last" href="#contact">Start a project</a>
+    <a href="#work">Work</a><a href="#process">Process</a><a href="#career">Experience</a><a href="#about">About</a><a href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">Resume</a><a class="last" href="#contact">Start a project</a>
   </div>
 </nav>
 
@@ -745,7 +748,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       <li data-reveal style="--i:3"><picture><source srcset="media/extratime.webp" type="image/webp"><img src="media/extratime.jpg" alt="Extra time post: a family relaxes in a hammock between the goalposts while the referee holds up a plus 90 board" width="1120" height="1400" loading="lazy"></picture><b>Extra time · Wellness</b><span>Some moments deserve extra time.</span><button class="open" type="button" data-p="0" data-i="4" aria-label="Open post 4 of Beyond The Game"></button></li>
     </ul>
 
-    <div class="process">
+    <div class="process" id="process">
       <div class="process-head" data-reveal>
         <div><span class="tag">Process</span><h2 style="margin-top:18px">How I work, from brief to delivery</h2></div>
         <p><strong>Every project, large or small,</strong> follows the same path, so the idea stays clear from the first sketch to the final file. Here it is through Beyond The Game.</p>
@@ -966,7 +969,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
   // in-page links glide
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
     const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
-    if(lenis)lenis.scrollTo(t,{duration:1.4});else t.scrollIntoView();
+    if(lenis)lenis.scrollTo(scrollY+t.getBoundingClientRect().top-(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)-(parseFloat(getComputedStyle(t).scrollMarginTop)||0),{duration:1.4});else t.scrollIntoView();
   }));
 
   // sticky nav: clear over the hero, solid once the page moves
