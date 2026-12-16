@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility | Mohammad Tayih</title>
+<meta name="description" content="How Mohammad Tayih's portfolio supports people with disabilities, the gaps that remain, and how to ask for help.">
+<link rel="canonical" href="https://www.mohammadtayih.com/accessibility.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#00033D;--text:#F2E6EE;--muted:#AFA8DA;--accent:#0033FF;--deep:#0600AB;--gold:#FFC83D;--lav:#977DFF;--display:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(90vw 70vh at 85% 0%,rgba(6,0,171,.55),transparent 70%),var(--ink);color:var(--text);font:17px/1.55 "Barlow","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--accent)}
+header,main{width:100%;max-width:1320px;margin:0 auto;padding-inline:max(5vw,16px)}
+header{padding-block:24px}
+.brand{font:600 22px/1.4 var(--display);text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+main{flex:1;padding-block:clamp(40px,6vw,88px) clamp(72px,10vw,140px)}
+h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,5.4vw,76px);line-height:.95}
+h2{font-size:clamp(26px,2.6vw,36px);line-height:1.05;margin-top:clamp(40px,4vw,56px)}
+p,li{max-width:66ch;color:var(--muted)}
+p{margin:16px 0 0}
+h1+p{margin-top:22px;font-size:clamp(17px,1.4vw,20px)}
+ul{margin:16px 0 0;padding-left:1.1em}
+li{margin-top:12px}
+strong,p a{color:var(--text)}
+.actions{margin-top:clamp(40px,4vw,56px)}
+.pill{display:inline-block;border:1.5px solid var(--text);border-radius:999px;padding:14px 24px;font-size:16px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.pill:hover{background:var(--text);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.pill{transition:none}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">M. Tayih</a></header>
+<main>
+  <h1>Accessibility</h1>
+  <p>I want everyone to be able to see this work. The site is designed to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. That goes beyond WCAG 2.0, Level AA, the standard set by Ontario's Accessibility for Ontarians with Disabilities Act (AODA). It has not had an independent audit.</p>
+
+  <h2>What works</h2>
+  <ul>
+    <li><strong>Keyboard:</strong> every link, button and project can be reached and used without a mouse. In a project, the arrow keys change the image and Escape closes it.</li>
+    <li><strong>Less motion:</strong> the site follows your device's reduced-motion setting. If that setting is off, you can use the pause button in the navigation bar, or Reduce motion in the menu on phones. The site remembers your choice.</li>
+    <li><strong>Image descriptions:</strong> images have text descriptions for screen readers, and designs in Arabic are described in English.</li>
+    <li><strong>Contrast:</strong> text colours are chosen to stay readable against their backgrounds.</li>
+  </ul>
+
+  <h2>What still needs work</h2>
+  <ul>
+    <li><strong>Captions:</strong> most of the videos do not have captions yet.</li>
+    <li><strong>Moving previews:</strong> in the Social media project, the campaign size previews keep moving and have no pause button of their own. Reducing motion stops them.</li>
+  </ul>
+
+  <h2>Need help?</h2>
+  <p>If anything here is hard to use, or you need a project in another format, email <a href="mailto:mohammad.tayih9@gmail.com?subject=Accessibility">mohammad.tayih9@gmail.com</a> and I will get back to you.</p>
+  <p>Last reviewed: December 16, 2026</p>
+
+  <div class="actions"><a class="pill" href="./">Back to the portfolio</a></div>
+</main>
+</body>
+</html>
