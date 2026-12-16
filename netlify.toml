@@ -1,0 +1,11 @@
+# Static site, no build step
+[build]
+  publish = "."
+
+# Images and the Bugisnia font both live in media/.
+# File names are not versioned, so the cache lasts 30 days instead of forever.
+# To replace a file sooner, give the new one a different name.
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
