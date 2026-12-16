@@ -86,6 +86,7 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
 .nav .links{display:flex;gap:4px;margin-right:-14px}
 .nav .links a{padding:9px 14px;line-height:1.4;border-radius:999px;white-space:nowrap;transition:background-color .2s,color .2s}
+.nav .links a[aria-current]{background:var(--accent);color:var(--white)}
 @media(hover:hover){.nav .links a:hover{background:var(--d-text);color:var(--ink)}}
 .nav .brand{font-family:var(--display);font-size:22px;text-transform:uppercase;letter-spacing:.02em}
 @media(max-width:700px){.nav .links a:not(.last){display:none}}
@@ -976,6 +977,16 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
 
   // sticky nav: clear over the hero, solid once the page moves
   {const nav=document.querySelector('.nav'),set=()=>nav.classList.toggle('at-top',scrollY<24);addEventListener('scroll',set,{passive:true});set()}
+
+  // nav: mark the section being read. Each part of the page belongs to one link
+  {const of={top:null,work:'work',process:'process',career:'career',about:'about',contact:'contact'};
+    const marks=Object.keys(of).map(id=>({el:document.getElementById(id),link:of[id]&&document.querySelector(`.nav a[href="#${of[id]}"]`)}));
+    let now=null;
+    const mark=()=>{let link=null;
+      if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)link=marks[marks.length-1].link;
+      else for(const m of marks)if(m.el.getBoundingClientRect().top<=innerHeight*.4)link=m.link;
+      if(link===now)return;now&&now.removeAttribute('aria-current');link&&link.setAttribute('aria-current','location');now=link};
+    addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);addEventListener('load',mark);mark()}
 
   // fitted wordmarks
   const fit=el=>{const P=100,go=()=>{el.style.fontSize=P+'px';const w=el.parentElement.clientWidth,n=el.offsetWidth;if(n>0)el.style.fontSize=(P*w/n*.995)+'px'};go();document.fonts&&document.fonts.ready.then(go);new ResizeObserver(go).observe(el.parentElement)};
