@@ -84,7 +84,9 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;height:var(--nav);padding:0 var(--edge);color:var(--d-text);background:var(--ink);box-shadow:0 1px 0 var(--d-line);transition:background-color .25s,box-shadow .25s}
 .nav.at-top{background:transparent;box-shadow:none}
 .nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
-.nav .links{display:flex;gap:26px}
+.nav .links{display:flex;gap:4px;margin-right:-14px}
+.nav .links a{padding:9px 14px;line-height:1.4;border-radius:999px;white-space:nowrap;transition:background-color .2s,color .2s}
+@media(hover:hover){.nav .links a:hover{background:var(--d-text);color:var(--ink)}}
 .nav .brand{font-family:var(--display);font-size:22px;text-transform:uppercase;letter-spacing:.02em}
 @media(max-width:700px){.nav .links a:not(.last){display:none}}
 
