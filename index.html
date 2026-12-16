@@ -501,8 +501,8 @@ html.still .hfill{transition:none}
 .proj-img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#977DFF 0%,#0033FF 70%,#0600AB 100%);mix-blend-mode:color;opacity:.92;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
 .proj-img img{filter:brightness(.82) contrast(1.05);transition:filter .7s cubic-bezier(.22,1,.36,1),scale .9s var(--out)}
 .proj-more{z-index:2}
-.proj:hover .proj-img::after,.proj:focus-within .proj-img::after{opacity:0}
-.proj:hover .proj-img img,.proj:focus-within .proj-img img{filter:none}
+.proj:hover .proj-img::after,.proj:focus-within .proj-img::after,.proj.is-live .proj-img::after{opacity:0}
+.proj:hover .proj-img img,.proj:focus-within .proj-img img,.proj.is-live .proj-img img{filter:none}
 @media(prefers-reduced-motion:reduce){.proj-img::after,.proj-img img{transition:none}}
 html.still .proj-img::after{opacity:0}html.still .proj-img img{filter:none}
 
@@ -559,6 +559,13 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
 @media (prefers-reduced-motion:reduce){.cv-sizes::before,.cv-sizes .sz,.cv-sizes .sz img{animation:none!important}}
 @media (max-width:860px){.cv-sizes{width:min(100%,calc(40svh*16/9))}}
 
+/* touch: hover looks play when in the middle of the screen */
+.proj.is-live .proj-go{border-color:var(--accent);gap:12px}.proj.is-live .proj-go i,.proj.is-live .proj-more i{transform:translate(2px,-2px)}
+.proj.is-live .proj-more{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.proj.is-live .proj-img img{scale:1.05}
+.docs a.is-live{background:var(--accent);color:var(--white);transform:translateY(-4px)}.docs a.is-live .dc,.docs a.is-live .go{color:var(--white)}.docs a.is-live .doc-cover img{transform:scale(1.05)}
+.vid-screen.is-live{border-color:var(--lav)}.vid-screen.is-live .vid-thumb{transform:scale(1.04)}.vid-screen.is-live .vid-play{transform:scale(1.1);background:var(--accent);border-color:var(--accent)}
+.posts li.is-live img{transform:translateY(-6px)}
 @media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)!important}.hero h1{font-size:clamp(38px,10.5vw,64px)}}
 @media(min-width:900px){.docs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
@@ -1289,6 +1296,34 @@ document.querySelectorAll('main h2:not(.hud), footer .wrap > h2').forEach(functi
   h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();h.style.setProperty('--mx',(e.clientX-r.left)+'px');h.style.setProperty('--my',(e.clientY-r.top)+'px');h.classList.add('on')});
   h.addEventListener('pointerleave',function(){h.classList.remove('on')});
 });})();
+</script>
+<script>
+(function(){if(matchMedia('(hover:hover)').matches||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-live',e.isIntersecting)})},{rootMargin:'-35% 0px -35% 0px'});
+document.querySelectorAll('.proj').forEach(function(p){io.observe(p)});})();
+</script>
+<script>
+(function(){if(matchMedia('(hover:hover)').matches)return;
+var R=document.documentElement,still=function(){return R.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches};
+// cards light up in the middle band
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-live',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});
+document.querySelectorAll('.docs a,.vid-screen,.posts li').forEach(function(el){io.observe(el)});}
+// headings: the colour light sweeps across as you scroll
+var H=[];function prep(h){var c=getComputedStyle(h).color.match(/\d+(\.\d+)?/g).map(Number),lum=(0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255;
+ h.style.setProperty('--ht',getComputedStyle(h).color);h.style.setProperty('--hf',lum>.5?'#977DFF':'#0033FF');h.classList.add('hfill');H.push(h)}
+document.querySelectorAll('.proj h3, main h2:not(.hud), footer .wrap > h2').forEach(prep);
+var nf=document.getElementById('namefill'),nw=nf&&nf.firstElementChild,no=nw&&nw.querySelector('.o'),t0=performance.now(),tick=false;
+function frame(now){tick=false;var vh=innerHeight;
+ H.forEach(function(h){var r=h.getBoundingClientRect(),c=r.top+r.height/2;
+  if(still()){h.classList.remove('on');return}
+  if(c>vh*.22&&c<vh*.78){var k=(vh*.78-c)/(vh*.56);h.style.setProperty('--mx',(-r.width*.15+k*r.width*1.3)+'px');h.style.setProperty('--my',(r.height/2)+'px');h.classList.add('on')}else h.classList.remove('on')});
+ if(nf&&!still()){var a=nw.getBoundingClientRect();if(a.bottom>0&&a.top<vh){var b=no.getBoundingClientRect(),ph=((now-t0)/3600)%1,x=a.left+(-.1+ph*1.2)*a.width,y=a.top+a.height*.5;
+  nw.style.setProperty('--mx',(x-a.left)+'px');nw.style.setProperty('--my',(y-a.top)+'px');no.style.setProperty('--ox',(x-b.left)+'px');no.style.setProperty('--oy',(y-b.top)+'px');nf.classList.add('on')}}
+ else if(nf)nf.classList.remove('on')}
+function req(){if(!tick){tick=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+(function loop(n){if(nf&&!still())req();requestAnimationFrame(loop)})();
+})();
 </script>
 </body>
 </html>
