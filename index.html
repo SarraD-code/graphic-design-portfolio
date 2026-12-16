@@ -184,6 +184,21 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 @media(max-width:1100px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.steps{grid-template-columns:1fr}}
 
+/* career path */
+.path-pin{display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3vh,32px);padding-inline:max(5vw,16px)}
+.path-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;max-width:1320px;width:100%;margin:0 auto}
+.year{font:700 clamp(64px,10vw,150px)/.85 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.route{width:100%;max-width:1320px;margin:0 auto;height:min(30svh,280px)}
+.route svg{width:100%;height:100%;overflow:visible}
+.stepcap{max-width:1320px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:start;min-height:120px}
+.stepcap h3{font-size:clamp(28px,3vw,44px);line-height:1;text-transform:uppercase}
+.stepcap .org{color:var(--d-muted);margin-top:6px}
+.stepcap p{margin:0;color:var(--d-muted);max-width:56ch}
+.ticks{display:flex;gap:6px;margin-top:14px}
+.ticks i{flex:1;height:3px;background:var(--d-line);border-radius:2px;max-width:46px}
+.ticks i.on{background:var(--accent)}
+@media(max-width:700px){.stepcap{grid-template-columns:1fr}.route{height:22svh}}
+
 /* documents */
 .docs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
 .docs a{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 14px 22px;background:var(--white);border:1px solid var(--line);border-radius:6px;text-decoration:none;transition:background .2s,color .2s,transform .3s var(--out)}
@@ -250,6 +265,58 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .vid-go:hover{color:var(--d-text)}
 @media(max-width:760px){.vids{grid-template-columns:1fr}.vid-t{font-size:22px}}
 
+
+/* experience: lanyards */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ly-pin{display:flex;flex-direction:column;padding:clamp(80px,11vh,120px) max(5vw,16px) 28px}
+.ly-top{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:flex-end;gap:12px 40px;max-width:1320px;width:100%;margin:0 auto;position:relative;z-index:6}
+.ly-rail{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
+.ly{position:absolute;top:0;left:calc(var(--x)*100%);width:var(--cw);margin-left:calc(var(--cw)/-2);--cw:clamp(140px,min(14vw,24svh),214px);--strap:34svh}
+.ly-swing{position:relative;transform-origin:50% 0;will-change:transform;pointer-events:auto;touch-action:none;cursor:grab}
+.ly-swing:active{cursor:grabbing}
+.ly-strap{display:block;width:26px;height:var(--strap);margin:0 auto;background:var(--accent);overflow:hidden;position:relative;box-shadow:inset -4px 0 0 rgba(0,0,0,.18)}
+.ly-strap span{position:absolute;left:50%;top:0;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font:700 10px/26px var(--text);letter-spacing:.24em;color:rgba(255,255,255,.85);white-space:nowrap}
+.ly-clip{display:block;width:30px;height:22px;margin:-2px auto 0;border:3px solid #b9bcc6;border-top:0;border-radius:0 0 14px 14px;background:linear-gradient(#d9dce3,#9da1ad)}
+.ly-card{position:relative;margin-top:-6px;transform-origin:50% 0;background:var(--paper);color:var(--ink);border-radius:14px;padding:12px;box-shadow:0 40px 60px -30px rgba(0,0,0,.85),0 2px 0 rgba(255,255,255,.6) inset;overflow:hidden}
+.ly-hole{display:block;width:44px;height:9px;border-radius:9px;background:var(--ink);margin:0 auto 10px;opacity:.9}
+.ly-head{display:flex;justify-content:space-between;align-items:center;font:600 10px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ly-head b{color:var(--accent);font-size:12px;letter-spacing:.05em}
+.ly-vis{margin-top:10px;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--ink);display:grid;place-items:center}
+.ly-vis img{width:100%;height:100%;object-fit:cover}
+.ly-logo{padding:14% 12%}
+.ly-logo img{width:100%;height:100%;object-fit:contain}
+.ly-lt{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,3,61,.08)}
+.ly-dk{background:radial-gradient(circle at 70% 20%,rgba(151,125,255,.45),transparent 60%),var(--ink)}
+.ly-parsons{padding:14% 8%}
+.ly-maestro,.ly-webedia,.ly-alfanar{padding:14% 8%}
+.ly-ic{color:var(--paper);background:radial-gradient(circle at 70% 20%,rgba(151,125,255,.55),transparent 60%),var(--ink)}
+.ly-ic svg{width:42%;height:auto;color:#fff}
+.ly:nth-child(odd) .ly-ic{background:radial-gradient(circle at 30% 80%,rgba(151,125,255,.55),transparent 60%),var(--ink)}
+.ly-mono{font:700 clamp(54px,5.4vw,86px)/1 var(--display);color:var(--paper);letter-spacing:-.03em;background:linear-gradient(135deg,var(--accent) 0 50%,transparent 50%) right/34% 34% no-repeat;width:100%;height:100%;display:grid;place-items:center}
+.ly-body{padding:12px 2px 4px}
+.ly-years.ly-yrs-long{font-size:clamp(16px,1.5vw,24px);white-space:nowrap}
+.ly-years{font:700 clamp(24px,2.3vw,34px)/1 var(--display);letter-spacing:-.01em}
+.ly-years i{font-style:normal;color:var(--accent);margin:0 .12em}
+.ly-card h3{font:600 clamp(15px,1.25vw,19px)/1.1 var(--display);text-transform:uppercase;margin:8px 0 4px}
+.ly-org{margin:0;font-weight:600;font-size:13px}
+.ly-city{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.ly-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font:600 10px/1 var(--text);letter-spacing:.12em;color:var(--muted)}
+.ly-bar{width:58%;height:16px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px)}
+.ly-cap{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:28px;margin:0 auto;max-width:1320px;display:flex;gap:10px 40px;flex-wrap:wrap;align-items:baseline;z-index:6;transition:opacity .4s}
+.ly-cap-t{font:600 clamp(18px,1.6vw,24px)/1.1 var(--display);text-transform:uppercase}
+.ly-cap-b{color:var(--d-muted);max-width:62ch}
+.ly-top h2{font-size:clamp(34px,4.2vw,64px)}
+.ly-top .year{font-size:clamp(48px,6.5vw,104px)}
+.ly-hint{position:absolute;right:max(5vw,16px);bottom:150px;color:var(--d-muted);z-index:6;transition:bottom .3s}
+@media(hover:none),(max-width:820px){.ly-hint{display:none}}
+@media(max-width:820px){
+  .ly{--cw:min(56vw,230px);left:50%}
+  .ly-top{flex-wrap:wrap}
+  .ly-top .year{font-size:56px}
+  .ly-top h2{font-size:34px}
+  .ly-cap{bottom:22px;flex-direction:column;gap:6px}
+  .ly-cap-b{font-size:14px}
+}
 
 /* project viewer */
 .reel__card,.posts li{position:relative}
@@ -596,6 +663,114 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 
 <section class="statement" style="padding-top:0"><div class="wrap"><p data-words>I study people <em class="hi">before I design for them.</em></p></div></section>
 
+<section class="stage dark" id="career" style="height:560svh">
+  <div class="pin ly-pin">
+    <div class="ly-top">
+      <div><span class="tag">Experience</span><h2 id="career-title" style="margin-top:16px">Eleven years on the show floor</h2></div>
+      <div class="year">2015</div>
+    </div>
+    <ol class="ly-rail">
+      <li class="ly" data-i="0" style="--x:0.120">
+        <div class="ly-swing">
+          <span class="ly-strap"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
+          <span class="ly-clip"></span>
+          <article class="ly-card">
+            <span class="ly-hole"></span>
+            <div class="ly-head"><span>Access · All areas</span><b>01</b></div>
+            <div class="ly-vis ly-logo ly-lt ly-tmd3"><img src="media/logo-tmd3.png" alt="TMD3 logo" loading="lazy"></div>
+            <div class="ly-body">
+              <div class="ly-years">2015<i>–</i>2018</div>
+              <h3>Graphic Designer</h3>
+              <p class="ly-org">TMD3 Advertising &amp; Media</p>
+              <p class="ly-city">Riyadh</p>
+            </div>
+            <div class="ly-foot"><span class="ly-bar"></span><span>MT-2015</span></div>
+          </article>
+        </div>
+        <p class="sr">Graphic Designer, TMD3 Advertising &amp; Media, 2015 to 2018. Ads, social media graphics and event artwork for automotive brands, plus video editing and motion graphics in Premiere Pro and After Effects.</p>
+      </li>
+      <li class="ly" data-i="1" style="--x:0.310">
+        <div class="ly-swing">
+          <span class="ly-strap"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
+          <span class="ly-clip"></span>
+          <article class="ly-card">
+            <span class="ly-hole"></span>
+            <div class="ly-head"><span>Access · All areas</span><b>02</b></div>
+            <div class="ly-vis ly-logo ly-lt ly-parsons"><img src="media/logo-parsons.png" alt="Parsons logo" loading="lazy"></div>
+            <div class="ly-body">
+              <div class="ly-years">2018<i>–</i>2021</div>
+              <h3>Senior Graphic Designer</h3>
+              <p class="ly-org">Parsons Corporation</p>
+              <p class="ly-city">Riyadh</p>
+            </div>
+            <div class="ly-foot"><span class="ly-bar"></span><span>MT-2018</span></div>
+          </article>
+        </div>
+        <p class="sr">Senior Graphic Designer, Parsons Corporation, 2018 to 2021. Designed branding, print, digital graphics and presentation decks for government clients, managing several projects at once and building relationships that brought repeat business.</p>
+      </li>
+      <li class="ly" data-i="2" style="--x:0.500">
+        <div class="ly-swing">
+          <span class="ly-strap"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
+          <span class="ly-clip"></span>
+          <article class="ly-card">
+            <span class="ly-hole"></span>
+            <div class="ly-head"><span>Access · All areas</span><b>03</b></div>
+            <div class="ly-vis ly-logo ly-lt ly-maestro"><img src="media/logo-maestro.svg" alt="Maestro Group logo" loading="lazy"></div>
+            <div class="ly-body">
+              <div class="ly-years">2021<i>–</i>2023</div>
+              <h3>Art Director</h3>
+              <p class="ly-org">Maestro Group</p>
+              <p class="ly-city">Riyadh</p>
+            </div>
+            <div class="ly-foot"><span class="ly-bar"></span><span>MT-2021</span></div>
+          </article>
+        </div>
+        <p class="sr">Art Director, Maestro Group, 2021 to 2023. Led creative for government clients: social media, campaign visuals, reports and infographics within strict brand guidelines, and mentored junior designers through design reviews.</p>
+      </li>
+      <li class="ly" data-i="3" style="--x:0.690">
+        <div class="ly-swing">
+          <span class="ly-strap"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
+          <span class="ly-clip"></span>
+          <article class="ly-card">
+            <span class="ly-hole"></span>
+            <div class="ly-head"><span>Access · All areas</span><b>04</b></div>
+            <div class="ly-vis ly-logo ly-lt ly-webedia"><img src="media/logo-webedia.png" alt="Webedia logo" loading="lazy"></div>
+            <div class="ly-body">
+              <div class="ly-years">2023<i>–</i>2024</div>
+              <h3>Art Director · Freelance</h3>
+              <p class="ly-org">Webedia Arabia</p>
+              <p class="ly-city">Riyadh</p>
+            </div>
+            <div class="ly-foot"><span class="ly-bar"></span><span>MT-2023</span></div>
+          </article>
+        </div>
+        <p class="sr">Art Director · Freelance, Webedia Arabia, 2023 to 2024. Art directed outdoor and social media ad campaigns, and designed company profiles, presentation decks and contracts for corporate and government clients.</p>
+      </li>
+      <li class="ly" data-i="4" style="--x:0.880">
+        <div class="ly-swing">
+          <span class="ly-strap"><span>MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH · EXHIBITOR · MOHAMMAD TAYIH ·</span></span>
+          <span class="ly-clip"></span>
+          <article class="ly-card">
+            <span class="ly-hole"></span>
+            <div class="ly-head"><span>Access · All areas</span><b>05</b></div>
+            <div class="ly-vis ly-logo ly-lt ly-alfanar"><img src="media/logo-alfanar.png" alt="alfanar logo" loading="lazy"></div>
+            <div class="ly-body">
+              <div class="ly-years ly-yrs-long">2024<i>–</i>Aug 2026</div>
+              <h3>Senior Graphic Designer</h3>
+              <p class="ly-org">alfanar</p>
+              <p class="ly-city">Riyadh → Toronto</p>
+            </div>
+            <div class="ly-foot"><span class="ly-bar"></span><span>MT-2024</span></div>
+          </article>
+        </div>
+        <p class="sr">Senior Graphic Designer, alfanar, 2024 to August 2026. Redesigned the company's social media look and delivered 25 posts a month, designed event materials for 70+ exhibitions, and managed a design team, leading its move to AI-assisted visuals.</p>
+      </li>
+    </ol>
+    <p class="ly-cap"><span class="ly-cap-t"></span><span class="ly-cap-b"></span></p>
+    <p class="ly-hint hud">Grab a badge and swing it</p>
+  </div>
+</section>
+
 
 </main>
 
@@ -735,6 +910,65 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
   else projs.forEach(p=>p.classList.add('is-in'));
   if(!reduced){const pims=projs.map(p=>p.querySelector('.proj-img img'));
     subs.add(()=>{const vh=innerHeight;projs.forEach((p,i)=>{const r=p.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const k=clamp((r.top+r.height/2-vh/2)/vh,-1,1);pims[i].style.setProperty('--py',(-7.5-k*7.5).toFixed(2)+'%')})})}
+
+  // experience: badges drop on lanyards with the scroll and swing; grab one to swing it
+  {
+    const STEPS=[{"y": 2015, "t": "Graphic Designer", "o": "TMD3 Advertising & Media", "b": "Ads, social media graphics and event artwork for automotive brands, plus video editing and motion graphics in Premiere Pro and After Effects."}, {"y": 2018, "t": "Senior Graphic Designer", "o": "Parsons Corporation", "b": "Designed branding, print, digital graphics and presentation decks for government clients, managing several projects at once and building relationships that brought repeat business."}, {"y": 2021, "t": "Art Director", "o": "Maestro Group", "b": "Led creative for government clients: social media, campaign visuals, reports and infographics within strict brand guidelines, and mentored junior designers through design reviews."}, {"y": 2023, "t": "Art Director \u00b7 Freelance", "o": "Webedia Arabia", "b": "Art directed outdoor and social media ad campaigns, and designed company profiles, presentation decks and contracts for corporate and government clients."}, {"y": 2024, "t": "Senior Graphic Designer", "o": "alfanar", "b": "Redesigned the company's social media look and delivered 25 posts a month, designed event materials for 70+ exhibitions, and managed a design team, leading its move to AI-assisted visuals."}];
+    const career=document.getElementById('career'),yearEl=career.querySelector('.year');
+    const capT=career.querySelector('.ly-cap-t'),capB=career.querySelector('.ly-cap-b');
+    const L=[...career.querySelectorAll('.ly')].map((el,i)=>({el,sw:el.querySelector('.ly-swing'),i,a:0,v:0,drag:false,landed:false,base:(i%2?1:-1)*(1.5+i*.4)}));
+    const mobile=()=>innerWidth<=820;
+    // varied strap lengths on wide screens for rhythm
+    const lay=()=>{const vh=innerHeight,capTop=career.querySelector('.ly-pin').clientHeight-(mobile()?170:110),hdr=career.querySelector('.ly-top');const hb=hdr.offsetTop+hdr.offsetHeight;
+      L.forEach((c,i)=>{const card=c.el.querySelector('.ly-card');card.style.scale='1';const ch=card.offsetHeight+24;const want=(mobile()?.36:[.38,.34,.40,.35,.38][i])*vh;
+        const lo=Math.max(80,mobile()?hb-40:hb-60),hi=capTop-20-ch;let st=Math.min(Math.max(want,lo),hi),sc=1;if(hi<lo){st=lo;sc=Math.max(.6,(capTop-20-lo)/ch)}c.el.style.setProperty('--strap',st+'px');card.style.scale=String(sc)})};
+    lay();addEventListener('resize',lay);addEventListener('load',lay);document.fonts&&document.fonts.ready.then(lay);
+    const N=L.length,W0=.04,STEP=.17,DUR=.11;
+    const easeOutBack=t=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+    let last=-1,prog=0;
+    const render=()=>{
+      const vh=innerHeight,mob=mobile();let top=-1;
+      L.forEach((c,i)=>{
+        const t=reduced?1:clamp((prog-(W0+i*STEP))/DUR);
+        if(t>0)top=i;
+        const y=(1-easeOutBack(t))*-(vh*1.25);
+        if(t>=1&&!c.landed){c.landed=true;c.v+=(i%2?-1:1)*(mob?3.2:4.2)}
+        if(t<1&&c.landed)c.landed=false;
+        let off=0,rot=c.base;
+        if(mob){const d=top-i;off=d>0?-Math.min(d,3)*14:0;rot=c.base+(d>0?(i%2?-6:6):0)}
+        c.el.style.zIndex=String(10+i);
+        c.sw.style.transform=`translate3d(0,${y+off}px,0) rotate(${(rot+c.a).toFixed(2)}deg)`;
+        c.sw.style.opacity=t>0?'1':'0';
+      });
+      const k=Math.max(0,top);
+      const s=STEPS[k],nxt=STEPS[k+1];
+      const tt=top<0?0:clamp((prog-(W0+k*STEP))/STEP);
+      const y0=s.y,y1=nxt?nxt.y:2026;
+      yearEl.textContent=String(Math.round(y0+(y1-y0)*easeOutCubic(tt)));
+      if(k!==last){last=k;capT.textContent=s.t+' · '+s.o;capB.textContent=s.b;const hn=career.querySelector('.ly-hint'),cp=career.querySelector('.ly-cap');if(hn&&cp)hn.style.bottom=(parseFloat(getComputedStyle(cp).bottom)+cp.offsetHeight+22)+'px'}
+    };
+    drive(career,p=>{prog=p;render()});
+    // pendulum physics
+    if(!reduced)subs.add(()=>{
+      const r=career.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+      let moving=false;
+      L.forEach(c=>{if(c.drag)return;c.v+=-c.a*.035;c.v*=.965;c.a+=c.v;if(Math.abs(c.v)>.01||Math.abs(c.a)>.01)moving=true});
+      if(moving)render();
+    });
+    // grab and swing
+    if(!reduced)L.forEach(c=>{
+      let lastA=0;
+      const angleAt=e=>{const r=c.el.getBoundingClientRect();const px=r.left+r.width/2,py=r.top;const dx=e.clientX-px,dy=Math.max(40,e.clientY-py);return clamp(-Math.atan2(dx,dy)*180/Math.PI,-55,55)-c.base};
+      c.sw.addEventListener('pointerdown',e=>{c.drag=true;c.sw.setPointerCapture(e.pointerId);lastA=c.a;e.preventDefault()});
+      c.sw.addEventListener('pointermove',e=>{
+        if(c.drag){const a=angleAt(e);c.v=a-lastA;lastA=a;c.a=a;render();return}
+        if(e.pointerType==='mouse')c.v+=clamp(e.movementX*-.06,-1.2,1.2);
+      });
+      const up=()=>{if(c.drag){c.drag=false;c.v=clamp(c.v,-6,6)}};
+      c.sw.addEventListener('pointerup',up);c.sw.addEventListener('pointercancel',up);
+    });
+    render();
+  }
 
   // project viewer: the card's picture flies into place, the case opens beside it
   {
