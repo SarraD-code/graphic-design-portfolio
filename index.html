@@ -50,11 +50,11 @@ LAYOUT: hero, pinned reel, Beyond The Game case with process, drawn career line,
   --edge:max(5vw,16px,calc(50% - 660px + 5vw));
 }
 html{scroll-padding-top:var(--nav)}
-:is(#top,#main,#work,#career,#about,#contact){scroll-margin-top:calc(var(--nav)*-1)}
-#process{scroll-margin-top:32px}
+:is(#top,#main,#work,#career,#contact){scroll-margin-top:calc(var(--nav)*-1)}
+#process,#about{scroll-margin-top:32px}
 /* lands once the first badge has dropped in */
 #career{scroll-margin-top:calc(var(--nav)*-1 - 72svh)}
-@media(max-width:1000px){:is(#work,#about,#contact){scroll-margin-top:-32px}}
+@media(max-width:1000px){:is(#work,#contact){scroll-margin-top:-32px}}
 html,body{background:var(--paper);color:var(--ink);overflow-x:clip}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:17px/1.55 var(--text);letter-spacing:-.01em}
@@ -621,7 +621,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
   <a class="brand" href="#top">M. Tayih</a>
   <div class="links">
     <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
-    <div class="nav-list" id="nav-list"><a href="#work">Work</a><a href="#process">Process</a><a href="#career">Experience</a><a href="#about">About</a><a href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">Resume</a></div><a class="last" href="#contact">Start a project</a>
+    <div class="nav-list" id="nav-list"><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#career">Experience</a><a href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">Resume</a></div><a class="last" href="#contact">Start a project</a>
   </div>
 </nav>
 
@@ -705,45 +705,6 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
   </div>
 </section>
 
-<section class="band" id="editorial" aria-labelledby="docs-title">
-  <div class="wrap">
-    <div class="process-head" data-reveal style="border:0;padding:0">
-      <div><span class="tag">Editorial design</span><h2 id="docs-title" style="margin-top:18px">Read the full documents</h2></div>
-      <p>Catalogues, profiles, guidelines, presentations, brochures and reports. Each one opens online, page by page.</p>
-    </div>
-    <ul class="docs">
-      <li data-reveal><a href="https://heyzine.com/flip-book/802f5acda3.html"><span class="doc-cover"><picture><source srcset="media/doc-catalogue.webp" type="image/webp"><img src="media/doc-catalogue.jpg" alt="alfanar Wiring Devices catalogue cover" loading="lazy" decoding="async" width="900" height="900"></picture></span><span class="dt">Product catalogues</span><span class="dc">alfanar</span><span class="go">Open the catalogue ↗︎</span></a></li>
-      <li data-reveal style="--i:1"><a href="https://heyzine.com/flip-book/e7dff50704.html"><span class="doc-cover"><picture><source srcset="media/doc-sba.webp" type="image/webp"><img src="media/doc-sba.jpg" alt="Saudi Broadcasting Authority company profile book" loading="lazy" decoding="async" width="900" height="900"></picture></span><span class="dt">Company profile</span><span class="dc">Saudi Broadcasting Authority</span><span class="go">Open the profile ↗︎</span></a></li>
-      <li data-reveal style="--i:2"><a href="https://heyzine.com/flip-book/bd3a23422f.html"><span class="doc-cover"><picture><source srcset="media/doc-momrah.webp" type="image/webp"><img src="media/doc-momrah.jpg" alt="Municipal Investment presentation book" loading="lazy" decoding="async" width="900" height="900"></picture></span><span class="dt">Presentations</span><span class="dc">MoMRAH · Municipal investment</span><span class="go">Open the presentation ↗︎</span></a></li>
-      <li data-reveal style="--i:3"><a href="https://heyzine.com/flip-book/5fce067b67.html"><span class="doc-cover"><picture><source srcset="media/doc-brochure.webp" type="image/webp"><img src="media/doc-brochure.jpg" alt="alfanar Smart Lock brochure" loading="lazy" decoding="async" width="900" height="900"></picture></span><span class="dt">Brochures</span><span class="dc">Print</span><span class="go">Open the brochures ↗︎</span></a></li>
-      <li data-reveal style="--i:4"><a href="https://heyzine.com/flip-book/a6558862ac.html"><span class="doc-cover"><picture><source srcset="media/spc.webp" type="image/webp"><img src="media/spc.jpg" alt="Sustainable Partnerships Conference key visual" loading="lazy" decoding="async" width="1400" height="933"></picture></span><span class="dt">Reports</span><span class="dc">Ministry of Education · Conference executive summary</span><span class="go">Open the report ↗︎</span></a></li>
-      <li data-reveal style="--i:5"><a href="https://heyzine.com/flip-book/b5fb1e1448.html"><span class="doc-cover"><picture><source srcset="media/zh-guide.webp" type="image/webp"><img src="media/zh-guide.jpg" alt="Zaha Design brand guideline book" loading="lazy" decoding="async" width="1666" height="1111"></picture></span><span class="dt">Brand guidelines</span><span class="dc">Zaha Design</span><span class="go">Open the guidelines ↗︎</span></a></li>
-      <li data-reveal style="--i:6"><a href="https://heyzine.com/flip-book/651e894475.html"><span class="doc-cover"><picture><source srcset="media/zh-profile.webp" type="image/webp"><img src="media/zh-profile.jpg" alt="Zaha Design company profile book" loading="lazy" decoding="async" width="1800" height="1200"></picture></span><span class="dt">Company profile</span><span class="dc">Zaha Design</span><span class="go">Open the profile ↗︎</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="dark motion" id="motion" aria-labelledby="motion-title">
-  <div class="wrap">
-    <div class="work-head">
-      <div data-reveal><span class="tag">Motion &amp; video</span><h2 id="motion-title" style="margin-top:18px">Campaigns that move</h2></div>
-      <p class="lead" data-reveal style="--i:1">Motion graphics, animated ads and short-form video for government, healthcare, retail, real estate and automotive clients, made in After Effects and Premiere Pro.</p>
-    </div>
-    <ul class="vids">
-      <li data-reveal style="--i:0"><div class="vid" data-yt="OJdJ62GZM5A"><button class="vid-screen" type="button" aria-label="01 Play Ministry of Housing"><img class="vid-thumb" src="https://i.ytimg.com/vi/OJdJ62GZM5A/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">01</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Ministry of Housing</span><span class="vid-k hud">Government</span><a class="vid-go" href="https://youtu.be/OJdJ62GZM5A" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:1"><div class="vid" data-yt="TXCxwhHt6jo"><button class="vid-screen" type="button" aria-label="02 Play noon"><img class="vid-thumb" src="https://i.ytimg.com/vi/TXCxwhHt6jo/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">02</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">noon</span><span class="vid-k hud">E-commerce</span><a class="vid-go" href="https://youtu.be/TXCxwhHt6jo" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:2"><div class="vid" data-yt="VI1uJlzlrPE"><button class="vid-screen" type="button" aria-label="03 Play KFMC"><img class="vid-thumb" src="https://i.ytimg.com/vi/VI1uJlzlrPE/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">03</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">KFMC</span><span class="vid-k hud">Healthcare</span><a class="vid-go" href="https://youtu.be/VI1uJlzlrPE" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:3"><div class="vid" data-yt="37cGTPtnSD4"><button class="vid-screen" type="button" aria-label="04 Play EAT Zero"><img class="vid-thumb" src="https://i.ytimg.com/vi/37cGTPtnSD4/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">04</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">EAT Zero</span><span class="vid-k hud">Food and drink</span><a class="vid-go" href="https://youtu.be/37cGTPtnSD4" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:0"><div class="vid" data-yt="UQ8dNDTnS0I"><button class="vid-screen" type="button" aria-label="05 Play Tilal Hitten"><img class="vid-thumb" src="https://i.ytimg.com/vi/UQ8dNDTnS0I/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">05</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Tilal Hitten</span><span class="vid-k hud">Real estate</span><a class="vid-go" href="https://www.youtube.com/watch?v=UQ8dNDTnS0I" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:1"><div class="vid" data-yt="uQ2yQSOg1uU"><button class="vid-screen" type="button" aria-label="06 Play Iftar · Mopar"><img class="vid-thumb" src="https://i.ytimg.com/vi/uQ2yQSOg1uU/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">06</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Iftar · Mopar</span><span class="vid-k hud">Automotive</span><a class="vid-go" href="https://www.youtube.com/watch?v=uQ2yQSOg1uU" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:2"><div class="vid vid-short" data-yt="WcugbKTHDgs"><button class="vid-screen" type="button" aria-label="07 Play Short-form video"><img class="vid-thumb" src="https://i.ytimg.com/vi/WcugbKTHDgs/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">07</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Short-form video</span><span class="vid-k hud">Vertical · 9:16</span><a class="vid-go" href="https://youtube.com/shorts/WcugbKTHDgs" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-      <li data-reveal style="--i:3"><div class="vid vid-short" data-yt="6IZNplOXcls"><button class="vid-screen" type="button" aria-label="08 Play Short-form video"><img class="vid-thumb" src="https://i.ytimg.com/vi/6IZNplOXcls/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">08</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Short-form video</span><span class="vid-k hud">Vertical · 9:16</span><a class="vid-go" href="https://youtube.com/shorts/6IZNplOXcls" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
-    </ul>
-  </div>
-</section>
-
-
-
 <section class="statement" style="padding-bottom:0" aria-label="Approach"><div class="wrap"><p data-words>Don't just show people something. <em class="hi">Give them something to join.</em></p></div></section>
 
 <section class="band" id="case" aria-labelledby="case-title">
@@ -783,6 +744,68 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
 </section>
 
 <section class="statement" style="padding-top:0" aria-label="Approach"><div class="wrap"><p data-words>I study people <em class="hi">before I design for them.</em></p></div></section>
+
+<section class="dark motion" id="motion" aria-labelledby="motion-title">
+  <div class="wrap">
+    <div class="work-head">
+      <div data-reveal><span class="tag">Motion &amp; video</span><h2 id="motion-title" style="margin-top:18px">Campaigns that move</h2></div>
+      <p class="lead" data-reveal style="--i:1">Motion graphics, animated ads and short-form video for government, healthcare, retail, real estate and automotive clients, made in After Effects and Premiere Pro.</p>
+    </div>
+    <ul class="vids">
+      <li data-reveal style="--i:0"><div class="vid" data-yt="OJdJ62GZM5A"><button class="vid-screen" type="button" aria-label="01 Play Ministry of Housing"><img class="vid-thumb" src="https://i.ytimg.com/vi/OJdJ62GZM5A/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">01</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Ministry of Housing</span><span class="vid-k hud">Government</span><a class="vid-go" href="https://youtu.be/OJdJ62GZM5A" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:1"><div class="vid" data-yt="TXCxwhHt6jo"><button class="vid-screen" type="button" aria-label="02 Play noon"><img class="vid-thumb" src="https://i.ytimg.com/vi/TXCxwhHt6jo/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">02</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">noon</span><span class="vid-k hud">E-commerce</span><a class="vid-go" href="https://youtu.be/TXCxwhHt6jo" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:2"><div class="vid" data-yt="VI1uJlzlrPE"><button class="vid-screen" type="button" aria-label="03 Play KFMC"><img class="vid-thumb" src="https://i.ytimg.com/vi/VI1uJlzlrPE/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">03</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">KFMC</span><span class="vid-k hud">Healthcare</span><a class="vid-go" href="https://youtu.be/VI1uJlzlrPE" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:3"><div class="vid" data-yt="37cGTPtnSD4"><button class="vid-screen" type="button" aria-label="04 Play EAT Zero"><img class="vid-thumb" src="https://i.ytimg.com/vi/37cGTPtnSD4/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">04</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">EAT Zero</span><span class="vid-k hud">Food and drink</span><a class="vid-go" href="https://youtu.be/37cGTPtnSD4" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:0"><div class="vid" data-yt="UQ8dNDTnS0I"><button class="vid-screen" type="button" aria-label="05 Play Tilal Hitten"><img class="vid-thumb" src="https://i.ytimg.com/vi/UQ8dNDTnS0I/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">05</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Tilal Hitten</span><span class="vid-k hud">Real estate</span><a class="vid-go" href="https://www.youtube.com/watch?v=UQ8dNDTnS0I" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:1"><div class="vid" data-yt="uQ2yQSOg1uU"><button class="vid-screen" type="button" aria-label="06 Play Iftar · Mopar"><img class="vid-thumb" src="https://i.ytimg.com/vi/uQ2yQSOg1uU/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">06</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Iftar · Mopar</span><span class="vid-k hud">Automotive</span><a class="vid-go" href="https://www.youtube.com/watch?v=uQ2yQSOg1uU" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:2"><div class="vid vid-short" data-yt="WcugbKTHDgs"><button class="vid-screen" type="button" aria-label="07 Play Short-form video"><img class="vid-thumb" src="https://i.ytimg.com/vi/WcugbKTHDgs/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">07</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Short-form video</span><span class="vid-k hud">Vertical · 9:16</span><a class="vid-go" href="https://youtube.com/shorts/WcugbKTHDgs" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+      <li data-reveal style="--i:3"><div class="vid vid-short" data-yt="6IZNplOXcls"><button class="vid-screen" type="button" aria-label="08 Play Short-form video"><img class="vid-thumb" src="https://i.ytimg.com/vi/6IZNplOXcls/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" width="480" height="360"><span class="vid-n hud" aria-hidden="true">08</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="vid-meta"><span class="vid-t">Short-form video</span><span class="vid-k hud">Vertical · 9:16</span><a class="vid-go" href="https://youtube.com/shorts/6IZNplOXcls" target="_blank" rel="noopener">YouTube ↗︎</a></div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="editorial" aria-labelledby="docs-title">
+  <div class="wrap">
+    <div class="process-head" data-reveal style="border:0;padding:0">
+      <div><span class="tag">Editorial design</span><h2 id="docs-title" style="margin-top:18px">Read the full documents</h2></div>
+      <p>Catalogues, profiles, guidelines, presentations, brochures and reports. Each one opens online, page by page.</p>
+    </div>
+    <ul class="docs">
+      <li data-reveal><a href="https://heyzine.com/flip-book/802f5acda3.html"><span class="doc-cover"><picture><source srcset="media/doc-catalogue.webp" type="image/webp"><img src="media/doc-catalogue.jpg" alt="alfanar Wiring Devices catalogue cover" loading="lazy" decoding="async" width="900" height="900"></picture></span><span class="dt">Product catalogues</span><span class="dc">alfanar</span><span class="go">Open the catalogue ↗︎</span></a></li>
+      <li data-reveal style="--i:1"><a href="https://heyzine.com/flip-book/e7dff50704.html"><span class="doc-cover"><picture><source srcset="media/doc-sba.webp" type="image/webp"><img src="media/doc-sba.jpg" alt="Saudi Broadcasting Authority company profile book" loading="lazy" decoding="async" width="900" height="900"></picture></span><span class="dt">Company profile</span><span class="dc">Saudi Broadcasting Authority</span><span class="go">Open the profile ↗︎</span></a></li>
+      <li data-reveal style="--i:2"><a href="https://heyzine.com/flip-book/bd3a23422f.html"><span class="doc-cover"><picture><source srcset="media/doc-momrah.webp" type="image/webp"><img src="media/doc-momrah.jpg" alt="Municipal Investment presentation book" loading="lazy" decoding="async" width="900" height="900"></picture></span><span class="dt">Presentations</span><span class="dc">MoMRAH · Municipal investment</span><span class="go">Open the presentation ↗︎</span></a></li>
+      <li data-reveal style="--i:3"><a href="https://heyzine.com/flip-book/5fce067b67.html"><span class="doc-cover"><picture><source srcset="media/doc-brochure.webp" type="image/webp"><img src="media/doc-brochure.jpg" alt="alfanar Smart Lock brochure" loading="lazy" decoding="async" width="900" height="900"></picture></span><span class="dt">Brochures</span><span class="dc">Print</span><span class="go">Open the brochures ↗︎</span></a></li>
+      <li data-reveal style="--i:4"><a href="https://heyzine.com/flip-book/a6558862ac.html"><span class="doc-cover"><picture><source srcset="media/spc.webp" type="image/webp"><img src="media/spc.jpg" alt="Sustainable Partnerships Conference key visual" loading="lazy" decoding="async" width="1400" height="933"></picture></span><span class="dt">Reports</span><span class="dc">Ministry of Education · Conference executive summary</span><span class="go">Open the report ↗︎</span></a></li>
+      <li data-reveal style="--i:5"><a href="https://heyzine.com/flip-book/b5fb1e1448.html"><span class="doc-cover"><picture><source srcset="media/zh-guide.webp" type="image/webp"><img src="media/zh-guide.jpg" alt="Zaha Design brand guideline book" loading="lazy" decoding="async" width="1666" height="1111"></picture></span><span class="dt">Brand guidelines</span><span class="dc">Zaha Design</span><span class="go">Open the guidelines ↗︎</span></a></li>
+      <li data-reveal style="--i:6"><a href="https://heyzine.com/flip-book/651e894475.html"><span class="doc-cover"><picture><source srcset="media/zh-profile.webp" type="image/webp"><img src="media/zh-profile.jpg" alt="Zaha Design company profile book" loading="lazy" decoding="async" width="1800" height="1200"></picture></span><span class="dt">Company profile</span><span class="dc">Zaha Design</span><span class="go">Open the profile ↗︎</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="about" style="padding-top:0" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about">
+      <div data-reveal>
+        <span class="tag">About</span>
+        <h2 id="about-title" style="margin-top:18px">Bold ideas, delivered with discipline. <span class="sign">Mohammad</span></h2>
+        <p>I'm a Senior Graphic &amp; Multimedia Designer who turns a brief into one clear idea and carries it across every format. In eleven years I have designed for government ministries, a national bank, an energy manufacturer and global automotive brands, and led design teams.</p>
+        <p>I design in Arabic and English, I shoot photography and video, and I brought AI-assisted design into a corporate team to close real production gaps. I'm now based in Toronto.</p>
+        <div class="skills"><span class="chip">Brand strategy</span><span class="chip">Art direction</span><span class="chip">Visual identity</span><span class="chip">Typography</span><span class="chip">Digital design</span><span class="chip">Print design</span><span class="chip">Packaging</span><span class="chip">Campaigns</span><span class="chip">UI design</span><span class="chip">Photo and video</span></div>
+      </div>
+      <div class="stats" data-reveal style="--i:1">
+        <div class="stat"><div class="v" data-to="11">11</div><span>years across government, banking, energy, automotive and events</span></div>
+        <div class="stat"><div class="v" data-to="7000" data-plus="1">7,000+</div><span>social media posts, sized for every platform</span></div>
+        <div class="stat"><div class="v" data-to="70" data-plus="1">70+</div><span>local and international exhibitions</span></div>
+        <div class="stat"><div class="v" data-to="119">119</div><span>cars in a Guinness World Record event</span></div>
+      </div>
+    </div>
+    <div class="clients">
+      <div data-reveal><b>Government</b><p>Ministry of Defense · Ministry of Education · Ministry of Municipal and Rural Affairs and Housing · Ministry of Health · Ministry of Housing and Sakani · Real Estate Development Fund · Saudi Authority for Intellectual Property · Saudi Broadcasting Authority · Water Regulator</p></div>
+      <div data-reveal style="--i:1"><b>Brands</b><p>alfanar electric · Banque Saudi Fransi · flynas · Alfa Romeo · Jeep · Dodge · Mopar · noon · Tilal Hitten · Zaha Design · Dirah Circus</p></div>
+      <div data-reveal style="--i:2"><b>Education, health and food</b><p>Saudi Electronic University · KFMC · Sutis · Dunyasi · Papparoti · LACB · Tamra · Guylian · Concerto · Woks · Usta Asim · Ibn Gaith · Greens · EAT Zero</p></div>
+    </div>
+  </div>
+</section>
 
 <section class="stage dark" id="career" style="height:560svh" aria-labelledby="career-title">
   <div class="pin ly-pin">
@@ -892,33 +915,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
   </div>
 </section>
 
-<section class="band" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-    <div class="about">
-      <div data-reveal>
-        <span class="tag">About</span>
-        <h2 id="about-title" style="margin-top:18px">Bold ideas, delivered with discipline. <span class="sign">Mohammad</span></h2>
-        <p>I'm a Senior Graphic &amp; Multimedia Designer who turns a brief into one clear idea and carries it across every format. In eleven years I have designed for government ministries, a national bank, an energy manufacturer and global automotive brands, and led design teams.</p>
-        <p>I design in Arabic and English, I shoot photography and video, and I brought AI-assisted design into a corporate team to close real production gaps. I'm now based in Toronto.</p>
-        <div class="skills"><span class="chip">Brand strategy</span><span class="chip">Art direction</span><span class="chip">Visual identity</span><span class="chip">Typography</span><span class="chip">Digital design</span><span class="chip">Print design</span><span class="chip">Packaging</span><span class="chip">Campaigns</span><span class="chip">UI design</span><span class="chip">Photo and video</span></div>
-      </div>
-      <div class="stats" data-reveal style="--i:1">
-        <div class="stat"><div class="v" data-to="11">11</div><span>years across government, banking, energy, automotive and events</span></div>
-        <div class="stat"><div class="v" data-to="7000" data-plus="1">7,000+</div><span>social media posts, sized for every platform</span></div>
-        <div class="stat"><div class="v" data-to="70" data-plus="1">70+</div><span>local and international exhibitions</span></div>
-        <div class="stat"><div class="v" data-to="119">119</div><span>cars in a Guinness World Record event</span></div>
-      </div>
-    </div>
-    <div class="clients">
-      <div data-reveal><b>Government</b><p>Ministry of Defense · Ministry of Education · Ministry of Municipal and Rural Affairs and Housing · Ministry of Health · Ministry of Housing and Sakani · Real Estate Development Fund · Saudi Authority for Intellectual Property · Saudi Broadcasting Authority · Water Regulator</p></div>
-      <div data-reveal style="--i:1"><b>Brands</b><p>alfanar electric · Banque Saudi Fransi · flynas · Alfa Romeo · Jeep · Dodge · Mopar · noon · Tilal Hitten · Zaha Design · Dirah Circus</p></div>
-      <div data-reveal style="--i:2"><b>Education, health and food</b><p>Saudi Electronic University · KFMC · Sutis · Dunyasi · Papparoti · LACB · Tamra · Guylian · Concerto · Woks · Usta Asim · Ibn Gaith · Greens · EAT Zero</p></div>
-    </div>
-  </div>
-</section>
-
-
-<section class="band" style="padding-top:0" aria-labelledby="phil-title">
+<section class="band" id="philosophy" aria-labelledby="phil-title">
   <div class="wrap phil">
     <h2 id="phil-title" data-reveal>Good design gets attention. <span>Great design stays with you.</span></h2>
     <div data-reveal style="--i:1">
@@ -1002,7 +999,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
     addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('menu-open')){open(false);btn.focus()}})}
 
   // nav: mark the section being read. Each part of the page belongs to one link
-  {const of={top:null,work:'work',process:'process',career:'career',about:'about',contact:'contact'};
+  {const of={top:null,work:'work',process:'process',motion:'work',about:'about',career:'career',philosophy:null,contact:'contact'};
     const marks=Object.keys(of).map(id=>({el:document.getElementById(id),link:of[id]&&document.querySelector(`.nav a[href="#${of[id]}"]`)}));
     let now=null;
     const mark=()=>{let link=null;
