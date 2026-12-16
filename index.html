@@ -97,13 +97,170 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .fill>span .o{background-image:radial-gradient(circle var(--r) at var(--ox) var(--oy),var(--lav) 98%,transparent 100%);-webkit-background-clip:text;background-clip:text}
 @media(max-width:820px){.hero{justify-content:flex-start;padding-top:0}.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-side{grid-column:1}.portrait{position:relative;inset:auto;aspect-ratio:4/5;max-height:72svh;width:100%;margin-bottom:-14svh!important}.portrait .hint{display:none}}
 
+/* reel stage */
+.stage{position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.reel{display:flex;align-items:center}
+.reel__intro{flex:none;width:32vw;padding-left:max(5vw,16px);padding-right:2.5rem;position:relative;z-index:3;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,var(--ink) 82%,rgba(0,3,61,0))}
+.reel__intro h2{margin-top:18px}
+.reel__intro>.tag{align-self:flex-start}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;max-width:30rem}
+.fchip{font:600 11px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;min-height:34px;border-radius:999px;border:1px solid var(--d-line);background:transparent;color:var(--d-muted);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:background .25s,color .25s,border-color .25s}
+.fchip:hover{color:var(--d-text);border-color:rgba(244,242,238,.4)}
+.fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.reel__card{transition:filter .5s var(--out)}
+.reel__card.dim{filter:grayscale(1) brightness(.55)}
+.reel__card.dim .open{pointer-events:none}
+.reel__count{margin-top:26px;color:var(--d-muted);display:flex;align-items:center;gap:12px}
+.reel__count .now{color:var(--d-text)}
+.bar{display:inline-block;position:relative;width:8rem;height:2px;background:var(--d-line)}
+.bar>span{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.reel__track{display:flex;gap:1.75rem;will-change:transform;list-style:none;margin:0;padding:0}
+.reel__card{flex:none;width:clamp(16rem,24vw,23rem);transform-origin:bottom}
+.reel__card figure{perspective:1000px}
+.reel__frame{position:relative;padding:9px 9px 30px;border-radius:14px;background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.45),0 30px 60px -28px rgba(0,0,0,.9);transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transform-style:preserve-3d;transition:transform .6s var(--out)}
+.reel__card.tilt .reel__frame{transition:transform .1s linear}
+.reel__frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%);background-size:250% 100%;background-position:var(--fx,50%) 0;opacity:.7}
+.slab-l{position:absolute;left:12px;right:12px;bottom:8px;display:flex;justify-content:space-between;color:var(--d-muted);font-size:10px}
+.slab-l b{color:var(--accent);font-weight:600}
+.holo{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:7px;background:var(--d-card);isolation:isolate;transform:translateZ(18px)}
+.holo::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,25%),rgba(255,255,255,.55),rgba(255,255,255,0) 48%);mix-blend-mode:overlay;opacity:var(--glare,0);transition:opacity .45s}
+.reel__card.tilt{--glare:.8}
+.reel__frame img{width:100%;height:100%;object-fit:cover;will-change:transform;transform:scale(1.15)}
+.reel__card figcaption{margin-top:14px;display:flex;flex-direction:column;gap:3px}
+.reel__card .k{color:var(--d-muted)}
+.reel__card .t{font:600 26px/1.05 var(--display);text-transform:uppercase;letter-spacing:-.01em}
+@media(max-width:767px){
+  .reel{flex-direction:column;align-items:stretch;justify-content:center}
+  .reel__intro{width:auto;padding:0 16px;align-self:auto;background:none}
+  .reel__intro h2{font-size:40px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-top:14px;max-width:none;padding-bottom:4px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .fchip{flex:none}
+  .reel__intro .lead{display:none}
+  .reel__track{margin-top:1.6rem;padding-left:16px;gap:1.1rem}
+  .reel__card{width:62vw}
+  .reel__card .t{font-size:21px}
+}
 
 /* reveals */
 .js [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s var(--out),transform .8s var(--out);transition-delay:calc(var(--i,0)*70ms)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 
+
+/* work: projects stacked */
+.work{padding-block:clamp(90px,11vw,160px)}
+.work-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(56px,8vw,112px)}
+.work-head .lead{margin:0}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(72px,10vw,150px)}
+.proj{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);gap:clamp(24px,4.5vw,80px);align-items:center}
+.proj:nth-child(even){grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr)}
+.proj:nth-child(even) .proj-meta{order:2}
+.proj-n{color:var(--gold)}
+.proj-meta .k{display:block;color:var(--d-muted);margin-top:20px}
+.proj h3{font:700 clamp(38px,4.8vw,76px)/.92 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin:10px 0 18px}
+.proj-meta p{margin:0;color:var(--d-muted);max-width:40ch}
+.proj-go{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--d-line);transition:border-color .35s,gap .35s var(--out)}
+.proj-go i{font-style:normal;transition:transform .35s var(--out)}
+.proj:hover .proj-go{border-color:var(--accent);gap:12px}
+.proj:hover .proj-go i{transform:translate(2px,-2px)}
+.proj-img{margin:0;aspect-ratio:16/10;overflow:hidden;border-radius:8px;background:var(--d-card);position:relative}
+.proj-more{position:absolute;right:16px;bottom:16px;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:rgba(0,3,61,.55);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 13px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;transition:background .3s,border-color .3s,transform .4s var(--out)}
+.proj-more i{font-style:normal;transition:transform .35s var(--out)}
+.proj:hover .proj-more{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.proj:hover .proj-more i{transform:translate(2px,-2px)}
+@media(max-width:820px){.proj-more{right:12px;bottom:12px;padding:9px 14px;font-size:11px}}
+.js .proj-img{clip-path:inset(10% 8% 10% 8% round 8px);transition:clip-path 1.2s var(--out)}
+.js .proj.is-in .proj-img{clip-path:inset(0 0 0 0 round 8px)}
+.proj-img img{display:block;width:100%;height:118%;object-fit:cover;transform:translate3d(0,var(--py,-7%),0);transition:scale .9s var(--out)}
+.proj:hover .proj-img img{scale:1.05}
+@media(max-width:820px){.work-head{grid-template-columns:1fr}.proj,.proj:nth-child(even){grid-template-columns:1fr;gap:22px}.proj .proj-img{order:-1}.proj:nth-child(even) .proj-meta{order:0}.proj h3{font-size:38px}}
+
+
+/* project viewer */
+.reel__card,.posts li{position:relative}
+.open{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0;cursor:pointer;border-radius:6px;z-index:2}
+@media(hover:hover){.reel__card .open,.proj .open,.posts .open,.case-top .open{cursor:none}}
+.reel__card .open:focus-visible,.posts .open:focus-visible,.case-top .open:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.cursor{position:fixed;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;z-index:90;transform:scale(0);opacity:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .25s}
+.cursor.on{transform:scale(1);opacity:1}
+.cursor-bg{position:absolute;inset:0;border-radius:50%;background:rgba(0,3,61,.28);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);box-shadow:0 12px 32px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);transform:rotate(var(--a,0deg)) scale(var(--st,1),calc(1/var(--st,1))) rotate(calc(var(--a,0deg)*-1))}
+.cursor-t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;font:600 11px/1 var(--text);letter-spacing:.16em;text-transform:uppercase}
+.cursor-t i{font-style:normal;font-size:13px;letter-spacing:0;display:inline-block;transform:rotate(45deg) translateY(2px);opacity:0;transition:transform .45s var(--out) .08s,opacity .3s .08s}
+.cursor.on .cursor-t i{transform:none;opacity:1}
+@media(hover:none){.cursor{display:none}}
+.cv{position:fixed;inset:0;z-index:100;background:rgba(0,3,61,.96);color:var(--d-text);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);opacity:0;transition:opacity .4s var(--out)}
+.cv.is-open{opacity:1}
+.cv[hidden]{display:none!important}
+.cv-stage{position:relative;display:grid;place-items:center;padding:clamp(16px,3vw,48px);min-height:0}
+#cv-img{max-width:100%;max-height:calc(100svh - 96px);width:auto;height:auto;object-fit:contain;border-radius:6px;transition:opacity .35s var(--out);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cv-panel{overflow-y:auto;padding:clamp(20px,3vw,44px) max(4vw,16px) 32px clamp(16px,2vw,32px);display:flex;flex-direction:column;gap:18px;border-left:1px solid var(--d-line)}
+.cv-top{display:flex;justify-content:space-between;align-items:center;color:var(--d-muted)}
+.cv-x{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--d-line);background:transparent;color:var(--d-text);font-size:22px;cursor:pointer;transition:background .2s,transform .3s var(--out)}
+.cv-x:hover{background:var(--d-text);color:var(--ink);transform:rotate(90deg)}
+.cv h3{font-size:clamp(38px,4vw,64px);line-height:.95;text-transform:uppercase}
+.cv-line{height:2px;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .9s var(--out) .15s;width:96px}
+.cv.is-open .cv-line{transform:scaleX(1)}
+.cv dl{margin:0;display:flex;flex-direction:column;gap:16px}
+.cv dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--d-muted);font-weight:600}
+.cv dd{margin:4px 0 0;color:var(--d-text);max-width:52ch}
+.cv-thumbs{display:flex;gap:6px;flex-wrap:wrap}.cv-thumbs:empty{display:none}
+.cv-thumbs button{width:52px;height:52px;flex:none;padding:0;border-radius:6px;overflow:hidden;border:2px solid transparent;background:var(--d-card);cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
+.cv-thumbs button[aria-current="true"]{opacity:1;border-color:var(--accent)}
+.cv-thumbs button:hover{opacity:1}
+.cv-thumbs img{width:100%;height:100%;object-fit:cover}
+.cv-group{flex-basis:100%;color:var(--d-muted,#9a9aa2);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}.cv-group:first-child{margin-top:0}
+.cv-links{display:flex;flex-wrap:wrap;gap:10px}
+.cv-links a{border:1.5px solid var(--d-line);padding:12px 18px;font-size:15px}
+.cv-links a:hover{background:var(--accent);border-color:var(--accent)}
+.cv-nav{margin-top:auto;display:flex;justify-content:space-between;gap:10px;padding-top:18px;border-top:1px solid var(--d-line)}
+.cv-nav button{background:none;border:0;color:var(--d-text);font:600 15px var(--text);padding:12px 0;cursor:pointer;min-height:44px}
+.cv-nav button:hover{color:#977DFF}
+.cv-nav small{display:block;color:var(--d-muted);font-weight:500;font-size:13px}
+.cv-panel>.cv-in{opacity:0;transform:translateY(16px)}
+.cv.is-open .cv-panel>.cv-in{opacity:1;transform:none;transition:opacity .6s var(--out),transform .6s var(--out);transition-delay:calc(var(--i,0)*60ms + 150ms)}
+.cv-fly{position:fixed;z-index:110;object-fit:cover;border-radius:6px;pointer-events:none}
+@media(max-width:860px){
+  .cv{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .cv-stage{padding:56px 16px 12px}
+  #cv-img{max-height:46svh}
+  .cv-panel{border-left:0;border-top:1px solid var(--d-line);padding:18px 16px 24px}
+  .cv-top{position:absolute;top:8px;left:16px;right:16px}
+}
+
 .hero-cv{display:inline-block;margin-top:16px;font-weight:600;font-size:15px;color:var(--d-text);text-decoration:none;border-bottom:1px solid var(--lav);padding-bottom:2px;transition:color .2s,border-color .2s}
 .hero-cv:hover{color:var(--gold);border-color:var(--gold)}
+
+.cv-arrow{position:absolute;top:50%;z-index:3;display:flex;align-items:center;gap:0;height:60px;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(0,3,61,.38);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:#fff;cursor:pointer;transform:translateY(-50%);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);transition:background .35s,border-color .35s,gap .45s var(--out),padding .45s var(--out),transform .45s var(--out)}
+.cv-arrow.is-prev{left:clamp(10px,1.6vw,26px)}.cv-arrow.is-next{right:clamp(10px,1.6vw,26px)}
+.cv-ico{display:grid;place-items:center;width:58px;height:58px;flex:none}
+.cv-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--out)}
+.cv-arrow.is-prev .cv-ico svg{transform:rotate(180deg)}
+.cv-peek{display:block;width:0;height:44px;border-radius:999px;overflow:hidden;opacity:0;transition:width .45s var(--out),opacity .3s}
+.cv-peek img{width:72px;height:44px;object-fit:cover;display:block}
+.cv-arrow:hover,.cv-arrow:focus-visible{background:linear-gradient(135deg,rgba(151,125,255,.9),rgba(0,51,255,.9));border-color:transparent;outline:none}
+.cv-arrow.is-next:hover,.cv-arrow.is-next:focus-visible{padding-right:8px}
+.cv-arrow.is-prev:hover,.cv-arrow.is-prev:focus-visible{padding-left:8px}
+.cv-arrow:hover .cv-peek,.cv-arrow:focus-visible .cv-peek{width:72px;opacity:1}
+.cv-arrow.is-next:hover .cv-ico svg{transform:translateX(3px)}
+.cv-arrow.is-prev:hover .cv-ico svg{transform:rotate(180deg) translateX(3px)}
+.cv-arrow:active{transform:translateY(-50%) scale(.94)}
+.cv-count{position:absolute;left:50%;bottom:clamp(10px,2vw,22px);z-index:3;display:flex;align-items:center;gap:12px;padding:9px 16px;border-radius:999px;background:rgba(0,3,61,.5);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transform:translateX(-50%);color:var(--d-text);font-size:12px}
+.cv-count #cv-ci{color:var(--gold)}
+.cv-bar{position:relative;display:block;width:clamp(70px,9vw,130px);height:2px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.cv-bar b{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--lav),var(--accent));transition:width .5s var(--out)}
+.cv.is-single .cv-arrow,.cv.is-single .cv-count{display:none}
+@media(hover:none){.cv-arrow:hover .cv-peek{width:0;opacity:0}.cv-arrow:hover{padding:0}}
+@media(max-width:820px){.cv-arrow{height:46px}.cv-ico{width:44px;height:44px}.cv-ico svg{width:18px;height:18px}}
+
+.cv-stage{align-content:center;row-gap:14px}
+.cv-cap{display:none;max-width:100%;box-sizing:border-box;margin:0;padding:10px 14px 10px 16px;border-left:2px solid var(--gold);background:rgba(0,3,61,.45);border-radius:0 8px 8px 0;font-size:14px;line-height:1.5;color:var(--d-text);text-align:left}
+.cv.has-cap .cv-cap{display:block}
+#cv-img{max-height:calc(100svh - 96px - 60px)}
+.cv.has-cap #cv-img{max-height:calc(100svh - 96px - 150px)}
+.cv-count{position:relative;left:auto;bottom:auto;transform:none}
+@media(max-width:820px){.cv-cap{font-size:13px;padding:9px 12px}.cv.has-cap #cv-img{max-height:40svh}}
+
 
 
 .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,.42fr)!important;align-items:end}
@@ -130,6 +287,69 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .hero-stats{margin-top:22px;padding-top:16px}
 .hero-stats b{font-size:clamp(26px,min(2.4vw,4.4svh),40px)}
 .hero{padding-top:78px;padding-bottom:22px}
+
+.work-head.stack{grid-template-columns:1fr;gap:20px}
+.work-head.stack .lead{max-width:58ch;margin:0}
+
+.hfill{--r:0px;--mx:-999px;--my:-999px;color:transparent!important;-webkit-background-clip:text;background-clip:text;background-image:radial-gradient(circle var(--r) at var(--mx) var(--my),var(--hf) 98%,var(--ht) 100%);transition:--r .55s cubic-bezier(.22,1,.36,1)}
+.hfill.on{--r:clamp(70px,8vw,150px)}
+
+.proj-img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#977DFF 0%,#0033FF 70%,#0600AB 100%);mix-blend-mode:color;opacity:.92;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
+.proj-img img{filter:brightness(.82) contrast(1.05);transition:filter .7s cubic-bezier(.22,1,.36,1),scale .9s var(--out)}
+.proj-more{z-index:2}
+.proj:hover .proj-img::after,.proj:focus-within .proj-img::after{opacity:0}
+.proj:hover .proj-img img,.proj:focus-within .proj-img img{filter:none}
+
+.cv-gdesc{flex-basis:100%;margin:10px 0 18px;display:flex;flex-direction:column;gap:12px}
+.cv-gdesc dd{color:var(--d-text)}
+.cv-thumbs:has(.cv-gdesc){row-gap:6px}
+
+.cv-gdesc.nodt dt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cv-gdesc{margin:12px 0 0}
+#cv-body+.cv-thumbs{margin-top:28px}
+.cv-gdesc + .cv-group{margin-top:28px}
+
+/* Instagram phone carousel */
+.cv-phone{display:none;--pw:min(330px,calc((100svh - 96px - 150px - 150px)/1.25));width:calc(var(--pw) + 20px);padding:10px;border-radius:46px;background:linear-gradient(160deg,#2a2a36,#0b0b12 60%);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.cv.is-phone #cv-img{display:none}.cv.is-phone .cv-phone{display:block}
+.ph-scr{background:#fff;color:#111;border-radius:36px;overflow:hidden;font:400 13px/1.3 -apple-system,"Helvetica Neue",Inter,Arial,sans-serif;position:relative}
+.ph-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font-weight:600;font-size:13px}
+.ph-isl{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:86px;height:24px;border-radius:14px;background:#0b0b12}
+.ph-hd{display:flex;align-items:center;gap:9px;padding:8px 12px}
+.ph-hd img{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #d62976}
+.ph-hd b{font-weight:600;font-size:13px}.ph-hd small{display:block;font-size:11px;color:#666}.ph-hd .dots3{margin-left:auto;font-weight:700;letter-spacing:1px}
+.ph-media{position:relative;overflow:hidden;aspect-ratio:4/5;background:#0a6dbd;touch-action:pan-y;cursor:grab}
+.ph-track{display:flex;height:100%;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.ph-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.ph-ct{position:absolute;top:10px;right:10px;background:rgba(18,18,18,.72);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:12px}
+.ph-act{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:9px 12px 4px}
+.ph-act .l{display:flex;gap:14px}.ph-act svg{width:23px;height:23px;fill:none;stroke:#111;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.ph-dots{display:flex;gap:4px;justify-content:center}.ph-dots button{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:#c7c7c7;cursor:pointer}
+.ph-dots button[aria-current="true"]{background:#0095f6}
+.ph-cap{padding:3px 12px 16px;font-size:12.5px}.ph-cap b{font-weight:600}.ph-cap span{color:#00376b}
+@media (max-width:860px){.cv-phone{--pw:min(250px,calc((58svh - 150px)/1.25));border-radius:36px;padding:7px}.ph-scr{border-radius:30px}}
+
+/* live size sets */
+.cv-sizes{display:none;position:relative;container-type:inline-size;aspect-ratio:16/9;width:min(100%,calc((100svh - 246px)*16/9));border-radius:6px;overflow:hidden;background:radial-gradient(120% 110% at 100% 0%,#0600AB 0%,#02024f 45%,#00033D 75%);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cv.is-sizes #cv-img{display:none}.cv.is-sizes .cv-sizes{display:block}
+.cv-sizes::before{content:"";position:absolute;inset:-20%;background:radial-gradient(30% 40% at 50% 50%,rgba(151,125,255,.28),transparent 70%);animation:szGlow 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes szGlow{from{transform:translate(-30%,10%)}to{transform:translate(30%,-12%)}}
+.sz{position:absolute;bottom:18.1%;margin:0}
+.sz img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1.05cqw;box-shadow:0 1.6cqw 3.2cqw rgba(0,0,30,.6);transition:transform .5s cubic-bezier(.16,1,.3,1),filter .5s,box-shadow .5s}
+.sz figcaption{position:absolute;left:0;top:calc(100% + 1.3cqw);white-space:nowrap}
+.sz b{display:block;font:700 1.95cqw/1 Inter,Barlow,sans-serif;color:#FFC83D}
+.sz span{display:block;margin-top:.9cqw;font:600 1.15cqw/1 Inter,Barlow,sans-serif;letter-spacing:.14em;color:#C8C1EC;text-transform:uppercase}
+.sz.w{left:4.375%;width:36.76%;height:36.8%}.sz.i{left:43.75%;width:26.4%;height:58.7%}.sz.s{left:72.73%;width:22.85%;height:72.2%}
+.cv-sizes.go .sz{animation:szIn .9s cubic-bezier(.16,1,.3,1) both}
+.cv-sizes.go .sz.i{animation-delay:.12s}.cv-sizes.go .sz.s{animation-delay:.24s}
+@keyframes szIn{from{opacity:0;transform:translateY(9%)}to{opacity:1;transform:none}}
+.cv-sizes.go .sz img{animation:szFloat 6s ease-in-out 1s infinite alternate}
+.cv-sizes.go .sz.i img{animation-delay:1.8s}.cv-sizes.go .sz.s img{animation-delay:2.6s}
+@keyframes szFloat{from{translate:0 0}to{translate:0 -1.4%}}
+.cv-sizes.hl .sz img{filter:brightness(.6) saturate(.8)}
+.cv-sizes .sz.on{z-index:2}.cv-sizes .sz.on img{filter:none;transform:scale(1.06);box-shadow:0 2.4cqw 4.8cqw rgba(0,0,30,.75),0 0 0 .2cqw #FFC83D}
+.sz figcaption{transition:transform .5s cubic-bezier(.16,1,.3,1)}.cv-sizes .sz.on figcaption{transform:translateY(.9cqw)}
+@media (max-width:860px){.cv-sizes{width:min(100%,calc(40svh*16/9))}}
 
 @media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)!important}.hero h1{font-size:clamp(38px,10.5vw,64px)}}
 </style>
@@ -171,9 +391,75 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 </header>
 <main id="main">
 
+<section class="dark work" id="work">
+  <div class="wrap">
+    <div class="work-head stack">
+      <div data-reveal><span class="tag">Selected work</span><h2 id="work-title" style="margin-top:18px">Ideas brought to life</h2></div>
+      <p class="lead" data-reveal style="--i:1">Campaigns, events and identities for ministries, a national broadcaster, an energy leader and global brands.</p>
+    </div>
+    <ol class="plist">
+    <li class="proj" data-p="1">
+      <div class="proj-meta"><span class="proj-n hud">01 / 08</span><span class="k hud">alfanar · Dubai</span><h3>Middle East Energy</h3><p>Five bilingual key visuals, built by hand, carried from the gate to a 500 m² stand for alfanar's Diamond Sponsorship.</p><span class="proj-go">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/mee.jpg" alt="alfanar key visual for Middle East Energy: SF6-free switchgear on a glowing platform under a sweeping arch" decoding="async" loading="lazy" style="object-position:35% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="1"></button>
+    </li>
+    <li class="proj" data-p="2">
+      <div class="proj-meta"><span class="proj-n hud">02 / 08</span><span class="k hud">alfanar · Paris</span><h3>CIGRE Paris Session</h3><p>An SF₆-free switchgear growing out of its own patch of green, for alfanar's stand at the world's leading power systems event.</p><span class="proj-go">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/cig.jpg" alt="alfanar key visual: Dry Air SF6-free switchgear standing on a floating island of grass with leaves in the air" decoding="async" loading="lazy" style="object-position:72% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="2"></button>
+    </li>
+    <li class="proj" data-p="3">
+      <div class="proj-meta"><span class="proj-n hud">03 / 08</span><span class="k hud">Social media · Identity</span><h3>World Defense Show</h3><p>One identity across print, gifts and social for the Ministry of Defense, plus same-day infographics for 23 contracts.</p><span class="proj-go">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/wds.jpg" alt="Arabic announcement for the World Defense Show with the Ministry of Defense and show logos" decoding="async" loading="lazy" style="object-position:30% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="3"></button>
+    </li>
+    <li class="proj" data-p="4">
+      <div class="proj-meta"><span class="proj-n hud">04 / 08</span><span class="k hud">Ministry of Education</span><h3>Sustainable Partnerships</h3><p>A national conference designed from the stage to the screens, and the photo shoot behind its key visual.</p><span class="proj-go">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/spc.jpg" alt="Conference entrance with a purple carpet between green LED walls" decoding="async" loading="lazy" style="object-position:50% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="4"></button>
+    </li>
+    <li class="proj" data-p="5">
+      <div class="proj-meta"><span class="proj-n hud">05 / 08</span><span class="k hud">alfanar · Ministries</span><h3>Social media</h3><p>800+ posts for alfanar, plus bilingual post series for the World Defense Show and the Sustainable Partnerships Conference.</p><span class="proj-go">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/ev.jpg" alt="alfanar social post: an electric car charging on a home driveway at night" decoding="async" loading="lazy" style="object-position:50% 55%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="5"></button>
+    </li>
+    <li class="proj" data-p="6">
+      <div class="proj-meta"><span class="proj-n hud">06 / 08</span><span class="k hud">Brand identity</span><h3>Zaha Design</h3><p>An identity of interconnected curves for an interior design studio in Riyadh, from a hand sketch to signage, stationery and site wear.</p><span class="proj-go">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/cover-zaha.jpg" alt="The original hand sketch of the Zaha Design logo" decoding="async" loading="lazy" style="object-position:50% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="6"></button>
+    </li>
+    <li class="proj" data-p="7">
+      <div class="proj-meta"><span class="proj-n hud">07 / 08</span><span class="k hud">Brand identity · alfanar</span><h3>alfanar Community</h3><p>A community brand built like a lighthouse: four shapes, one shared light.</p><span class="proj-go">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/cover-afc.jpg" alt="The alfanar Community logo on its construction grid" decoding="async" loading="lazy" style="object-position:50% 50%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="7"></button>
+    </li>
+    <li class="proj" data-p="8">
+      <div class="proj-meta"><span class="proj-n hud">08 / 08</span><span class="k hud">Education · Government · Events</span><h3>Infographics</h3><p>Four information systems for a university, two government bodies and the Ministry of Defense: dense facts made readable at a glance, in Arabic and English.</p><span class="proj-go">View project <i>↗︎</i></span></div>
+      <figure class="proj-img"><img src="media/ig-seu4.jpg" alt="Saudi Electronic University infographic for the Thakaa AI bootcamp with two glowing robots" decoding="async" loading="lazy" style="object-position:50% 22%"><span class="proj-more">Learn more <i>↗︎</i></span></figure>
+      <button class="open" type="button" data-p="8"></button>
+    </li>
+    </ol>
+  </div>
+</section>
+
+
 </main>
 
 
+<div class="cursor" id="cursor"><span class="cursor-bg"></span><span class="cursor-t">Open <i>↗︎</i></span></div>
+<div class="cv" id="cv" hidden>
+  <div class="cv-stage"><img id="cv-img" src="" alt=""><div class="cv-sizes" id="cv-sizes"><figure class="sz w"><img alt=""><figcaption><b>16:9</b><span>X · Web</span></figcaption></figure><figure class="sz i"><img alt=""><figcaption><b>4:5</b><span>Instagram</span></figcaption></figure><figure class="sz s"><img alt=""><figcaption><b>9:16</b><span>Stories · Reels</span></figcaption></figure></div><div class="cv-phone" id="cv-phone"><div class="ph-scr"><div class="ph-isl"></div><div class="ph-bar"><span>9:41</span><span>●●● ▮</span></div><div class="ph-hd"><img src="media/ig-alfanar-av.png" alt=""><div><b>alfanar</b><small>Riyadh, Saudi Arabia</small></div><span class="dots3">···</span></div><div class="ph-media" id="ph-media"><div class="ph-track" id="ph-track"></div><span class="ph-ct" id="ph-ct">1/6</span></div><div class="ph-act"><div class="l"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 1 1-3.6-6.7L20 4l-.8 3.6A8 8 0 0 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z M10 13l11-10"/></svg></div><div class="ph-dots" id="ph-dots"></div><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></div><p class="ph-cap"><b>alfanar</b> اليوم العالمي للطاقة <span>#لمستقبل_أكثر_استدامة</span></p></div></div><p class="cv-cap" id="cv-cap"></p><button type="button" class="cv-arrow is-prev" id="cv-ip"><span class="cv-peek"><img alt=""></span><span class="cv-ico"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></button><button type="button" class="cv-arrow is-next" id="cv-inx"><span class="cv-ico"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><span class="cv-peek"><img alt=""></span></button><div class="cv-count hud"><span id="cv-ci">01</span><i class="cv-bar"><b id="cv-bar"></b></i><span id="cv-ct">01</span></div></div>
+  <aside class="cv-panel">
+    <div class="cv-top cv-in"><span class="hud" id="cv-n">01 / 08</span><button class="cv-x" id="cv-x" type="button">×</button></div>
+    <span class="tag cv-in" id="cv-tag" style="--i:1;align-self:flex-start"></span>
+    <h3 id="cv-title" class="cv-in" style="--i:2"></h3>
+    <div class="cv-line"></div>
+    <div class="cv-thumbs cv-in" id="cv-thumbs" style="--i:3"></div>
+    <dl id="cv-body" class="cv-in" style="--i:4"></dl>
+    <div class="cv-links cv-in" id="cv-links" style="--i:5"></div>
+    <div class="cv-nav cv-in" style="--i:6"><button type="button" id="cv-prev">← Previous<small id="cv-prev-t"></small></button><button type="button" id="cv-next" style="text-align:right">Next →<small id="cv-next-t"></small></button></div>
+  </aside>
+</div>
 <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
 <script>
 {
@@ -283,6 +569,146 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
     if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});
   }
 
+  // projects: images open up as they arrive and drift with the scroll
+  const projs=[...document.querySelectorAll('.proj')];
+  if('IntersectionObserver' in window&&!reduced){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});projs.forEach(p=>io2.observe(p))}
+  else projs.forEach(p=>p.classList.add('is-in'));
+  if(!reduced){const pims=projs.map(p=>p.querySelector('.proj-img img'));
+    subs.add(()=>{const vh=innerHeight;projs.forEach((p,i)=>{const r=p.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const k=clamp((r.top+r.height/2-vh/2)/vh,-1,1);pims[i].style.setProperty('--py',(-7.5-k*7.5).toFixed(2)+'%')})})}
+
+  // project viewer: the card's picture flies into place, the case opens beside it
+  {
+    const CAP={"ev-steps": "“Our steps reflect our ambition.” A couple looks out from under a sweeping canopy at a Riyadh skyline of wind turbines, solar panels and electric cars.", "ev-drive": "“Our passion drives us.” A woman drives towards a Riyadh skyline wrapped in Saudi patterns, past wind turbines and a charging station.", "ev-steps-sizes": "“Our steps reflect our ambition.” One campaign, three formats: 16:9 for X and the web, 4:5 for the Instagram feed and 9:16 for stories, with the canopy, skyline and headline recomposed for each frame.", "ev-steps-ig": "“Our steps reflect our ambition.” The same campaign cut for an Instagram feed post.", "ev-steps-story": "“Our steps reflect our ambition.” The same campaign cut for a vertical story format.", "ev-sus-sizes": "“Sustainability we believe in.” A hand plants a seedling in front of a Riyadh skyline of solar panels and wind turbines, recomposed for 16:9, 4:5 and 9:16.",
+"ev-evc-sizes": "“Designed for Saudi weather.” An EV charging station against sunlit Hejaz mountains, the car kept in colour on a black-and-white landscape.",
+"ev-cable-sizes": "“It looks harmless, but the damage is big.” A smoking power strip in a dark bedroom, a safety message about cheap extension cords.",
+"ev-rcbo-sizes": "“Danger doesn’t get its chance.” The Hassas RCBO breaker framed by a glowing neon shield.",
+"ev-raysan-sizes": "“Raysan, the foundation of safety.” A clean white distribution board under the same neon shield, staged in a living room.",
+"ev-charger-sizes": "“High performance in one charger.” The 65W GaN charger, motion-blurred over a flowing blue wave.",
+"ev-fibre-sizes": "“A strong, steady connection, whatever the conditions.” A fibre-optic cable looped around a network cabinet, with icons for rain, cold, heat, wind and fire.",
+"ev-summer-sizes": "“Your summer, safe.” A top-down pool cut into the brand’s star shape, with the alfanar arc worked into the headline.",
+"ev-energy-carousel": "The carousel as it plays on Instagram. Swipe the post, tap the dots, or let it run through all six slides.",
+"ev-energy1": "Slide 1 · “World Energy Day.” Energy isn’t just a source, it’s a force pushing us toward a more advanced, sustainable future.",
+"ev-energy2": "Slide 2 · “Energy: why is it the foundation of all progress?” From our homes to our smart cities, it drives development.",
+"ev-energy3": "Slide 3 · “How do we make a difference with clean energy?” alfanar develops solar, wind, storage and EV charging projects in the Kingdom and abroad.",
+"ev-energy4": "Slide 4 · “Our steps toward our achievements.” Four milestones, from solar power for alfanar Industrial City to partnerships in Europe, Africa and Asia.",
+"ev-energy5": "Slide 5 · “How we make a difference.” Four commitments in icons: clean-energy innovation, global partnerships, renewable investment and smarter consumption.",
+"ev-energy6": "Slide 6 · “With our steps today, we draw a bright tomorrow.” A closing scene of Riyadh, wind turbines and a couple looking ahead.", "ev-drive-sizes": "“Our passion drives us.” One campaign, three formats: 16:9 for X and the web, 4:5 for the Instagram feed and 9:16 for stories, each recomposed so the headline and logo sit where every platform shows them.", "ev-drive-ig": "“Our passion drives us.” The same campaign cut for an Instagram feed post.", "ev-drive-story": "“Our passion drives us.” The same campaign cut for a vertical story format.", "ev-sockets": "Bilingual product post: “Sockets you can trust. Safe power in every corner of your home.” An alfanar USB socket glows beside a bedroom at night.","mee": "Bilingual key visual: “Smart Solutions.. Green Horizons. Visit our stand.” The switchgear stands on a ring of light, the circular lines of the Energy Flow idea.", "mee-train": "Same line in Arabic and English. A metro train races out of the city on streaks of light: smart solutions for transport.", "mee-wind": "Same line in Arabic and English. Wind turbines rise over the skyline, wrapped in lines of light: clean power generation.", "mee-towers": "Same line in Arabic and English. Towers seen from below, crossed by light trails: energy for smart buildings.", "mee-solar": "Same line in Arabic and English. A field of solar panels at sunset, crossed by lines of light.", "mee-gate": "The key visual on the exhibition gate at Dubai World Trade Centre, with flags and cube totems in Arabic and English.", "wds": "“World Defense Show.” The Ministry of Defense announces its partnership in the show, with its key figures, dates and venue: 6 to 9 March 2022, Riyadh.", "wds-goals": "“The Ministry of Defense strives to lead in:” supporting local manufacturing, localizing military industries, investing in Saudi companies, international strategic agreements, research and development, and advanced technologies.", "spc": "The entrance: LED walls welcome guests with “Ahlan wa sahlan” (Welcome) and the conference's message.", "spc2": "The main stage and LED screens during a panel on strategic partnerships between universities and national institutions.", "soc-spc1": "“Local, regional and international activities.” The participants: 5+ ministers, 100+ industrial and development sectors, 40 Saudi universities and colleges, 40+ workshops, 1,500+ attendees and 150+ decision-makers.", "soc-spc2": "“Conference goals”: show how research and innovation drive economic growth, set research priorities, turn research into products, and link universities with industry in support of Vision 2030.", "soc-spc3": "“Emerging Technologies and Innovations Exhibition”, with Saudi universities and national and private companies, and its six goals, from showcasing research to building lasting partnerships.", "soc-spc4": "“6,500+ participants, 26 scientific events and an exhibition of emerging technologies.” 25 panels and keynotes, 40 workshops and 150 speakers, plus the side events.", "ev": "“Charge your car in 4 hours.” A home charger beside the family's living room window: charging that fits into everyday life.", "ev2": "“Station charging: 10 to 15 minutes.” A driver takes a call under a solar canopy while his car charges.", "ev3": "“Fibre optics deliver internet speeds of up to 100 Gb/s.” A city rises from a phone held in an open hand, its towers streaming light like data.", "ig-seu1": "“CyberGate camp and competition”, 29 July to 6 August 2022. Two sessions, cybersecurity governance and ethical hacking, each with its speaker, time and topics.", "ig-seu2": "“Launch of a training program for the Certified Artificial Intelligence Practitioner certificate”: the topics, 20 training hours over 4 days, and the registration and training dates.", "ig-seu3": "“Two international awards, for the second year in a row.” Saudi Electronic University wins two Catalyst Awards 2023 for its leadership in e-learning.", "ig-seu4": "“Thakaa camp: learn about AI and its applications.” The programme in four stages: registration, workshops, competition and final showcase.", "ig-furas1": "“Features of the Furas municipal investment portal”: twelve features, from one investment map for all cities and fully automated procedures to e-bidding and online contract signing.", "ig-furas2": "“A new phase of strategic transformation in the investment system”: how Furas grew from a portal for 285 municipalities into a national portal for every government entity.", "ig-furas3": "“Furas municipal investment portal features”, a second layout of the same twelve features over a photographic background.", "ig-saip1": "“Trademarks: register your trademark with the Saudi Authority for Intellectual Property to protect your rights.” What a trademark is, and its protection: 10 years, renewable.", "ig-saip2": "“Patents: the Authority protects your ideas and guarantees your rights.” What a patent is, the conditions for granting one, and its protection: 20 years.", "ig-saip3": "“Industrial designs: the Authority protects industrial designs.” What a design is made of, how it differs from a patent, and its protection: 10 years."};
+    const P=[
+      {t:'Beyond The Game',tag:'Concept campaign · Aramco Stadium',imgs:['manifesto','kickoff','offside','corner','extratime'],rows:[['The insight','People know the stadium has restaurants, parks and concerts. They still file it under football, so every message reads as a football venue with extras.'],['The idea','Use football\'s own words. Kick-off, offside, corner and extra time each get a new meaning about life at the stadium.'],['My role','Concept, art direction and five static social posts, with a written rationale for each.']]},
+      {t:'Middle East Energy',tag:'alfanar · Dubai World Trade Centre',imgs:['mee','mee-train','mee-wind','mee-towers','mee-solar','mee-gate','mee-stand','mee-inside'],rows:[['The challenge','As Diamond Sponsor, alfanar had to stand out among 1,841 exhibitors from 178 countries and give the launch of its SF₆-free switchgear a moment of its own.'],['The idea','“Energy Flow”: straight and circular lines of light that stand for the continuous flow of energy. Each key visual sets one alfanar solution in a modern scene under one bilingual line, “Smart Solutions.. Green Horizons”. Every scene was built and composited by hand, without AI tools.'],['My role','Created the concept for five key visuals and designed every graphic at the show, from the stand and posters to the LED screens, plus the product social posts.'],['The rollout','Management approved the concept and it became the single look of the show, carried from the gate facade, flags and cube totems to a stand of over 500 m² and its LED ribbon, then published on alfanar’s social channels.']],links:[['See the key visuals and the show','https://heyzine.com/flip-book/8552f06145.html']]},
+      {t:'CIGRE Paris Session',gmap:{1:[2],3:[3]},tag:'alfanar · Palais des Congrès, Paris',imgs:['cig','cig-led1','cig-led2','cig-site1','cig-site2','cig-site3','cig-site4'],groups:[[0,'Key visual'],[1,'Exhibition posters'],[3,'On site in Paris']],rows:[['The event','The CIGRE Paris Session, the world\'s leading power systems event, gathers thousands of engineers and decision-makers from more than 100 countries.'],['The idea','Clean technology grows out of nature: the Dry Air SF₆-free switchgear stands on a floating island of grass, with leaves carried on the air. “Smart Solutions… Green Horizons” links the look to alfanar\'s earlier launch, under a new line: Proudly Saudi Rooted, Globally Connected.'],['The rollout','The key visual for stand A303, then two exhibition posters built from it, carrying the stand number, the QR codes and the invitation to alfanar\'s session at the Experts Forum.'],['On site','The system carried through the venue: escalator wraps and a 2 million m² wall graphic guiding visitors to stand A303, and the stand itself, built from the same key visual.']]},
+      {t:'World Defense Show',tag:'Social media · Exhibition identity',imgs:['wds','wds-figures','wds-goals','wds-deals10','wds-deals23','wds-letterhead','wds-envelopes','wds-covers','wds-pen','wds-mug','wds-badge'],groups:[[0,'Social media'],[5,'Exhibition identity']],rows:[['The brief','A full campaign for the ministry\'s partnership in the World Defense Show in Riyadh, with one visual identity across every piece.'],['My role','Art Director. Designed the exhibition identity, from stationery, gifts and agreement covers to the event posters, then covered the show on site for all four days.'],['The identity','One green, one bright line, on every piece: the ministry’s green, a single accent line and the two logos, carried across print, gifts, screens and social.'],['The deals','23 contracts worth nearly SAR 20 billion, each turned into a bilingual infographic and published the same day.'],['The show','800+ exhibitors, 45+ countries, 15+ international pavilions and 85+ delegations over four days in Riyadh.']]},
+      {t:'Sustainable Partnerships',tag:'Ministry of Education · National conference',imgs:['spc','spc2','spc3','spc-stage','spc-head','spc-hall'],rows:[['The project','A national conference, designed from the stage to the screens.'],['My role','Designed the stage, the LED screens and the social media posts, and directed the photo shoot for the key visual.'],['The report','Designed the conference’s executive summary, a full editorial booklet of its outcomes.']],links:[['Read the executive summary','https://heyzine.com/flip-book/a6558862ac.html']]},
+      {t:'Social media',gnodt:1,gmap:{0:[0],14:[3],21:[1],24:[2]},tag:'alfanar · Ministry of Defense · Ministry of Education',imgs:['ev','ev2','ev3','ev-sockets','ev-steps-sizes','ev-drive-sizes','ev-sus-sizes','ev-evc-sizes','ev-cable-sizes','ev-rcbo-sizes','ev-raysan-sizes','ev-charger-sizes','ev-fibre-sizes','ev-summer-sizes','ev-energy-carousel','ev-energy1','ev-energy2','ev-energy3','ev-energy4','ev-energy5','ev-energy6','wds','wds-figures','wds-goals','soc-spc1','soc-spc2','soc-spc3','soc-spc4'],groups:[[0,'alfanar'],[4,'alfanar · One campaign, every size'],[14,'alfanar · World Energy Day carousel'],[21,'World Defense Show · Ministry of Defense'],[24,'Sustainable Partnerships Conference · Ministry of Education']],rows:[['alfanar','Redesigned the social media concept, then delivered 25 posts a month, each sized for Instagram, Facebook, LinkedIn, Snapchat and X: 800+ posts that kept a busy marketing calendar on brand, in Arabic and English.'],['World Defense Show','Bilingual figures posts and a post on the ministry\'s goals, built on one green grid with clear icons.'],['Sustainable Partnerships','A conference told in numbers: a post series covering its goals, participants, programme and exhibition.'],['World Energy Day','A six-slide Instagram carousel for World Energy Day: a hook, why energy matters, alfanar’s clean-energy work, its milestones, four commitments in icons, and a closing call. One blue system with a cyan star and running three-star cues that pull the viewer to swipe.']]},
+      {t:'Zaha Design',gmap:{12:[4,5]},tag:'Brand identity · Interior design studio, Riyadh',imgs:['zh-sketch','zh-cards','zh-stat','zh-letter','zh-facade','zh-recep','zh-recep2','zh-tower','zh-car','zh-vest','zh-int1','zh-int2','zh-guide','zh-profile'],groups:[[0,'The sketch'],[1,'Stationery'],[4,'Signage and spaces'],[8,'On site'],[10,'The studio\'s interiors'],[12,'Guidelines and company profile']],rows:[['The brief','A full visual identity for an interior design studio in Riyadh.'],['The idea','A logo of interconnected curves and organic forms that reflects the fluidity of contemporary architecture, beyond conventional geometry. It started as a loose hand sketch, and the final mark keeps that single continuous gesture.'],['The line','“Beyond the Lines”, a promise to design past the expected, carried on site wear and vehicles.'],['Delivered','Logo, brand guidelines, stationery, signage, vehicle and site wear, and a company profile.'],['The guidelines','A bilingual guideline covering the logo, its versions and sizes, colour, typography, photography, brand voice, icons and applications.'],['In print','The company profile shares one cover system with the guideline, so every printed piece reads as the same studio.']],links:[['Open the guidelines','https://heyzine.com/flip-book/b5fb1e1448.html'],['Open the company profile','https://heyzine.com/flip-book/651e894475.html']]},
+      {t:'alfanar Community',tag:'Brand identity · Community program',imgs:['afc-logo','afc-grid','afc-banners','afc-gifts','afc-facade','afc-tower','afc-app','afc-pres','afc-stage','afc-volunteers','afc-park','afc-card'],rows:[['The brief','An identity for alfanar\'s community and volunteering program: part of the alfanar family, but warmer and open to everyone who gives their time.'],['The idea','Alfanar means lighthouse, and the symbol is built the way a community is: separate parts, one shared light. Four shapes sit on a single grid, and the space between them draws what the logo never draws directly, a star at the centre and the paths that connect the parts.'],['The star','Hope, ambition and a shared direction. No single shape creates it. It appears only when all four are in place.'],['The circles','Inclusion and unity. The curved forms close into one round whole, an echo of the round alfanar emblem.'],['The geometry','Order and stability. One corner stays square and everything sits on a strict grid, for programs that are planned and built to last.'],['The connecting lines','The gaps between the shapes are paths, not empty space: the links between people and partners, and the routes of support the program offers.'],['The system','Deep blue as the ground, four bright colours, and the shapes as a pattern that carries the brand across print, gifts, signage, screens and events.']]},
+      {t:'Infographics',gnodt:1,gmap:{0:[0],4:[1],7:[2],10:[3]},tag:'Public sector and education · Information design',imgs:['ig-seu1','ig-seu2','ig-seu3','ig-seu4','ig-furas1','ig-furas2','ig-furas3','ig-saip1','ig-saip2','ig-saip3','wds-deals10','wds-deals23'],groups:[[0,'Saudi Electronic University'],[4,'Furas · Ministry of Municipal and Rural Affairs and Housing'],[7,'Saudi Authority for Intellectual Property'],[10,'Ministry of Defense · Contract infographics']],rows:[['Saudi Electronic University','Bootcamps, training programmes and university news turned into posts students can read at a glance, in Arabic, within the university\'s brand guidelines.'],['Furas portal','For Maestro Group. Infographics showing investors what the Furas municipal investment portal offers, within the ministry\'s guidelines.'],['Intellectual property','For Maestro Group. One layout system explaining trademarks, patents and industrial designs to the public.'],['Every deal, the same day','23 contracts worth nearly SAR 20 billion at the World Defense Show 2022, each published in Arabic and English as the ministry signed it.']]}
+    ];
+    const cv=document.getElementById('cv'),img=document.getElementById('cv-img'),title=document.getElementById('cv-title'),tag=document.getElementById('cv-tag'),
+      body=document.getElementById('cv-body'),thumbs=document.getElementById('cv-thumbs'),links=document.getElementById('cv-links'),num=document.getElementById('cv-n'),
+      xBtn=document.getElementById('cv-x'),prevB=document.getElementById('cv-prev'),nextB=document.getElementById('cv-next');
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let cur=0,ci=0,opener=null,isOpen=false;
+    const src=n=>`media/${n}.jpg`;
+    const ipB=document.getElementById('cv-ip'),inB=document.getElementById('cv-inx'),ciE=document.getElementById('cv-ci'),ctE=document.getElementById('cv-ct'),barE=document.getElementById('cv-bar');
+    const pad=n=>String(n).padStart(2,'0');const capE=document.getElementById('cv-cap');const fitCap=()=>{const w=(cv.classList.contains('is-phone')?document.getElementById('cv-phone'):cv.classList.contains('is-sizes')?document.getElementById('cv-sizes'):img).offsetWidth;if(w)capE.style.width=Math.round(w)+'px'};addEventListener('resize',fitCap);
+
+    const PH={el:document.getElementById('cv-phone'),tr:document.getElementById('ph-track'),ct:document.getElementById('ph-ct'),dt:document.getElementById('ph-dots'),md:document.getElementById('ph-media'),n:6,i:0,t:null};
+    PH.tr.innerHTML=Array.from({length:PH.n},(_,k)=>`<img src="media/ev-energy${k+1}.jpg" alt="${esc((CAP['ev-energy'+(k+1)]||'').split(' · ')[0]||'Slide '+(k+1))}">`).join('');
+    PH.dt.innerHTML=Array.from({length:PH.n},(_,k)=>`<button type="button" aria-label="Slide ${k+1}"></button>`).join('');
+    const phGo=k=>{PH.i=(k+PH.n)%PH.n;PH.tr.style.transform=`translateX(${-PH.i*100}%)`;PH.ct.textContent=`${PH.i+1}/${PH.n}`;[...PH.dt.children].forEach((b,j)=>b.setAttribute('aria-current',String(j===PH.i)))};
+    const phStop=()=>{clearInterval(PH.t);PH.t=null};
+    const phStart=()=>{phStop();phGo(0);if(!reduced)PH.t=setInterval(()=>phGo(PH.i+1),1000)};
+    PH.dt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){phStop();phGo([...PH.dt.children].indexOf(b))}});
+    {let x0=null;PH.md.addEventListener('pointerdown',e=>{x0=e.clientX;phStop()});addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>30)phGo(PH.i+(dx<0?1:-1))})}
+
+    const SZ=document.getElementById('cv-sizes');
+    const szShow=n=>{const b=n.replace(/-sizes$/,'');const im=SZ.querySelectorAll('img');[b,b+'-ig',b+'-story'].forEach((f,k)=>{im[k].src=`media/${f}.jpg`;im[k].alt=['16:9 version for X and the web','4:5 version for the Instagram feed','9:16 version for stories and reels'][k]});SZ.classList.remove('go');void SZ.offsetWidth;SZ.classList.add('go');szCycle()};
+
+    const SZF=[...document.querySelectorAll('#cv-sizes .sz')];let szT=null,szK=-1,szHover=false;
+    const szOn=k=>{szK=k;SZF.forEach((f,j)=>f.classList.toggle('on',j===k));SZ.classList.toggle('hl',k>=0)};
+    const szStop=()=>{clearInterval(szT);clearTimeout(szT);szT=null};
+    function szCycle(){szStop();szOn(-1);if(reduced)return;szT=setTimeout(()=>{szOn(0);szT=setInterval(()=>{if(!szHover)szOn((szK+1)%3)},1600)},1100)}
+    let szTap=null;SZF.forEach((f,j)=>{f.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){szHover=true;szOn(j)}});f.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')szHover=false});f.addEventListener('click',()=>{szOn(j);szHover=true;clearTimeout(szTap);szTap=setTimeout(()=>{szHover=false},3500)})});
+    const show=(i,dir)=>{ci=i;const p=P[cur],L=p.imgs.length;img.style.opacity='0';const s=src(p.imgs[i]);const isPh=p.imgs[i]==='ev-energy-carousel';const isSz=/^ev-.*-sizes$/.test(p.imgs[i]);cv.classList.toggle('is-sizes',isSz);if(isSz)szShow(p.imgs[i]);else szStop();cv.classList.toggle('is-phone',isPh);isPh?phStart():phStop();
+      const done=()=>{img.style.opacity='1';fitCap();if(dir&&!reduced&&img.animate)img.animate([{transform:`translateX(${dir*48}px) scale(.985)`,filter:'blur(6px)'},{transform:'none',filter:'none'}],{duration:620,easing:'cubic-bezier(.16,1,.3,1)'})};
+      img.onload=done;img.src=s;if(img.complete)done();img.alt=`${p.t}, image ${i+1} of ${L}`;
+      const cp=CAP[p.imgs[i]]||'';capE.textContent=cp;cv.classList.toggle('has-cap',!!cp);
+      cv.classList.toggle('is-single',L<2);ciE.textContent=pad(i+1);ctE.textContent=pad(L);barE.style.width=((i+1)/L*100)+'%';
+      ipB.querySelector('.cv-peek img').src=src(p.imgs[(i-1+L)%L]);inB.querySelector('.cv-peek img').src=src(p.imgs[(i+1)%L]);
+      [...thumbs.querySelectorAll('button[data-k]')].forEach((b,k)=>b.setAttribute('aria-current',String(k===i)))};
+    const fill=()=>{const p=P[cur];
+      title.textContent=p.t;tag.textContent=p.tag;num.textContent=`${String(cur+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')}`;
+      const GM=p.gmap||{},used=new Set(Object.values(GM).flat());
+      const rowHTML=r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`;
+      body.innerHTML=p.rows.filter((r,k)=>!used.has(k)).map(rowHTML).join('');
+      if(p.gmap)thumbs.before(body);else thumbs.after(body);
+      const G=new Map((p.groups||[]).map(([k,l])=>[k,l]));
+      if(p.imgs.length>1){let h='',open=null;const closeG=()=>{if(open!==null&&GM[open])h+=`<dl class="cv-gdesc${p.gnodt?' nodt':''}">${GM[open].map(k=>rowHTML(p.rows[k])).join('')}</dl>`};
+        p.imgs.forEach((n,k)=>{if(G.has(k)){closeG();open=k;h+=`<span class="cv-group hud">${G.get(k)}</span>`}h+=`<button type="button" data-k="${k}" aria-label="Image ${k+1}"><img src="${src(n)}" alt=""></button>`});
+        closeG();thumbs.innerHTML=h}else thumbs.innerHTML='';
+      links.innerHTML=(p.links||[]).map(l=>`<a class="pill" href="${esc(l[1])}">${esc(l[0])} ↗︎</a>`).join('');
+      document.getElementById('cv-prev-t').textContent=P[(cur+P.length-1)%P.length].t;
+      document.getElementById('cv-next-t').textContent=P[(cur+1)%P.length].t;
+    };
+    const fly=(fromRect,srcUrl,toEl,dir)=>new Promise(res=>{
+      if(reduced||!fromRect||!fromRect.width){res();return}
+      const to=toEl.getBoundingClientRect();if(!to.width){res();return}
+      const f=document.createElement('img');f.className='cv-fly';f.src=srcUrl;document.body.appendChild(f);
+      const a=dir>0?fromRect:to,b=dir>0?to:fromRect;
+      const kf=[{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'},{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'}];
+      const an=f.animate(kf,{duration:720,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
+      an.onfinish=()=>{f.remove();res()};
+    });
+    const open=(p,i,trigger)=>{
+      cur=p;opener=trigger;fill();
+      const card=trigger&&trigger.parentElement.querySelector('img');const from=card?card.getBoundingClientRect():null;
+      cv.hidden=false;isOpen=true;lenis&&lenis.stop();document.documentElement.style.overflow='hidden';
+      show(i||0);img.style.visibility='hidden';
+      requestAnimationFrame(()=>{cv.classList.add('is-open');
+        const go=()=>fly(from,src(P[p].imgs[i||0]),img,1).then(()=>{img.style.visibility='visible'});
+        if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});
+        xBtn.focus({preventScroll:true});
+      });
+    };
+    const close=()=>{if(!isOpen)return;isOpen=false;
+      const card=opener&&ci===0&&+opener.dataset.p===cur?opener.parentElement.querySelector('img'):null;
+      const r=card?card.getBoundingClientRect():null,onScreen=r&&r.bottom>0&&r.top<innerHeight;
+      const end=()=>{cv.hidden=true;img.style.visibility='visible';document.documentElement.style.overflow='';lenis&&lenis.start();opener&&opener.focus({preventScroll:true})};
+      cv.classList.remove('is-open');
+      if(onScreen){img.style.visibility='hidden';fly(r,img.currentSrc||img.src,img,-1).then(end)}else setTimeout(end,reduced?0:380);
+    };
+    document.querySelectorAll('.open').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.p,+(b.dataset.i||0),b)));
+    xBtn.addEventListener('click',close);
+    cv.querySelector('.cv-stage').addEventListener('click',e=>{if(e.target===e.currentTarget)close()});
+    const step=d=>{cur=(cur+d+P.length)%P.length;opener=null;fill();show(0)};
+    prevB.addEventListener('click',()=>step(-1));nextB.addEventListener('click',()=>step(1));
+    thumbs.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){const k=+b.dataset.k;show(k,k>ci?1:k<ci?-1:0)}});
+    const nav=d=>{const L=P[cur].imgs.length;if(L<2)return;show((ci+d+L)%L,d)};
+    ipB.addEventListener('click',e=>{e.stopPropagation();nav(-1)});inB.addEventListener('click',e=>{e.stopPropagation();nav(1)});
+    let tx=null,ty=0;const stg=cv.querySelector('.cv-stage');
+    stg.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+    stg.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)nav(dx<0?1:-1)},{passive:true});
+    cv.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){e.preventDefault();close()}
+      else if(e.key==='ArrowRight'){e.preventDefault();P[cur].imgs.length>1&&ci<P[cur].imgs.length-1?show(ci+1,1):step(1)}
+      else if(e.key==='ArrowLeft'){e.preventDefault();P[cur].imgs.length>1&&ci>0?show(ci-1,-1):step(-1)}
+      else if(e.key==='Tab'){const f=[...cv.querySelectorAll('button,a[href]')].filter(el=>el.offsetParent);if(!f.length)return;const first=f[0],last=f[f.length-1];
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+    });
+
+    // a cobalt "View" cursor over the work
+    const cur2=document.getElementById('cursor');
+    if(matchMedia('(hover:hover)').matches){
+      const c={x:-200,y:-200,tx:-200,ty:-200};
+      addEventListener('pointermove',e=>{c.tx=e.clientX;c.ty=e.clientY;let on=!isOpen&&e.target.closest&&e.target.closest('.open');
+        if(on){const li=on.closest('.proj');if(li){const im=li.querySelector('.proj-img').getBoundingClientRect();on=e.clientX>=im.left&&e.clientX<=im.right&&e.clientY>=im.top&&e.clientY<=im.bottom}}
+        cur2.classList.toggle('on',!!on)});
+      const bg=cur2.querySelector('.cursor-bg');
+      subs.add(()=>{const dx=(c.tx-c.x)*(reduced?1:.18),dy=(c.ty-c.y)*(reduced?1:.18);c.x+=dx;c.y+=dy;cur2.style.left=c.x+'px';cur2.style.top=c.y+'px';
+        if(!reduced){const v=Math.hypot(dx,dy),st=1+Math.min(v/90,.22);bg.style.setProperty('--st',st.toFixed(3));if(v>.4)bg.style.setProperty('--a',(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)+'deg')}});
+    }
+  }
 
   // reveals
   const show=el=>el.classList.add('is-in');
@@ -300,6 +726,22 @@ function fit(){var target=w.getBoundingClientRect().width;if(!target)return;sp.s
  var nat=sp.getBoundingClientRect().width-20*.14;sp.style.fontSize=(20*target/nat)+'px';
  var l=w.getBoundingClientRect().left-r.getBoundingClientRect().left;sp.style.marginLeft=l+'px'}
 addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('load',fit);setTimeout(fit,600);fit();})();
+</script>
+<script>
+(function(){if(!matchMedia('(hover:hover)').matches)return;
+function bind(h,host){
+  var c=getComputedStyle(h).color.match(/\d+(\.\d+)?/g).map(Number),lum=(0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255;
+  h.style.setProperty('--ht',getComputedStyle(h).color);h.style.setProperty('--hf',lum>.5?'#977DFF':'#0033FF');h.classList.add('hfill');
+  host.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();h.style.setProperty('--mx',(e.clientX-r.left)+'px');h.style.setProperty('--my',(e.clientY-r.top)+'px');h.classList.add('on')});
+  host.addEventListener('pointerleave',function(){h.classList.remove('on')});
+}
+document.querySelectorAll('.proj').forEach(function(li){var h=li.querySelector('h3');if(h)bind(h,li)});
+document.querySelectorAll('main h2:not(.hud), footer .wrap > h2').forEach(function(h){
+  var c=getComputedStyle(h).color.match(/\d+(\.\d+)?/g).map(Number),lum=(0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255;
+  h.style.setProperty('--ht',getComputedStyle(h).color);h.style.setProperty('--hf',lum>.5?'#977DFF':'#0033FF');h.classList.add('hfill');
+  h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();h.style.setProperty('--mx',(e.clientX-r.left)+'px');h.style.setProperty('--my',(e.clientY-r.top)+'px');h.classList.add('on')});
+  h.addEventListener('pointerleave',function(){h.classList.remove('on')});
+});})();
 </script>
 </body>
 </html>
