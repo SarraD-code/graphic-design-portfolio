@@ -628,7 +628,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
     </li>
     <li class="proj" data-p="3">
       <div class="proj-meta"><span class="proj-n hud">03 / 08</span><span class="k hud">Social media · Identity</span><h3>World Defense Show</h3><p>One identity across print, gifts and social for the Ministry of Defense, plus same-day infographics for 23 contracts.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/wds.jpg" alt="Arabic announcement for the World Defense Show with the Ministry of Defense and show logos" decoding="async" loading="lazy" style="object-position:30% 50%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <figure class="proj-img"><picture><source srcset="media/wds.webp" type="image/webp"><img src="media/wds.jpg" alt="Arabic announcement for the World Defense Show with the Ministry of Defense and show logos" decoding="async" loading="lazy" style="object-position:30% 50%"></picture><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
       <button class="open" type="button" data-p="3" aria-label="Open World Defense Show"></button>
     </li>
     <li class="proj" data-p="4">
@@ -1135,7 +1135,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       xBtn=document.getElementById('cv-x'),prevB=document.getElementById('cv-prev'),nextB=document.getElementById('cv-next');
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     let cur=0,ci=0,opener=null,isOpen=false;
-    const WEBP=/^(?:mee|afc|cig)/;
+    const WEBP=/^(?:mee|afc|cig|wds)/;
     const src=n=>`media/${n}.${WEBP.test(n)?'webp':'jpg'}`;
     // if a WebP cannot load, use the original JPG
     document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&/\/media\/[^/]+\.webp$/.test(t.src))t.src=t.src.replace(/webp$/,'jpg')},true);
