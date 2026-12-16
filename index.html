@@ -46,7 +46,7 @@ LAYOUT: hero, pinned reel, Beyond The Game case with process, drawn career line,
   --text:"Barlow","Helvetica Neue",Arial,sans-serif;
   --sign:"Bugisnia","Brush Script MT",cursive;
   --out:cubic-bezier(.16,1,.3,1);
-  --section:clamp(72px,10vw,140px);
+  --section:clamp(72px,10vw,140px);--head:clamp(40px,5vw,72px);
 }
 html,body{background:var(--paper);color:var(--ink);overflow-x:clip}
 *{box-sizing:border-box;min-width:0}
@@ -237,7 +237,7 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 @media(max-width:900px){.about{grid-template-columns:1fr}}
 
 /* documents */
-.docs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.docs{list-style:none;margin:var(--head) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
 .docs a{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 14px 22px;background:var(--white);border:1px solid var(--line);border-radius:6px;text-decoration:none;transition:background .2s,color .2s,transform .3s var(--out)}
 .doc-cover{display:block;aspect-ratio:1;margin-bottom:14px;border-radius:4px;overflow:hidden;background:#EEE9EC}
 .doc-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--out)}
@@ -253,7 +253,7 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 
 /* work: projects stacked */
 .work{padding-block:var(--section)}
-.work-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(56px,8vw,112px)}
+.work-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:var(--head)}
 .work-head .lead{margin:0}
 .plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(72px,10vw,150px)}
 .proj{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);gap:clamp(24px,4.5vw,80px);align-items:center}
@@ -682,7 +682,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
 <section class="band" id="editorial" aria-labelledby="docs-title">
   <div class="wrap">
     <div class="process-head" data-reveal style="border:0;padding:0">
-      <div><span class="tag">Editorial design</span><h2 id="docs-title" style="margin-top:16px">Read the full documents</h2></div>
+      <div><span class="tag">Editorial design</span><h2 id="docs-title" style="margin-top:18px">Read the full documents</h2></div>
       <p>Catalogues, profiles, guidelines, presentations, brochures and reports. Each one opens online, page by page.</p>
     </div>
     <ul class="docs">
@@ -741,7 +741,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
 
     <div class="process">
       <div class="process-head" data-reveal>
-        <div><span class="tag">Process</span><h2 style="margin-top:16px">How I work, from brief to delivery</h2></div>
+        <div><span class="tag">Process</span><h2 style="margin-top:18px">How I work, from brief to delivery</h2></div>
         <p><strong>Every project, large or small,</strong> follows the same path, so the idea stays clear from the first sketch to the final file. Here it is through Beyond The Game.</p>
       </div>
       <ol class="steps">
@@ -761,7 +761,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
 <section class="stage dark" id="career" style="height:560svh" aria-labelledby="career-title">
   <div class="pin ly-pin">
     <div class="ly-top">
-      <div><span class="tag">Experience</span><h2 id="career-title" style="margin-top:16px">Eleven years on the show floor</h2></div>
+      <div><span class="tag">Experience</span><h2 id="career-title" style="margin-top:18px">Eleven years on the show floor</h2></div>
       <div class="year" aria-hidden="true">2015</div>
     </div>
     <ol class="ly-rail">
@@ -871,7 +871,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
     <div class="about">
       <div data-reveal>
         <span class="tag">About</span>
-        <h2 id="about-title" style="margin-top:16px">Bold ideas, delivered with discipline. <span class="sign">Mohammad</span></h2>
+        <h2 id="about-title" style="margin-top:18px">Bold ideas, delivered with discipline. <span class="sign">Mohammad</span></h2>
         <p>I'm a Senior Graphic &amp; Multimedia Designer who turns a brief into one clear idea and carries it across every format. In eleven years I have designed for government ministries, a national bank, an energy manufacturer and global automotive brands, and led design teams.</p>
         <p>I design in Arabic and English, I shoot photography and video, and I brought AI-assisted design into a corporate team to close real production gaps. I'm now based in Toronto.</p>
         <div class="skills"><span class="chip">Brand strategy</span><span class="chip">Art direction</span><span class="chip">Visual identity</span><span class="chip">Typography</span><span class="chip">Digital design</span><span class="chip">Print design</span><span class="chip">Packaging</span><span class="chip">Campaigns</span><span class="chip">UI design</span><span class="chip">Photo and video</span></div>
@@ -907,7 +907,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
   <div class="wrap">
     <span class="tag">Contact</span>
     <h2 style="margin-top:18px">Have an idea worth making unforgettable?</h2>
-    <p class="lead" style="margin-top:18px">Let's create something remarkable.</p>
+    <p class="lead" style="margin-top:20px">Let's create something remarkable.</p>
     <div class="row">
       <a class="pill cta" href="mailto:mohammad.tayih9@gmail.com?subject=New%20project">Start a project <span aria-hidden="true">→</span></a>
       <a class="pill ghost" href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">View resume <span aria-hidden="true">↗︎</span></a>
