@@ -1453,17 +1453,19 @@ document.querySelectorAll('.docs a,.vid-screen,.posts li').forEach(function(el){
 var H=[];function prep(h){var c=getComputedStyle(h).color.match(/\d+(\.\d+)?/g).map(Number),lum=(0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255;
  h.style.setProperty('--ht',getComputedStyle(h).color);h.style.setProperty('--hf',lum>.5?'#977DFF':'#0033FF');h.classList.add('hfill');H.push(h)}
 document.querySelectorAll('.proj h3, main h2:not(.hud), footer .wrap > h2').forEach(prep);
-var nf=document.getElementById('namefill'),nw=nf&&nf.firstElementChild,no=nw&&nw.querySelector('.o'),t0=performance.now(),tick=false;
-function frame(now){tick=false;var vh=innerHeight;
+var nf=document.getElementById('namefill'),nw=nf&&nf.firstElementChild,no=nw&&nw.querySelector('.o'),tick=false;
+function frame(){tick=false;var vh=innerHeight;
  H.forEach(function(h){var r=h.getBoundingClientRect(),c=r.top+r.height/2;
   if(still()){h.classList.remove('on');return}
   if(c>vh*.22&&c<vh*.78){var k=(vh*.78-c)/(vh*.56);h.style.setProperty('--mx',(-r.width*.15+k*r.width*1.3)+'px');h.style.setProperty('--my',(r.height/2)+'px');h.classList.add('on')}else h.classList.remove('on')});
- if(nf&&!still()){var a=nw.getBoundingClientRect();if(a.bottom>0&&a.top<vh){var b=no.getBoundingClientRect(),ph=((now-t0)/3600)%1,x=a.left+(-.1+ph*1.2)*a.width,y=a.top+a.height*.5;
-  nw.style.setProperty('--mx',(x-a.left)+'px');nw.style.setProperty('--my',(y-a.top)+'px');no.style.setProperty('--ox',(x-b.left)+'px');no.style.setProperty('--oy',(y-b.top)+'px');nf.classList.add('on')}}
- else if(nf)nf.classList.remove('on')}
+ // the name in the hero: same sweep as the headings, with a second light for the outlined surname
+ if(nf){var a=nw.getBoundingClientRect(),m=a.top+a.height/2;
+  if(!still()&&m>vh*.22&&m<vh*.78){var b=no.getBoundingClientRect(),x=a.left-a.width*.15+(vh*.78-m)/(vh*.56)*a.width*1.3,y=a.height/2;
+   nw.style.setProperty('--mx',(x-a.left)+'px');nw.style.setProperty('--my',y+'px');no.style.setProperty('--ox',(x-b.left)+'px');no.style.setProperty('--oy',(a.top+y-b.top)+'px');nf.classList.add('on')}
+  else nf.classList.remove('on')}}
 function req(){if(!tick){tick=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
-(function loop(n){if(nf&&!still())req();requestAnimationFrame(loop)})();
+req();
 })();
 </script>
 </body>
