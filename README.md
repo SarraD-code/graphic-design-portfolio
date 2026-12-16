@@ -9,14 +9,16 @@ Portfolio site for Mohammad Tayih, a Senior Graphic & Multimedia Designer in Tor
 ## What's on it
 
 - **Selected work:** eight projects, including Middle East Energy, the CIGRE Paris Session, the World Defense Show and Zaha Design. Each opens in a full-screen viewer.
-- **Editorial design:** catalogues, company profiles and guidelines that open as online flipbooks.
-- **Motion and video:** campaign films and short-form video.
 - **Process:** the Beyond The Game concept campaign, and six steps from brief to delivery.
-- **Career:** a scroll-driven timeline of exhibitor badges you can grab and swing.
+- **Motion and video:** campaign films and short-form video.
+- **Editorial design:** catalogues, company profiles and guidelines that open as online flipbooks.
+- **About:** background, skills and clients.
+- **Experience:** a scroll-driven timeline of exhibitor badges, newest job first, that you can grab and swing.
+- **Resume:** a PDF linked from the menu, the intro and the contact section.
 
 ## Built with
 
-- HTML, CSS and vanilla JavaScript in a single `index.html`, with no framework and no build step
+- HTML, CSS and vanilla JavaScript with no framework and no build step
 - [Lenis](https://github.com/darkroomengineering/lenis) for smooth scrolling, loaded from a CDN
 - Barlow and Barlow Condensed from Google Fonts, plus Bugisnia for the script accents
 
@@ -30,7 +32,7 @@ python -m http.server 8000
 
 ## Accessibility
 
-The site is designed to meet WCAG 2.1 Level AA. Ontario's AODA sets WCAG 2.0 Level AA as its standard for websites. The site supports keyboard navigation and screen readers, follows the device's reduced-motion setting, and describes Arabic designs in English. See the [accessibility statement](ACCESSIBILITY.md) for details and known gaps.
+The site is designed to meet WCAG 2.1 Level AA. Ontario's AODA sets WCAG 2.0 Level AA as its standard for websites. The site supports keyboard navigation and screen readers, follows the device's reduced-motion setting, has its own Reduce motion button, and describes Arabic designs in English. See the [accessibility statement](ACCESSIBILITY.md) for details, or the [accessibility page](https://www.mohammadtayih.com/accessibility.html) on the site.
 
 ## Rights
 
