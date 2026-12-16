@@ -30,7 +30,7 @@ python -m http.server 8000
 
 ## Accessibility
 
-The site is designed to meet WCAG 2.1 Level AA. Ontario's AODA sets WCAG 2.0 Level AA as its standard for websites. The site supports keyboard navigation and screen readers, follows the device's reduced-motion setting, and describes Arabic designs in English.
+The site is designed to meet WCAG 2.1 Level AA. Ontario's AODA sets WCAG 2.0 Level AA as its standard for websites. The site supports keyboard navigation and screen readers, follows the device's reduced-motion setting, and describes Arabic designs in English. See the [accessibility statement](ACCESSIBILITY.md) for details and known gaps.
 
 ## Rights
 
