@@ -1,6 +1,6 @@
 # Accessibility statement
 
-This portfolio is designed to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. Ontario's Accessibility for Ontarians with Disabilities Act (AODA) sets WCAG 2.0, Level AA as its standard for websites. The site has not had an independent audit, and the gaps we know about are listed below.
+This portfolio is designed to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. Ontario's Accessibility for Ontarians with Disabilities Act (AODA) sets WCAG 2.0, Level AA as its standard for websites. The site has not had an independent audit.
 
 ## What the site supports
 
@@ -9,10 +9,6 @@ This portfolio is designed to meet the Web Content Accessibility Guidelines (WCA
 - **Pause control:** in the Social media project, the Instagram preview and the campaign size previews each have a pause button. They do not start by themselves when reduced motion is on.
 - **Colour contrast:** body text, headings and links in the main palette have a contrast ratio of at least 5:1 against their background. White text on the main buttons and section labels is at least 4.6:1. Level AA asks for 4.5:1.
 - **Alt text:** images on the main page and in the project viewer have text descriptions, and designs in Arabic are described in English. Screen readers announce each description as you move between images. Decorative images are hidden from screen readers.
-
-## Known gaps
-
-- **Captions:** most of the videos in the motion section do not have captions. They are hosted on YouTube, so captions need to be added there.
 
 ## Feedback
 
