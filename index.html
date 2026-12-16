@@ -343,6 +343,18 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .phil .lime{font:600 clamp(24px,2.4vw,34px)/1.1 var(--display);text-transform:uppercase;color:var(--ink);margin-bottom:18px}
 @media(max-width:900px){.phil{grid-template-columns:1fr}}
 
+/* contact */
+.contact{padding-top:clamp(80px,10vw,140px);padding-bottom:32px}
+.contact h2{font-size:clamp(44px,7vw,112px);max-width:15ch}
+.contact .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:34px}
+.mail{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mail code{font:500 17px var(--text);background:var(--d-card);padding:12px 14px;border-radius:6px;user-select:all}
+.copy{font:600 14px var(--text);min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--d-text);background:transparent;color:var(--d-text);cursor:pointer}
+.copy:hover{background:var(--d-text);color:var(--ink)}
+.foot{margin-top:clamp(56px,8vw,110px);border-top:1px solid var(--d-line);padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--d-muted)}
+.foot a{color:var(--d-text);padding:8px 0}
+
+
 /* project viewer */
 .reel__card,.posts li{position:relative}
 .open{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0;cursor:pointer;border-radius:6px;z-index:2}
@@ -833,6 +845,20 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 </section>
 
 </main>
+<footer class="dark contact" id="contact">
+  <div class="wrap">
+    <span class="tag">Contact</span>
+    <h2 style="margin-top:18px">Have an idea worth making unforgettable?</h2>
+    <p class="lead" style="margin-top:18px">Let's create something remarkable.</p>
+    <div class="row">
+      <a class="pill cta" href="mailto:mohammad.tayih9@gmail.com?subject=New%20project">Start a project <span>→</span></a>
+      <a class="pill ghost" href="https://heyzine.com/flip-book/cb9033a1fd.html" target="_blank" rel="noopener">View resume <span>↗︎</span></a>
+      <span class="mail"><code id="email">mohammad.tayih9@gmail.com</code><button type="button" class="copy" id="copy">Copy email</button></span>
+    </div>
+    <div class="fit" style="margin-top:clamp(48px,7vw,96px)"><span id="wordmark2">Let's make it <span class="o">stay</span></span></div>
+    <div class="foot hud"><span>Mohammad Tayih · Toronto, ON</span><a href="https://www.linkedin.com/in/mohammad-tayih">LinkedIn ↗︎</a></div>
+  </div>
+</footer>
 
 
 <div class="cursor" id="cursor"><span class="cursor-bg"></span><span class="cursor-t">Open <i>↗︎</i></span></div>
@@ -1180,6 +1206,12 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
     document.querySelectorAll('.stat .v').forEach(v=>co.observe(v));
   }
 
+  // copy email
+  const cp=document.getElementById('copy');
+  cp.addEventListener('click',()=>{
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('email'));const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Selected'};
+    try{navigator.clipboard.writeText('mohammad.tayih9@gmail.com').then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy email',1800)},sel)}catch(e){sel()}
+  });
 }
 </script>
 <script>
