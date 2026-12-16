@@ -33,6 +33,7 @@ html,body{background:var(--paper);color:var(--ink);overflow-x:clip}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:17px/1.55 var(--text);letter-spacing:-.01em}
 img{max-width:100%;display:block}
+picture{display:contents}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 html.lenis,html.lenis body{height:auto}
@@ -617,7 +618,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
     <ol class="plist">
     <li class="proj" data-p="1">
       <div class="proj-meta"><span class="proj-n hud">01 / 08</span><span class="k hud">alfanar · Dubai</span><h3>Middle East Energy</h3><p>Five bilingual key visuals, built by hand, carried from the gate to a 500 m² stand for alfanar's Diamond Sponsorship.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/mee.jpg" alt="alfanar key visual for Middle East Energy: SF6-free switchgear on a glowing platform under a sweeping arch" decoding="async" loading="lazy" style="object-position:35% 50%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <figure class="proj-img"><picture><source srcset="media/mee.webp" type="image/webp"><img src="media/mee.jpg" alt="alfanar key visual for Middle East Energy: SF6-free switchgear on a glowing platform under a sweeping arch" decoding="async" loading="lazy" style="object-position:35% 50%"></picture><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
       <button class="open" type="button" data-p="1" aria-label="Open Middle East Energy"></button>
     </li>
     <li class="proj" data-p="2">
@@ -1134,7 +1135,10 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       xBtn=document.getElementById('cv-x'),prevB=document.getElementById('cv-prev'),nextB=document.getElementById('cv-next');
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     let cur=0,ci=0,opener=null,isOpen=false;
-    const src=n=>`media/${n}.jpg`;
+    const WEBP=/^(?:mee)/;
+    const src=n=>`media/${n}.${WEBP.test(n)?'webp':'jpg'}`;
+    // if a WebP cannot load, use the original JPG
+    document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&/\/media\/[^/]+\.webp$/.test(t.src))t.src=t.src.replace(/webp$/,'jpg')},true);
     const ipB=document.getElementById('cv-ip'),inB=document.getElementById('cv-inx'),ciE=document.getElementById('cv-ci'),ctE=document.getElementById('cv-ct'),barE=document.getElementById('cv-bar');
     const pad=n=>String(n).padStart(2,'0');const capE=document.getElementById('cv-cap');const fitCap=()=>{const w=(cv.classList.contains('is-phone')?document.getElementById('cv-phone'):cv.classList.contains('is-sizes')?document.getElementById('cv-sizes'):img).offsetWidth;if(w)capE.style.width=Math.round(w)+'px'};addEventListener('resize',fitCap);
 
