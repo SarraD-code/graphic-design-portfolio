@@ -638,7 +638,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
     </li>
     <li class="proj" data-p="5">
       <div class="proj-meta"><span class="proj-n hud">05 / 08</span><span class="k hud">alfanar · Ministries</span><h3>Social media</h3><p>800+ posts for alfanar, plus bilingual post series for the World Defense Show and the Sustainable Partnerships Conference.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><img src="media/ev.jpg" alt="alfanar social post: an electric car charging on a home driveway at night" decoding="async" loading="lazy" style="object-position:50% 55%"><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <figure class="proj-img"><picture><source srcset="media/ev.webp" type="image/webp"><img src="media/ev.jpg" alt="alfanar social post: an electric car charging on a home driveway at night" decoding="async" loading="lazy" style="object-position:50% 55%"></picture><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
       <button class="open" type="button" data-p="5" aria-label="Open Social media"></button>
     </li>
     <li class="proj" data-p="6">
@@ -1135,7 +1135,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       xBtn=document.getElementById('cv-x'),prevB=document.getElementById('cv-prev'),nextB=document.getElementById('cv-next');
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     let cur=0,ci=0,opener=null,isOpen=false;
-    const WEBP=/^(?:mee|afc|cig|wds|spc|soc-spc|zh-)/;
+    const WEBP=/^(?:mee|afc|cig|wds|spc|soc-spc|zh-|ev)/;
     const src=n=>`media/${n}.${WEBP.test(n)?'webp':'jpg'}`;
     // if a WebP cannot load, use the original JPG
     document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&/\/media\/[^/]+\.webp$/.test(t.src))t.src=t.src.replace(/webp$/,'jpg')},true);
@@ -1143,7 +1143,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
     const pad=n=>String(n).padStart(2,'0');const capE=document.getElementById('cv-cap');const fitCap=()=>{const w=(cv.classList.contains('is-phone')?document.getElementById('cv-phone'):cv.classList.contains('is-sizes')?document.getElementById('cv-sizes'):img).offsetWidth;if(w)capE.style.width=Math.round(w)+'px'};addEventListener('resize',fitCap);
 
     const PH={el:document.getElementById('cv-phone'),tr:document.getElementById('ph-track'),ct:document.getElementById('ph-ct'),dt:document.getElementById('ph-dots'),md:document.getElementById('ph-media'),n:6,i:0,t:null};
-    PH.tr.innerHTML=Array.from({length:PH.n},(_,k)=>`<img src="media/ev-energy${k+1}.jpg" alt="${esc((CAP['ev-energy'+(k+1)]||'').split(' · ')[0]||'Slide '+(k+1))}">`).join('');
+    PH.tr.innerHTML=Array.from({length:PH.n},(_,k)=>`<img src="${src('ev-energy'+(k+1))}" alt="${esc((CAP['ev-energy'+(k+1)]||'').split(' · ')[0]||'Slide '+(k+1))}">`).join('');
     PH.dt.innerHTML=Array.from({length:PH.n},(_,k)=>`<button type="button" aria-label="Slide ${k+1}"></button>`).join('');
     const phGo=k=>{PH.i=(k+PH.n)%PH.n;PH.tr.style.transform=`translateX(${-PH.i*100}%)`;PH.ct.textContent=`${PH.i+1}/${PH.n}`;[...PH.dt.children].forEach((b,j)=>b.setAttribute('aria-current',String(j===PH.i)))};
     const phStop=()=>{clearInterval(PH.t);PH.t=null};
@@ -1152,7 +1152,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
     {let x0=null;PH.md.addEventListener('pointerdown',e=>{x0=e.clientX;phStop()});addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>30)phGo(PH.i+(dx<0?1:-1))})}
 
     const SZ=document.getElementById('cv-sizes');
-    const szShow=n=>{const b=n.replace(/-sizes$/,'');const im=SZ.querySelectorAll('img');[b,b+'-ig',b+'-story'].forEach((f,k)=>{im[k].src=`media/${f}.jpg`;im[k].alt=['16:9 version for X and the web','4:5 version for the Instagram feed','9:16 version for stories and reels'][k]});SZ.classList.remove('go');void SZ.offsetWidth;SZ.classList.add('go');szCycle()};
+    const szShow=n=>{const b=n.replace(/-sizes$/,'');const im=SZ.querySelectorAll('img');[b,b+'-ig',b+'-story'].forEach((f,k)=>{im[k].src=src(f);im[k].alt=['16:9 version for X and the web','4:5 version for the Instagram feed','9:16 version for stories and reels'][k]});SZ.classList.remove('go');void SZ.offsetWidth;SZ.classList.add('go');szCycle()};
 
     const SZF=[...document.querySelectorAll('#cv-sizes .sz')];let szT=null,szK=-1,szHover=false;
     const szOn=k=>{szK=k;SZF.forEach((f,j)=>f.classList.toggle('on',j===k));SZ.classList.toggle('hl',k>=0)};
