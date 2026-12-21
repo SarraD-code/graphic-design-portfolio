@@ -413,8 +413,6 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .reel__card .open:focus-visible,.posts .open:focus-visible,.case-top .open:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .cursor{position:fixed;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;z-index:90;transform:scale(0);opacity:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .25s}
 .cursor.on{transform:scale(1);opacity:1}
-/* over the white editorial cards the bubble turns solid blue so it stays visible */
-.cursor.solid .cursor-bg{background:var(--accent);border-color:var(--accent)}
 .cursor-bg{position:absolute;inset:0;border-radius:50%;background:rgba(0,3,61,.28);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);box-shadow:0 12px 32px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);transform:rotate(var(--a,0deg)) scale(var(--st,1),calc(1/var(--st,1))) rotate(calc(var(--a,0deg)*-1))}
 .cursor-t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;font:600 11px/1 var(--text);letter-spacing:.16em;text-transform:uppercase}
 .cursor-t i{font-style:normal;font-size:13px;letter-spacing:0;display:inline-block;transform:rotate(45deg) translateY(2px);opacity:0;transition:transform .45s var(--out) .08s,opacity .3s .08s}
@@ -1378,7 +1376,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       const c={x:-200,y:-200,tx:-200,ty:-200};
       addEventListener('pointermove',e=>{c.tx=e.clientX;c.ty=e.clientY;let on=!isOpen&&e.target.closest&&e.target.closest('.open');
         if(on){const li=on.closest('.proj');if(li){const im=li.querySelector('.proj-img').getBoundingClientRect();on=e.clientX>=im.left&&e.clientX<=im.right&&e.clientY>=im.top&&e.clientY<=im.bottom}}
-        const doc=!isOpen&&e.target.closest&&e.target.closest('.docs a');cur2.classList.toggle('solid',!!doc);
+        const doc=!isOpen&&e.target.closest&&e.target.closest('.docs a');
         cur2.classList.toggle('on',!!(on||doc))});
       const bg=cur2.querySelector('.cursor-bg');
       subs.add(()=>{const dx=(c.tx-c.x)*(reduced?1:.18),dy=(c.ty-c.y)*(reduced?1:.18);c.x+=dx;c.y+=dy;cur2.style.left=c.x+'px';cur2.style.top=c.y+'px';
