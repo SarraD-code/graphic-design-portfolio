@@ -50,11 +50,11 @@ LAYOUT: hero, pinned reel, Beyond The Game case with process, drawn career line,
   --edge:max(5vw,16px,calc(50% - 660px + 5vw));
 }
 html{scroll-padding-top:var(--nav)}
-:is(#top,#main,#work,#career,#contact){scroll-margin-top:calc(var(--nav)*-1)}
-#process,#about{scroll-margin-top:32px}
+:is(#top,#main,#work,#career,#about,#contact){scroll-margin-top:calc(var(--nav)*-1)}
+#process{scroll-margin-top:32px}
 /* lands once the first badge has dropped in */
 #career{scroll-margin-top:calc(var(--nav)*-1 - 72svh)}
-@media(max-width:1000px){:is(#work,#contact){scroll-margin-top:-32px}}
+@media(max-width:1000px){:is(#work,#about,#contact){scroll-margin-top:-32px}}
 html,body{background:var(--paper);color:var(--ink);overflow-x:clip}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:17px/1.55 var(--text);letter-spacing:-.01em}
@@ -218,6 +218,7 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .process-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px;padding-bottom:28px;border-bottom:1px solid var(--line)}
 .process-head h2{max-width:14ch}
 .process-head p{max-width:44ch;margin:0;color:var(--body)}
+.dark .process-head p{color:var(--d-muted)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-left:1px solid var(--line)}
 .steps li{display:flex;flex-direction:column;gap:8px;padding:28px 20px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
 .steps .n{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
@@ -262,17 +263,16 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 
 /* documents */
 .docs{list-style:none;margin:var(--head) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
-.docs a{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 14px 22px;background:var(--white);border:1px solid var(--line);border-radius:6px;text-decoration:none;transition:background .2s,color .2s,transform .3s var(--out)}
+.docs a{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 14px 22px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:6px;text-decoration:none;transition:border-color .3s}
 .doc-cover{display:block;aspect-ratio:1;margin-bottom:14px;border-radius:4px;overflow:hidden;background:#EEE9EC}
 .doc-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--out)}
-@media(hover:hover){.docs a:hover .doc-cover img{transform:scale(1.05)}}
 .docs .dt,.docs .dc,.docs .go{padding-inline:8px}
+/* like the video cards: only the outline changes, on hover and, on touch screens, mid-screen */
+.docs a:hover,.docs a.is-live{border-color:var(--lav)}
 @media(max-width:560px){.docs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.docs a{padding:8px 8px 16px}.doc-cover{margin-bottom:10px}.docs .dt,.docs .dc,.docs .go{padding-inline:4px}.docs .dt{font-size:19px}.docs .dc{font-size:12px}.docs .go{font-size:13px;padding-top:14px}}
 .docs .dt{font:600 clamp(22px,1.9vw,28px)/1.05 var(--display);text-transform:uppercase;overflow-wrap:normal;word-break:keep-all}
 .docs .dc{font-size:14px;color:var(--muted)}
 .docs .go{margin-top:auto;padding-top:22px;font-weight:600;color:var(--accent)}
-@media(hover:hover){.docs a:hover{background:var(--accent);color:var(--white);transform:translateY(-4px)}}
-@media(hover:hover){.docs a:hover .dc,.docs a:hover .go{color:var(--white)}}
 
 
 /* work: projects stacked */
@@ -285,7 +285,9 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .proj:nth-child(even) .proj-meta{order:2}
 .proj-n{color:var(--gold)}
 .proj-meta .k{display:block;color:var(--d-muted);margin-top:20px}
-.proj h3{font:700 clamp(38px,4.8vw,76px)/.92 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin:10px 0 18px}
+.proj-meta{container-type:inline-size}
+/* sized to its column too, so long words never run past it on very wide screens */
+.proj h3{font:700 min(clamp(38px,4.8vw,76px),18cqi)/.92 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin:10px 0 18px}
 .proj-meta p{margin:0;color:var(--d-muted);max-width:40ch}
 .proj-go{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--d-line);transition:border-color .35s,gap .35s var(--out)}
 .proj-go i{font-style:normal;transition:transform .35s var(--out)}
@@ -301,7 +303,7 @@ h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;text-transform:uppercase}
 .js .proj.is-in .proj-img{clip-path:inset(0 0 0 0 round 8px)}
 .proj-img img{display:block;width:100%;height:118%;object-fit:cover;transform:translate3d(0,var(--py,-7%),0);transition:scale .9s var(--out)}
 .proj:hover .proj-img img{scale:1.05}
-@media(max-width:820px){.work-head{grid-template-columns:1fr}.proj,.proj:nth-child(even){grid-template-columns:1fr;gap:22px}.proj .proj-img{order:-1}.proj:nth-child(even) .proj-meta{order:0}.proj h3{font-size:38px}}
+@media(max-width:820px){.work-head{grid-template-columns:1fr}.proj,.proj:nth-child(even){grid-template-columns:1fr;gap:22px}.proj .proj-img{order:-1}.proj:nth-child(even) .proj-meta{order:0}.proj h3{font-size:min(38px,18cqi)}}
 @media(prefers-reduced-motion:reduce){.js .proj-img{clip-path:none;transition:none}.proj-img img{transform:none;height:100%}}
 
 
@@ -683,7 +685,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
     </li>
     <li class="proj" data-p="4">
       <div class="proj-meta"><span class="proj-n hud">04 / 08</span><span class="k hud">Ministry of Education</span><h3>Sustainable Partnerships</h3><p>A national conference designed from the stage to the screens, and the photo shoot behind its key visual.</p><span class="proj-go" aria-hidden="true">View project <i>↗︎</i></span></div>
-      <figure class="proj-img"><picture><source srcset="media/spc.webp" type="image/webp"><img src="media/spc.jpg" alt="Conference entrance with a purple carpet between green LED walls" decoding="async" loading="lazy" style="object-position:50% 50%" width="1400" height="933"></picture><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
+      <figure class="proj-img"><picture><source srcset="media/spc-session.webp" type="image/webp"><img src="media/spc-session.jpg" alt="A panel session at the Sustainable Partnerships Conference: speakers on a stage under a wide, curved green LED wall, with the audience in the foreground" decoding="async" loading="lazy" style="object-position:50% 50%" width="1600" height="1064"></picture><span class="proj-more" aria-hidden="true">Learn more <i>↗︎</i></span></figure>
       <button class="open" type="button" data-p="4" aria-label="Open Sustainable Partnerships"></button>
     </li>
     <li class="proj" data-p="5">
@@ -772,7 +774,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
   </div>
 </section>
 
-<section class="band" id="editorial" aria-labelledby="docs-title">
+<section class="dark band" id="editorial" style="padding-top:0" aria-labelledby="docs-title">
   <div class="wrap">
     <div class="process-head" data-reveal style="border:0;padding:0">
       <div><span class="tag">Editorial design</span><h2 id="docs-title" style="margin-top:18px">Read the full documents</h2></div>
@@ -784,13 +786,14 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       <li data-reveal style="--i:2"><a href="https://heyzine.com/flip-book/bd3a23422f.html"><span class="doc-cover"><picture><source srcset="media/doc-momrah.webp" type="image/webp"><img src="media/doc-momrah.jpg" alt="Municipal Investment presentation book" loading="lazy" decoding="async" width="900" height="900"></picture></span><span class="dt">Presentations</span><span class="dc">MoMRAH · Municipal investment</span><span class="go">Open the presentation ↗︎</span></a></li>
       <li data-reveal style="--i:3"><a href="https://heyzine.com/flip-book/5fce067b67.html"><span class="doc-cover"><picture><source srcset="media/doc-brochure.webp" type="image/webp"><img src="media/doc-brochure.jpg" alt="alfanar Smart Lock brochure" loading="lazy" decoding="async" width="900" height="900"></picture></span><span class="dt">Brochures</span><span class="dc">Print</span><span class="go">Open the brochures ↗︎</span></a></li>
       <li data-reveal style="--i:4"><a href="https://heyzine.com/flip-book/a6558862ac.html"><span class="doc-cover"><picture><source srcset="media/spc.webp" type="image/webp"><img src="media/spc.jpg" alt="Sustainable Partnerships Conference key visual" loading="lazy" decoding="async" width="1400" height="933"></picture></span><span class="dt">Reports</span><span class="dc">Ministry of Education · Conference executive summary</span><span class="go">Open the report ↗︎</span></a></li>
-      <li data-reveal style="--i:5"><a href="https://heyzine.com/flip-book/b5fb1e1448.html"><span class="doc-cover"><picture><source srcset="media/zh-guide.webp" type="image/webp"><img src="media/zh-guide.jpg" alt="Zaha Design brand guideline book" loading="lazy" decoding="async" width="1666" height="1111"></picture></span><span class="dt">Brand guidelines</span><span class="dc">Zaha Design</span><span class="go">Open the guidelines ↗︎</span></a></li>
-      <li data-reveal style="--i:6"><a href="https://heyzine.com/flip-book/651e894475.html"><span class="doc-cover"><picture><source srcset="media/zh-profile.webp" type="image/webp"><img src="media/zh-profile.jpg" alt="Zaha Design company profile book" loading="lazy" decoding="async" width="1800" height="1200"></picture></span><span class="dt">Company profile</span><span class="dc">Zaha Design</span><span class="go">Open the profile ↗︎</span></a></li>
+      <li data-reveal style="--i:5"><a href="https://heyzine.com/flip-book/6bd6fe0f8a.html"><span class="doc-cover"><picture><source srcset="media/doc-covid.webp" type="image/webp"><img src="media/doc-covid.jpg" alt="Hardcover report: Saudi Arabia's Ruthless Fight Against Coronavirus, on the government's efforts to stop the spread of COVID-19" loading="lazy" decoding="async" width="900" height="900"></picture></span><span class="dt">Reports</span><span class="dc">Government report · COVID-19</span><span class="go">Open the report ↗︎</span></a></li>
+      <li data-reveal style="--i:6"><a href="https://heyzine.com/flip-book/b5fb1e1448.html"><span class="doc-cover"><picture><source srcset="media/zh-guide.webp" type="image/webp"><img src="media/zh-guide.jpg" alt="Zaha Design brand guideline book" loading="lazy" decoding="async" width="1666" height="1111"></picture></span><span class="dt">Brand guidelines</span><span class="dc">Zaha Design</span><span class="go">Open the guidelines ↗︎</span></a></li>
+      <li data-reveal style="--i:7"><a href="https://heyzine.com/flip-book/651e894475.html"><span class="doc-cover"><picture><source srcset="media/zh-profile.webp" type="image/webp"><img src="media/zh-profile.jpg" alt="Zaha Design company profile book" loading="lazy" decoding="async" width="1800" height="1200"></picture></span><span class="dt">Company profile</span><span class="dc">Zaha Design</span><span class="go">Open the profile ↗︎</span></a></li>
     </ul>
   </div>
 </section>
 
-<section class="band" id="about" style="padding-top:0" aria-labelledby="about-title">
+<section class="band" id="about" aria-labelledby="about-title">
   <div class="wrap">
     <div class="about">
       <div data-reveal>
@@ -1216,7 +1219,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
 "wds-mug": "A white mug with a green handle, the ministry emblem and the World Defense Show logo.",
 "wds-badge": "A visitor badge on a dark green lanyard, with space for a photo, category and name.",
 "spc3": "The audience faces the main stage under a domed ceiling lit in blue and green.",
-"spc-stage": "The empty hall before the event: rows of chairs facing a wide, angled LED stage in green.",
+"spc-session": "A panel session in progress: four speakers sit on a stage beneath a wide, curved LED wall in green, under an ornate domed ceiling and a chandelier. A side screen shows the speaker, and the audience fills the seats in front.", "spc-stage": "The empty hall before the event: rows of chairs facing a wide, angled LED stage in green.",
 "spc-head": "A giant layered sculpture of a human head, lit in green and teal, above a floor of small lights.",
 "spc-hall": "A round wall of screens in the exhibition hall, framed by green light arches under a chandelier.",
 "zh-sketch": "The hand-drawn logo sketch: loose looping curves above the words “Zaha Design”.",
@@ -1252,7 +1255,7 @@ html.still .cv-sizes::before,html.still .cv-sizes .sz,html.still .cv-sizes .sz i
       {t:'Middle East Energy',tag:'alfanar · Dubai World Trade Centre',imgs:['mee','mee-train','mee-wind','mee-towers','mee-solar','mee-gate','mee-stand','mee-inside'],rows:[['The challenge','As Diamond Sponsor, alfanar had to stand out among 1,841 exhibitors from 178 countries and give the launch of its SF₆-free switchgear a moment of its own.'],['The idea','“Energy Flow”: straight and circular lines of light that stand for the continuous flow of energy. Each key visual sets one alfanar solution in a modern scene under one bilingual line, “Smart Solutions.. Green Horizons”. Every scene was built and composited by hand, without AI tools.'],['My role','Created the concept for five key visuals and designed every graphic at the show, from the stand and posters to the LED screens, plus the product social posts.'],['The rollout','Management approved the concept and it became the single look of the show, carried from the gate facade, flags and cube totems to a stand of over 500 m² and its LED ribbon, then published on alfanar’s social channels.']],links:[['See the key visuals and the show','https://heyzine.com/flip-book/8552f06145.html']]},
       {t:'CIGRE Paris Session',gmap:{1:[2],3:[3]},tag:'alfanar · Palais des Congrès, Paris',imgs:['cig','cig-led1','cig-led2','cig-site1','cig-site2','cig-site3','cig-site4'],groups:[[0,'Key visual'],[1,'Exhibition posters'],[3,'On site in Paris']],rows:[['The event','The CIGRE Paris Session, the world\'s leading power systems event, gathers thousands of engineers and decision-makers from more than 100 countries.'],['The idea','Clean technology grows out of nature: the Dry Air SF₆-free switchgear stands on a floating island of grass, with leaves carried on the air. “Smart Solutions… Green Horizons” links the look to alfanar\'s earlier launch, under a new line: Proudly Saudi Rooted, Globally Connected.'],['The rollout','The key visual for stand A303, then two exhibition posters built from it, carrying the stand number, the QR codes and the invitation to alfanar\'s session at the Experts Forum.'],['On site','The system carried through the venue: escalator wraps and a 2 million m² wall graphic guiding visitors to stand A303, and the stand itself, built from the same key visual.']]},
       {t:'World Defense Show',tag:'Social media · Exhibition identity',imgs:['wds','wds-figures','wds-goals','wds-deals10','wds-deals23','wds-letterhead','wds-envelopes','wds-covers','wds-pen','wds-mug','wds-badge'],groups:[[0,'Social media'],[5,'Exhibition identity']],rows:[['The brief','A full campaign for the ministry\'s partnership in the World Defense Show in Riyadh, with one visual identity across every piece.'],['My role','Art Director. Designed the exhibition identity, from stationery, gifts and agreement covers to the event posters, then covered the show on site for all four days.'],['The identity','One green, one bright line, on every piece: the ministry’s green, a single accent line and the two logos, carried across print, gifts, screens and social.'],['The deals','23 contracts worth nearly SAR 20 billion, each turned into a bilingual infographic and published the same day.'],['The show','800+ exhibitors, 45+ countries, 15+ international pavilions and 85+ delegations over four days in Riyadh.']]},
-      {t:'Sustainable Partnerships',tag:'Ministry of Education · National conference',imgs:['spc','spc2','spc3','spc-stage','spc-head','spc-hall'],rows:[['The project','A national conference, designed from the stage to the screens.'],['My role','Designed the stage, the LED screens and the social media posts, and directed the photo shoot for the key visual.'],['The report','Designed the conference’s executive summary, a full editorial booklet of its outcomes.']],links:[['Read the executive summary','https://heyzine.com/flip-book/a6558862ac.html']]},
+      {t:'Sustainable Partnerships',tag:'Ministry of Education · National conference',imgs:['spc-session','spc','spc2','spc3','spc-stage','spc-head','spc-hall'],rows:[['The project','A national conference, designed from the stage to the screens.'],['My role','Designed the stage, the LED screens and the social media posts, and directed the photo shoot for the key visual.'],['The report','Designed the conference’s executive summary, a full editorial booklet of its outcomes.']],links:[['Read the executive summary','https://heyzine.com/flip-book/a6558862ac.html']]},
       {t:'Social media',gnodt:1,gmap:{0:[0],14:[3],21:[1],24:[2]},tag:'alfanar · Ministry of Defense · Ministry of Education',imgs:['ev','ev2','ev3','ev-sockets','ev-steps-sizes','ev-drive-sizes','ev-sus-sizes','ev-evc-sizes','ev-cable-sizes','ev-rcbo-sizes','ev-raysan-sizes','ev-charger-sizes','ev-fibre-sizes','ev-summer-sizes','ev-energy-carousel','ev-energy1','ev-energy2','ev-energy3','ev-energy4','ev-energy5','ev-energy6','wds','wds-figures','wds-goals','soc-spc1','soc-spc2','soc-spc3','soc-spc4'],groups:[[0,'alfanar'],[4,'alfanar · One campaign, every size'],[14,'alfanar · World Energy Day carousel'],[21,'World Defense Show · Ministry of Defense'],[24,'Sustainable Partnerships Conference · Ministry of Education']],rows:[['alfanar','Redesigned the social media concept, then delivered 25 posts a month, each sized for Instagram, Facebook, LinkedIn, Snapchat and X: 800+ posts that kept a busy marketing calendar on brand, in Arabic and English.'],['World Defense Show','Bilingual figures posts and a post on the ministry\'s goals, built on one green grid with clear icons.'],['Sustainable Partnerships','A conference told in numbers: a post series covering its goals, participants, programme and exhibition.'],['World Energy Day','A six-slide Instagram carousel for World Energy Day: a hook, why energy matters, alfanar’s clean-energy work, its milestones, four commitments in icons, and a closing call. One blue system with a cyan star and running three-star cues that pull the viewer to swipe.']]},
       {t:'Zaha Design',gmap:{12:[4,5]},tag:'Brand identity · Interior design studio, Riyadh',imgs:['zh-sketch','zh-cards','zh-stat','zh-letter','zh-facade','zh-recep','zh-recep2','zh-tower','zh-car','zh-vest','zh-int1','zh-int2','zh-guide','zh-profile'],groups:[[0,'The sketch'],[1,'Stationery'],[4,'Signage and spaces'],[8,'On site'],[10,'The studio\'s interiors'],[12,'Guidelines and company profile']],rows:[['The brief','A full visual identity for an interior design studio in Riyadh.'],['The idea','A logo of interconnected curves and organic forms that reflects the fluidity of contemporary architecture, beyond conventional geometry. It started as a loose hand sketch, and the final mark keeps that single continuous gesture.'],['The line','“Beyond the Lines”, a promise to design past the expected, carried on site wear and vehicles.'],['Delivered','Logo, brand guidelines, stationery, signage, vehicle and site wear, and a company profile.'],['The guidelines','A bilingual guideline covering the logo, its versions and sizes, colour, typography, photography, brand voice, icons and applications.'],['In print','The company profile shares one cover system with the guideline, so every printed piece reads as the same studio.']],links:[['Open the guidelines','https://heyzine.com/flip-book/b5fb1e1448.html'],['Open the company profile','https://heyzine.com/flip-book/651e894475.html']]},
       {t:'alfanar Community',tag:'Brand identity · Community program',imgs:['afc-logo','afc-grid','afc-banners','afc-gifts','afc-facade','afc-tower','afc-app','afc-pres','afc-stage','afc-volunteers','afc-park','afc-card'],rows:[['The brief','An identity for alfanar\'s community and volunteering program: part of the alfanar family, but warmer and open to everyone who gives their time.'],['The idea','Alfanar means lighthouse, and the symbol is built the way a community is: separate parts, one shared light. Four shapes sit on a single grid, and the space between them draws what the logo never draws directly, a star at the centre and the paths that connect the parts.'],['The star','Hope, ambition and a shared direction. No single shape creates it. It appears only when all four are in place.'],['The circles','Inclusion and unity. The curved forms close into one round whole, an echo of the round alfanar emblem.'],['The geometry','Order and stability. One corner stays square and everything sits on a strict grid, for programs that are planned and built to last.'],['The connecting lines','The gaps between the shapes are paths, not empty space: the links between people and partners, and the routes of support the program offers.'],['The system','Deep blue as the ground, four bright colours, and the shapes as a pattern that carries the brand across print, gifts, signage, screens and events.']]},
@@ -1450,7 +1453,7 @@ document.querySelectorAll('.proj').forEach(function(p){io.observe(p)});})();
 var R=document.documentElement,still=function(){return R.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches};
 // cards light up in the middle band
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-live',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});
-document.querySelectorAll('.vid-screen,.posts li').forEach(function(el){io.observe(el)});}
+document.querySelectorAll('.docs a,.vid-screen,.posts li').forEach(function(el){io.observe(el)});}
 // headings: the colour light sweeps across as you scroll
 var H=[];function prep(h){var c=getComputedStyle(h).color.match(/\d+(\.\d+)?/g).map(Number),lum=(0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255;
  h.style.setProperty('--ht',getComputedStyle(h).color);h.style.setProperty('--hf',lum>.5?'#977DFF':'#0033FF');h.classList.add('hfill');H.push(h)}
