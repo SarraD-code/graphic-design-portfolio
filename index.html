@@ -67,6 +67,8 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 .wrap{max-width:1320px;margin:0 auto;padding-inline:max(5vw,16px)}
 .dark{background:radial-gradient(90vw 70vh at 85% 0%,rgba(6,0,171,.55),transparent 70%),var(--ink);color:var(--d-text)}
+/* a dark section right after another continues its background, with no new glow or seam */
+.dark+.dark{background:var(--ink)}
 .pill{display:inline-flex;align-items:center;gap:.6em;border-radius:999px;font-weight:600;text-decoration:none}
 .tag{display:inline-block;background:var(--g3);color:var(--white);font:600 13px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:6px}
 .cta{background:var(--g3);background-size:150% 150%;color:var(--white);padding:16px 26px;font-size:16px;transition:transform .2s var(--out),background-position .4s}
